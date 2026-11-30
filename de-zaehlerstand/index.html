@@ -101,16 +101,25 @@
     html, body { margin: 0; padding: 0; }
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", "Malgun Gothic", sans-serif;
-      background: linear-gradient(180deg, #063B1D 0%, #00652C 245px, #F7F9FB 245px, #F7F9FB 100%);
+      background: var(--bg);
       color: var(--ink);
       line-height: 1.55;
       min-height: 100vh;
       font-variant-numeric: tabular-nums;
+      overflow-x: hidden;
+    }
+    .hero-band {
+      background: linear-gradient(180deg, #063B1D 0%, #00652C 100%);
+      padding: 18px 0 42px;
     }
     .wrap {
       max-width: 1040px;
       margin: 0 auto;
-      padding: 18px 16px 56px;
+      padding: 0 16px;
+    }
+    .main-wrap {
+      margin-top: -26px;
+      padding-bottom: 56px;
     }
     .topbar {
       display: flex;
@@ -179,17 +188,18 @@
     }
     .hero-header {
       color: #FFFFFF;
-      margin-bottom: 16px;
+      margin-bottom: 0;
     }
     .hero-badge {
       display: inline-block;
+      max-width: 100%;
       background: rgba(255, 255, 255, 0.16);
       border: 1px solid rgba(255, 255, 255, 0.28);
       color: #EBF9F0;
       font-size: 12px;
       font-weight: 700;
       padding: 4px 10px;
-      border-radius: 999px;
+      border-radius: 12px;
       margin-bottom: 8px;
     }
     h1 {
@@ -528,36 +538,41 @@
     }
     @media (max-width: 520px) {
       .field-grid { grid-template-columns: 1fr; }
-      h1 { font-size: 21.5px; }
+      h1 { font-size: 21px; }
       .card { padding: 15px; }
       .result-main { font-size: 25px; }
+      .seg-btn, .tab-btn { flex: 1 1 auto; text-align: center; }
     }
   </style>
 </head>
 <body class="lang-de">
-  <div class="wrap">
-    <div class="topbar">
-      <div class="nav-left">
-        <a class="brand-pill" href="https://play.google.com/store/apps/details?id=com.knowledgestudio.de.app_04_zaehlerstand_dach&amp;hl=de&amp;gl=DE&amp;referrer=utm_source%3Dweb_calc%26utm_medium%3Dseo%26utm_campaign%3Dde_zaehlerstand" target="_blank" rel="noopener">
-          <span>⚡ Zählerstand Strom Gas &amp; Kosten</span>
-        </a>
-        <a class="portal-link" data-internal="true" data-base="../" href="../">Jisik Gongbang Portal</a>
+  <div class="hero-band">
+    <div class="wrap">
+      <div class="topbar">
+        <div class="nav-left">
+          <a class="brand-pill" href="https://play.google.com/store/apps/details?id=com.knowledgestudio.de.app_04_zaehlerstand_dach&amp;hl=de&amp;gl=DE&amp;referrer=utm_source%3Dweb_calc%26utm_medium%3Dseo%26utm_campaign%3Dde_zaehlerstand" target="_blank" rel="noopener">
+            <span>⚡ Zählerstand Strom Gas &amp; Kosten</span>
+          </a>
+          <a class="portal-link" data-internal="true" data-base="../" href="../">Jisik Gongbang Portal</a>
+        </div>
+        <div class="lang-switch" role="group" aria-label="Language switch">
+          <button id="btn-de" class="lang-btn active" type="button" onclick="setLang('de')">🇩🇪 Deutsch</button>
+          <button id="btn-ko" class="lang-btn" type="button" onclick="setLang('ko')">🇰🇷 한국어 검수</button>
+        </div>
       </div>
-      <div class="lang-switch" role="group" aria-label="Language switch">
-        <button id="btn-de" class="lang-btn active" type="button" onclick="setLang('de')">🇩🇪 Deutsch</button>
-        <button id="btn-ko" class="lang-btn" type="button" onclick="setLang('ko')">🇰🇷 한국어 검수</button>
-      </div>
+
+      <header class="hero-header">
+        <span class="hero-badge" data-lang="de">Kostenloses Online-Werkzeug · DE · AT · CH (DVGW G 685)</span>
+        <span class="hero-badge" data-lang="ko">무료 DACH 웹 계산기 · 4호기 앱 엔진 1:1 고정소수점 동기화 (QA 검수판)</span>
+        <h1 data-lang="de">Gas m³ in kWh Rechner &amp; Strom/Gas Jahresabrechnung</h1>
+        <h1 data-lang="ko">독일·DACH 가스 m³→kWh (DVGW G 685) &amp; 연말정산·선수금 계산기</h1>
+        <p class="hero-sub" data-lang="de">Rechne deinen Gasverbrauch nach DVGW Arbeitsblatt G 685 exakt in kWh um und prüfe sofort, ob dir bei der nächsten Jahresablesung ein Guthaben oder eine Nachzahlung droht – 100 % lokal im Browser.</p>
+        <p class="hero-sub" data-lang="ko">DVGW G 685 공식으로 가스 m³를 kWh로 정밀 환산하고, 현재 선수금(Abschlag/Teilbetrag/Akonto) 기준으로 연말 환급(Guthaben) 또는 추가납부(Nachzahlung) 여부를 100% 브라우저 로컬에서 즉시 계산합니다.</p>
+      </header>
     </div>
+  </div>
 
-    <header class="hero-header">
-      <span class="hero-badge" data-lang="de">Kostenloses Online-Werkzeug · DE · AT · CH (DVGW G 685)</span>
-      <span class="hero-badge" data-lang="ko">무료 DACH 웹 계산기 · 4호기 앱 엔진 1:1 고정소수점 동기화 (QA 검수판)</span>
-      <h1 data-lang="de">Gas m³ in kWh Rechner &amp; Strom/Gas Jahresabrechnung</h1>
-      <h1 data-lang="ko">독일·DACH 가스 m³→kWh (DVGW G 685) &amp; 연말정산·선수금 계산기</h1>
-      <p class="hero-sub" data-lang="de">Rechne deinen Gasverbrauch nach DVGW Arbeitsblatt G 685 exakt in kWh um und prüfe sofort, ob dir bei der nächsten Jahresablesung ein Guthaben oder eine Nachzahlung droht – 100 % lokal im Browser.</p>
-      <p class="hero-sub" data-lang="ko">DVGW G 685 공식으로 가스 m³를 kWh로 정밀 환산하고, 현재 선수금(Abschlag/Teilbetrag/Akonto) 기준으로 연말 환급(Guthaben) 또는 추가납부(Nachzahlung) 여부를 100% 브라우저 로컬에서 즉시 계산합니다.</p>
-    </header>
-
+  <div class="wrap main-wrap">
     <section class="card control-bar" aria-label="Region und Rechner-Auswahl">
       <div class="region-group" role="group" aria-label="DACH Region">
         <button type="button" class="seg-btn active" data-region="de" onclick="setRegion('de')">🇩🇪 Deutschland (19% MwSt.)</button>
