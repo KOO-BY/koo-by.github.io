@@ -6,8 +6,8 @@
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
-  <title>電子印鑑スタジオ - 透過ハンコ作成＆PDF押印｜公式スマートリンク（Android先行公開中）</title>
-  <meta name="description" content="会員登録不要・完全オフラインの電子印鑑＆無劣化PDF押印アプリ『電子印鑑スタジオ』公式案内ページ。Android版（Google Play）先行公開中・iOS版審査中。iPhone・PCでも使える10.5mm透過PNG作成Webツールも無料公開中。">
+  <title>電子印鑑スタジオ - 透過ハンコ作成＆PDF押印｜公式スマートリンク（iOS / Android 両対応 公開中）</title>
+  <meta name="description" content="会員登録不要・完全オフラインの電子印鑑＆無劣化PDF押印アプリ『電子印鑑スタジオ』公式案内ページ。App Store（iOS / iPadOS）・Google Play（Android）両対応 公開中。iPhone・PCでも使える10.5mm透過PNG作成Webツールも無料公開中。">
   <link rel="canonical" href="https://koo-by.github.io/jp-inkan/">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://koo-by.github.io/jp-inkan/">
@@ -23,16 +23,31 @@
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
     "name": "電子印鑑スタジオ - 透過ハンコ作成＆PDF押印",
-    "operatingSystem": "ANDROID",
+    "operatingSystem": "iOS 15.0+ / iPadOS 15.0+ / Android 7.0+",
     "applicationCategory": "BusinessApplication",
     "inLanguage": "ja",
     "url": "https://koo-by.github.io/jp-inkan/",
-    "downloadUrl": "https://play.google.com/store/apps/details?id=com.knowledgestudio.japan.app_01_denshi_inkan&hl=ja&gl=JP",
+    "downloadUrl": [
+      "https://apps.apple.com/jp/app/id6827110841",
+      "https://play.google.com/store/apps/details?id=com.knowledgestudio.japan.app_01_denshi_inkan&hl=ja&gl=JP"
+    ],
     "offers": [
       {
         "@type": "Offer",
         "price": "0",
         "priceCurrency": "JPY"
+      },
+      {
+        "@type": "Offer",
+        "price": "290",
+        "priceCurrency": "JPY",
+        "description": "App Store（iOS / iPadOS）Pro買い切りプラン"
+      },
+      {
+        "@type": "Offer",
+        "price": "130",
+        "priceCurrency": "JPY",
+        "description": "App Store（iOS / iPadOS）Pro月額プラン"
       },
       {
         "@type": "Offer",
@@ -457,7 +472,7 @@
         </div>
         <div class="qa-box">
           <div>추적 Google Play URL (UTM referrer 자동 결합): <code id="qa-play-url" style="word-break:break-all;"></code></div>
-          <div>현재 <code>IOS_LIVE</code> 플래그: <strong id="qa-ios-flag">false</strong></div>
+          <div>현재 <code>IOS_LIVE</code> 플래그: <strong id="qa-ios-flag">true</strong></div>
           <div class="qa-actions">
             <button class="qa-btn" type="button" onclick="applyPlatformState('android', false)">Android 접속 시뮬</button>
             <button class="qa-btn" type="button" onclick="applyPlatformState('ios', false)">iPhone/iPad 접속 시뮬</button>
@@ -473,8 +488,8 @@
         <span data-lang="ko">현재 본 앱은 <strong>Android (Google Play JP)</strong>로 선행 출시되었으며 iOS(App Store)는 심사 대기 중입니다. `IOS_LIVE=false` 가드가 작동하여 404 에러 링크 대신 아래 <strong>무료 브라우저 웹 도구(10.5mm 투명 PNG 생성기)</strong>와 Android 링크 복사 동선으로 안전하게 분기합니다.</span>
       </div>
 
-      <span class="hero-badge" data-lang="ja">登録不要・完全オフライン • Android 先行公開中 ／ iOS版 審査中</span>
-      <span class="hero-badge" data-lang="ko">회원가입 불필요·완전 오프라인 • Android 선행 공개 중 / iOS 심사 중</span>
+      <span class="hero-badge" data-lang="ja">登録不要・完全オフライン • iOS / Android 両対応 公開中</span>
+      <span class="hero-badge" data-lang="ko">회원가입 불필요·완전 오프라인 • iOS / Android 양대 스토어 공개 중</span>
 
       <h1 data-lang="ja">電子印鑑スタジオ - 透過ハンコ作成＆PDF押印</h1>
       <h1 data-lang="ko">전자도장 스튜디오 - 투명 도장 제작 &amp; PDF 날인</h1>
@@ -490,20 +505,20 @@
           <span class="btn-meta">
             <span class="btn-small" data-lang="ja">Android端末ですぐ使える（基本無料）</span>
             <span class="btn-small" data-lang="ko">Google Play(JP) Android 즉시 다운로드 · UTM 추적</span>
-            <span class="btn-main">Google Play（Android 先行公開中）</span>
+            <span class="btn-main">Google Play（Android 公開中）</span>
           </span>
         </a>
 
-        <div id="ios-pending-box" class="ios-pending-pill">
+        <div id="ios-pending-box" class="ios-pending-pill" style="display:none;">
           <span data-lang="ja">🍎 iPhone / iPad（App Store版）：ただいま審査中（公開完了次第このページから自動案内します）</span>
           <span data-lang="ko">🍎 iPhone / iPad (App Store): 현재 심사 대기 중 (`IOS_LIVE=true` 전환 시 자동 활성화)</span>
         </div>
 
-        <a id="btn-ios-store" class="store-btn ios" href="#ios-pending-box" style="display:none;" rel="noopener">
+        <a id="btn-ios-store" class="store-btn ios" href="https://apps.apple.com/jp/app/id6827110841" style="display:flex;" target="_blank" rel="noopener">
           <span class="btn-meta">
             <span class="btn-small" data-lang="ja">iPhone / iPad でダウンロード（基本無料）</span>
             <span class="btn-small" data-lang="ko">App Store(JP) iOS 다운로드</span>
-            <span class="btn-main">App Store（iPhone / iPad）</span>
+            <span class="btn-main">App Store（iPhone / iPad 公開中）</span>
           </span>
         </a>
 
@@ -535,8 +550,8 @@
         <div class="qr-text">
           <h2 data-lang="ja">パソコン（PC）でご覧の方へ</h2>
           <h2 data-lang="ko">PC 브라우저에서 접속하셨나요?</h2>
-          <p data-lang="ja">スマートフォンのカメラで左のQRコードを読み取ると、Android端末ではGoogle Playへ自動接続し、iPhoneでは無料のWeb透過ハンコツールをご利用いただけます。</p>
-          <p data-lang="ko">스마트폰 카메라로 왼쪽 QR 코드를 스캔하면 Android 기기는 Google Play로 직행하며, iOS/PC 사용자는 무료 웹 도장 도구로 안전하게 연결됩니다.</p>
+          <p data-lang="ja">スマートフォンのカメラで左のQRコードを読み取ると、iPhone / iPadではApp Storeへ、Android端末ではGoogle Playへ自動接続します（PCでは無料Web透過ハンコツールもご利用いただけます）。</p>
+          <p data-lang="ko">스마트폰 카메라로 왼쪽 QR 코드를 스캔하면 iPhone/iPad는 App Store로, Android 기기는 Google Play로 자동 연결되며 PC 사용자는 무료 웹 도장 도구도 이용할 수 있습니다.</p>
           <span class="url-chip">https://koo-by.github.io/jp-inkan/</span>
         </div>
       </div>
@@ -607,7 +622,7 @@
 
   <script>
     // Single-line switch: set IOS_LIVE = true once Apple App Store build reaches READY_FOR_SALE.
-    var IOS_LIVE = false;
+    var IOS_LIVE = true;
     var PLAY_BASE_URL = "https://play.google.com/store/apps/details?id=com.knowledgestudio.japan.app_01_denshi_inkan&hl=ja&gl=JP";
     var APP_STORE_ID = "6827110841";
 
