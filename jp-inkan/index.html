@@ -35,7 +35,8 @@
       {
         "@type": "Offer",
         "price": "0",
-        "priceCurrency": "JPY"
+        "priceCurrency": "JPY",
+        "description": "基本無料（Google Play Android版はアプリ内課金なし・短い動画広告視聴による24時間無料パス対応 ／ App Store iOS版は無料プラン＋任意Proアップグレード）"
       },
       {
         "@type": "Offer",
@@ -48,18 +49,6 @@
         "price": "130",
         "priceCurrency": "JPY",
         "description": "App Store（iOS / iPadOS）Pro月額プラン"
-      },
-      {
-        "@type": "Offer",
-        "price": "287",
-        "priceCurrency": "JPY",
-        "description": "Google Play（Android）Pro買い切りプラン"
-      },
-      {
-        "@type": "Offer",
-        "price": "133",
-        "priceCurrency": "JPY",
-        "description": "Google Play（Android）Pro月額プラン"
       }
     ],
     "publisher": {
@@ -482,10 +471,10 @@
       </div>
 
       <div id="ios-notice" class="ios-notice" role="region" aria-label="iOS配信状況のご案内">
-        <strong data-lang="ja">📱 Android 先行公開中 ／ iOS版 審査中（公開準備中）</strong>
-        <strong data-lang="ko">📱 Android 선행 공개 중 / iOS 버전 심사 대기 중 (404 방어 가드 작동)</strong>
-        <span data-lang="ja">『電子印鑑スタジオ』は現在 <strong>Android版（Google Play）にて先行公開中</strong> です。iPhone / iPad（iOS版）はただいま審査中のため、公開までの間もすぐに使える<strong>「インストール不要・10.5mm実寸透過PNG 無料Webツール（Safari対応）」</strong>をご活用ください。</span>
-        <span data-lang="ko">현재 본 앱은 <strong>Android (Google Play JP)</strong>로 선행 출시되었으며 iOS(App Store)는 심사 대기 중입니다. `IOS_LIVE=false` 가드가 작동하여 404 에러 링크 대신 아래 <strong>무료 브라우저 웹 도구(10.5mm 투명 PNG 생성기)</strong>와 Android 링크 복사 동선으로 안전하게 분기합니다.</span>
+        <strong data-lang="ja">📱 App Store（iOS版）一時メンテナンス中 ／ 無料Webツールのご案内</strong>
+        <strong data-lang="ko">📱 App Store (iOS 버전) 일시 점검 중 / 무료 웹 도구 안내 (404 방어 가드 작동)</strong>
+        <span data-lang="ja">iPhone / iPad（App Store版）は現在一時メンテナンス中です。復旧までの間もブラウザですぐに使える<strong>「インストール不要・10.5mm実寸透過PNG 無料Webツール（Safari対応）」</strong>をご活用ください。</span>
+        <span data-lang="ko">현재 iOS(App Store) 일시 점검 가드(`IOS_LIVE=false`)가 활성화되어 404 에러 링크 대신 아래 <strong>무료 브라우저 웹 도구(10.5mm 투명 PNG 생성기)</strong>와 Google Play(Android) 링크 복사 동선으로 안전하게 분기합니다.</span>
       </div>
 
       <span class="hero-badge" data-lang="ja">登録不要・完全オフライン • iOS / Android 両対応 公開中</span>
@@ -510,8 +499,8 @@
         </a>
 
         <div id="ios-pending-box" class="ios-pending-pill" style="display:none;">
-          <span data-lang="ja">🍎 iPhone / iPad（App Store版）：ただいま審査中（公開完了次第このページから自動案内します）</span>
-          <span data-lang="ko">🍎 iPhone / iPad (App Store): 현재 심사 대기 중 (`IOS_LIVE=true` 전환 시 자동 활성화)</span>
+          <span data-lang="ja">🍎 iPhone / iPad（App Store版）：一時メンテナンス中（復旧次第このページから自動案内します）</span>
+          <span data-lang="ko">🍎 iPhone / iPad (App Store): 일시 점검 중 (`IOS_LIVE=true` 전환 시 자동 활성화)</span>
         </div>
 
         <a id="btn-ios-store" class="store-btn ios" href="https://apps.apple.com/jp/app/id6827110841" style="display:flex;" target="_blank" rel="noopener">
@@ -760,10 +749,10 @@
         } else {
           if (banner) banner.classList.toggle("visible", isQaMode);
           if (msgJa) {
-            msgJa.textContent = "iOS版は審査中のため、Android版先行公開のご案内と無料Webツールを表示しています。";
+            msgJa.textContent = "App Store版は一時メンテナンス中のため、Google Play版および無料Webツールを表示しています。";
           }
           if (msgKo) {
-            msgKo.textContent = "[시뮬레이션: iPhone/iOS] IOS_LIVE=false이므로 404 리다이렉트 대신 'Android 선행 공개 중 / iOS 심사 중' 안내 및 무료 웹 도구로 안전 분기합니다.";
+            msgKo.textContent = "[시뮬레이션: iPhone/iOS] IOS_LIVE=false이므로 404 리다이렉트 대신 Google Play 안내 및 무료 웹 도구로 안전 분기합니다.";
           }
         }
       } else {
