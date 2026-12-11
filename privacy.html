@@ -338,7 +338,7 @@
         <h2>2. Systemberechtigungen (Android 14–16 Minimalprinzip)</h2>
         <ul>
           <li><strong>Benachrichtigungen (<code>POST_NOTIFICATIONS</code>):</strong> Optional und nur aktiv, wenn du die batterieschonende monatliche Ablese-Erinnerung einschaltest (Inexact Alarm; wir verwenden ausdrücklich <strong>kein</strong> <code>USE_EXACT_ALARM</code> oder <code>SCHEDULE_EXACT_ALARM</code>).</li>
-          <li><strong>Netzwerkzugriff (<code>INTERNET</code>):</strong> Ausschließlich für den offiziellen In-App-Kauf und die Kaufwiederherstellung über Google Play Billing bzw. Apple StoreKit; es findet keinerlei Tracking- oder Analyse-Datenverkehr statt.</li>
+          <li><strong>Netzwerkzugriff (<code>INTERNET</code>):</strong> Ausschließlich für Google AdMob / EU-UMP-Einwilligungsverwaltung (in kostenlosen werbefinanzierten Android-Ausgaben), den offiziellen In-App-Kauf bzw. die Kaufwiederherstellung über Apple StoreKit (iOS) sowie die Bestandsprüfung früherer Google Play Billing-Käufe; es findet keinerlei eigenes Tracking statt.</li>
           <li><strong>Keine Kamera-Berechtigung (<code>CAMERA</code>):</strong> Die Keller-Taschenlampe steuert ausschließlich die Geräte-LED über Android <code>CameraManager.setTorchMode</code> (<code>camera.flash required=&quot;false&quot;</code>), ohne Kamerazugriff oder Bildaufnahme.</li>
           <li><strong>Keine Medien-/Speicher-Vollzugriffsrechte (<code>READ_MEDIA_IMAGES</code> / <code>READ_MEDIA_VIDEO</code>):</strong> Optionale Beweisfotos wählst du sicher und gezielt über den datenschutzfreundlichen Android System Photo Picker aus.</li>
           <li><strong>Lokale Exporte (DIN A4 PDF, UTF-8 CSV, JSON-Vollbackup, <code>.ics</code>, PNG):</strong> Alle Dateien werden lokal auf deinem Gerät erzeugt und nur dann über das OS-Teilen-Menü weitergegeben, wenn du dies aktiv auslöst.</li>
@@ -381,7 +381,7 @@
         <h2>2. Device Permissions</h2>
         <ul>
           <li><strong>Ploegendienst Rooster &amp; Wekker (Android):</strong> Uses exact alarms (<code>USE_EXACT_ALARM</code> / <code>SCHEDULE_EXACT_ALARM</code>), boot rescheduling (<code>RECEIVE_BOOT_COMPLETED</code>), notifications and lock-screen wake alerts (<code>POST_NOTIFICATIONS</code>, <code>USE_FULL_SCREEN_INTENT</code>), media playback foreground service (<code>FOREGROUND_SERVICE_MEDIA_PLAYBACK</code>), and alarm stream volume sync (<code>MODIFY_AUDIO_SETTINGS</code>) solely to deliver your scheduled shift wake-up alarms. No camera, location, or broad media-storage permissions are declared.</li>
-          <li><strong>Zählerstand Strom Gas &amp; Kosten (Android):</strong> Uses only optional notification permission (<code>POST_NOTIFICATIONS</code>) for battery-friendly inexact monthly reminders and <code>INTERNET</code> strictly for official Play Billing verification. No <code>CAMERA</code> permission (torch uses <code>CameraManager.setTorchMode</code>) and no <code>READ_MEDIA_IMAGES</code> permission (uses Android System Photo Picker).</li>
+          <li><strong>Zählerstand Strom Gas &amp; Kosten (Android &amp; iOS):</strong> Uses only optional notification permission (<code>POST_NOTIFICATIONS</code> / local <code>UNUserNotificationCenter</code>) for battery-friendly monthly reminders and <code>INTERNET</code> strictly for Google AdMob / EU-UMP consent management (Android v1.1.x+ free edition), Apple StoreKit (iOS), and honoring prior Play purchases. No <code>CAMERA</code> permission (torch uses <code>CameraManager.setTorchMode</code> / LED torch only) and no <code>READ_MEDIA_IMAGES</code> permission (uses OS Photo Picker / PHPicker).</li>
           <li><strong>Ploegendienst Rooster &amp; Wekker (iOS / iPadOS):</strong> Uses local notifications (<code>UNUserNotificationCenter</code>) for shift alerts and, only if you choose to save an exported monthly calendar image to Photos, write-only Photo Library access (<code>NSPhotoLibraryAddUsageDescription</code>).</li>
           <li><strong>Exports (<code>.ics</code>, PNG, A4 PDF, CSV, JSON):</strong> All exports are generated locally on your device and shared only when you initiate sharing via the native OS share sheet.</li>
         </ul>
@@ -413,8 +413,8 @@
         <span data-lang="ja">制定日：2026年10月17日 ｜ 最終改定日：2026年12月2日</span>
         <span data-lang="ko">제정일: 2026년 10월 17일 ｜ 최종 개정일: 2026년 12월 2일</span>
         <span data-lang="nl">Ingangsdatum: 17 oktober 2026 ｜ Laatst bijgewerkt: 2 december 2026</span>
-        <span data-lang="de">Inkrafttreten: 17. Oktober 2026 ｜ Zuletzt aktualisiert: 2. Dezember 2026</span>
-        <span data-lang="en">Effective Date: October 17, 2026 ｜ Last Updated: December 2, 2026</span>
+        <span data-lang="de">Inkrafttreten: 17. Oktober 2026 ｜ Zuletzt aktualisiert: 12. Dezember 2026</span>
+        <span data-lang="en">Effective Date: October 17, 2026 ｜ Last Updated: December 12, 2026</span>
       </div>
     </div>
   </main>
