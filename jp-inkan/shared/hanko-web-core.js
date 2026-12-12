@@ -11,8 +11,8 @@
     appStoreId: "6827110841",
     appStoreBaseUrl: "https://apps.apple.com/jp/app/id6827110841",
     // Apple Search Ads / App Store Analytics Provider Token (pt) slot.
-    // Leave empty until verified in App Store Connect; never hardcode a fake token.
-    appStorePt: "",
+    // Verified in App Store Connect (App Analytics -> Acquisition -> Campaigns).
+    appStorePt: "129632161",
     defaultCampaign: "jp_web_tools_cluster",
     hubDefaultCampaign: "jp_android_wave1",
     qrBorder: 3,
@@ -449,7 +449,7 @@
     if (!pt) {
       return HANKO_WEB_CONFIG.appStoreBaseUrl;
     }
-    var ct = String(opts.ct || params.get("ct") || params.get("utm_content") || "").trim();
+    var ct = String(opts.ct || params.get("ct") || params.get("utm_content") || params.get("utm_campaign") || "jp-inkan-hub").trim();
     var query = "pt=" + encodeURIComponent(pt);
     if (ct) query += "&ct=" + encodeURIComponent(ct);
     query += "&mt=8";
