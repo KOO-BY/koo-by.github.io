@@ -1,0 +1,953 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Expires" content="0">
+  <title>旧字体・異体字（髙/﨑/邊/齋/𠮷）ハンコ変換チェッカー＆透過PNG作成（無料）</title>
+  <meta name="description" content="100%ブラウザ内処理（サーバー送信ゼロ）。髙・﨑・邊・齋・𠮷など実務頻出48組以上の新字体↔旧字体・異体字をワンタップ変換。Unicodeコードポイント・サロゲートペア・システム明朝/ゴシック崩れを即診断し、10.5/12/15mm実寸pHYs透過PNGも作成できます。">
+  <link rel="canonical" href="https://koo-by.github.io/jp-inkan/kyujitai-checker/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://koo-by.github.io/jp-inkan/kyujitai-checker/">
+  <meta property="og:title" content="旧字体・異体字（髙/﨑/邊/齋/𠮷）ハンコ変換＆フォント崩れチェッカー">
+  <meta property="og:description" content="新字体↔旧字体・異体字48組以上をワンタップ変換。端末OSフォントでの文字欠落・太さ偏りを診断し、互換文字の実寸1024px透過PNG出力にも対応。">
+  <meta property="og:image" content="https://koo-by.github.io/press_hero_1200x630.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "旧字体・異体字（髙/﨑/邊/齋/𠮷）ハンコ変換チェッカー",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "Web",
+    "inLanguage": "ja",
+    "url": "https://koo-by.github.io/jp-inkan/kyujitai-checker/",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "JPY"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Jisik Gongbang"
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "なぜ「髙（はしごだか）」や「﨑（たつさき）」「𠮷（つちよし）」は電子印鑑で文字化け・太さズレが起きるのですか？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "髙（U+9AD9）や﨑（U+FA11）は環境依存文字・CJK互換漢字、𠮷（U+20BB7）はUTF-16サロゲートペアを用いる拡張漢字のため、端末の標準システムフォントに字形が含まれず別フォントへ自動フォールバック（太さズレや□豆腐化）することが原因です。アプリ版『電子印鑑スタジオ』ではSIL OFL 1.1の印章・書道フォント4種をアプリ内に同梱しているため端末差なく0%崩れで出力できます。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "このWebツールで作成した旧字体ハンコのPNGはExcelやWordに実寸で貼れますか？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "はい。お使いの端末フォントで正常に表示できる文字であれば、10.5mm・12.0mm・15.0mmの物理サイズ情報（pHYsチャンク）を埋め込んだ1024×1024px背景透過（Alpha=0）PNGとしてそのままダウンロードできます。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "「𠮷（つちよし）」のようなサロゲートペア文字を入力しても文字切れしませんか？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "本ツールはJavaScriptのArray.from()によるUnicodeコードポイント単位で文字数を処理しているため、サロゲートペア文字も1文字として正しく分解・診断・縦書き配置します。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "入力した苗字や変換履歴は外部サーバーへ送信されますか？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "いいえ。旧字体辞書検索・フォント崩れ診断・透過PNG生成まですべてブラウザ内（100%オンデバイス）で完結し、外部サーバーへの送信は一切行いません。"
+        }
+      }
+    ]
+  }
+  </script>
+  <link rel="stylesheet" href="../shared/hanko-web.css">
+  <style>
+    .kyu-action-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 10px 0 14px;
+    }
+    .kyu-mini-btn {
+      appearance: none;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: var(--slate-900);
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 7px 12px;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+    .kyu-mini-btn:hover {
+      border-color: var(--vermilion);
+      background: var(--crimson-50);
+      color: var(--crimson-800);
+    }
+    .kyu-swap-box {
+      border: 1px solid #fecaca;
+      background: #fff5f5;
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-bottom: 16px;
+    }
+    .kyu-swap-title {
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--crimson-800);
+      margin: 0 0 8px;
+    }
+    .kyu-swap-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .kyu-swap-pill {
+      appearance: none;
+      border: 1.5px solid #f87171;
+      background: #ffffff;
+      color: var(--slate-900);
+      font-size: 14px;
+      font-weight: 800;
+      padding: 6px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .kyu-swap-pill:hover {
+      background: var(--vermilion);
+      border-color: var(--vermilion);
+      color: #ffffff;
+    }
+    .kyu-empty-note {
+      font-size: 12.5px;
+      color: var(--slate-700);
+      margin: 0;
+    }
+    .diag-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+    @media (max-width: 680px) {
+      .diag-grid { grid-template-columns: 1fr; }
+    }
+    .diag-card {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      background: #f8fafc;
+      min-width: 0;
+    }
+    .diag-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .diag-char-meta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .diag-char-big {
+      font-size: 26px;
+      font-weight: 800;
+      color: var(--crimson-800);
+      line-height: 1.1;
+      font-family: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", serif;
+    }
+    .diag-code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12px;
+      font-weight: 700;
+      background: #e2e8f0;
+      color: var(--slate-900);
+      padding: 3px 8px;
+      border-radius: 6px;
+    }
+    .risk-tag {
+      font-size: 11px;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+    .risk-ok {
+      background: #dcfce7;
+      color: #166534;
+    }
+    .risk-warn {
+      background: #fef3c7;
+      color: #92400e;
+    }
+    .risk-high {
+      background: #fee2e2;
+      color: #991b1b;
+    }
+    .font-cmp-row {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .font-cmp-cell {
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      background: #ffffff;
+      padding: 8px 6px;
+      text-align: center;
+    }
+    .font-cmp-lbl {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--slate-500);
+      margin-bottom: 4px;
+    }
+    .font-cmp-glyph {
+      font-size: 32px;
+      line-height: 1.2;
+      color: var(--slate-900);
+    }
+    .font-mincho {
+      font-family: "Hiragino Mincho ProN", "Yu Mincho", "YuMincho", "Noto Serif JP", "MS PMincho", serif;
+    }
+    .font-gothic {
+      font-family: "Hiragino Sans", "Yu Gothic", "Noto Sans JP", Meiryo, sans-serif;
+    }
+    .diag-info {
+      font-size: 12px;
+      color: var(--slate-700);
+      line-height: 1.5;
+    }
+    .ofl-banner {
+      margin-top: 14px;
+      padding: 14px 16px;
+      border-radius: 14px;
+      border: 1.5px solid #fca5a5;
+      background: linear-gradient(135deg, #fff5f5 0%, #ffffff 100%);
+      font-size: 13px;
+      color: var(--slate-900);
+    }
+    .ofl-banner strong {
+      color: var(--crimson-800);
+    }
+    .dict-search-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+    .dict-search-input {
+      flex: 1 1 220px;
+      min-width: 0;
+      padding: 10px 12px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--slate-900);
+    }
+    .dict-search-input:focus {
+      outline: none;
+      border-color: var(--vermilion);
+    }
+    .dict-count {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--slate-700);
+    }
+    .dict-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+    }
+    @media (max-width: 760px) {
+      .dict-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    .dict-card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 9px 10px;
+      background: #f8fafc;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      min-width: 0;
+    }
+    .dict-pair-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 4px;
+    }
+    .dict-char-btn {
+      appearance: none;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: var(--slate-900);
+      font-size: 16px;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-family: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", serif;
+    }
+    .dict-char-btn:hover {
+      border-color: var(--vermilion);
+      background: var(--crimson-50);
+      color: var(--crimson-800);
+    }
+    .dict-char-btn.is-variant {
+      border-color: #fca5a5;
+      background: #fff5f5;
+      color: var(--crimson-800);
+    }
+    .dict-note {
+      font-size: 11px;
+      color: var(--slate-500);
+      line-height: 1.35;
+    }
+  </style>
+</head>
+<body class="lang-ja">
+  <div class="wrap">
+    <div id="topbar-mount"></div>
+    <div id="cluster-nav-mount"></div>
+
+    <section class="card">
+      <span class="hero-badge" data-lang="ja">48組以上の旧字体・異体字辞書内蔵・無料・100%ブラウザ完結</span>
+      <span class="hero-badge" data-lang="ko">48쌍+ 구자체·이체자 사전 내장·무료·100% 브라우저 온디바이스</span>
+      <h1 data-lang="ja">旧字体・異体字（髙/﨑/邊/齋/𠮷）ハンコ変換＆フォント崩れチェッカー</h1>
+      <h1 data-lang="ko">구자체·이체자 (髙/﨑/邊/齋/𠮷) 도장 변환 및 시스템 폰트 깨짐 진단기</h1>
+      <p class="subtitle" data-lang="ja">「高橋→髙橋」「山崎→山﨑」「渡辺→渡邊・渡邉」「吉田→𠮷田」など実務頻出48組以上の新字体↔旧字体・異体字をワンタップ変換。Unicodeコードポイント・サロゲートペア・端末OSの明朝/ゴシック崩れ差を即診断し、互換文字の実寸<code>10.5/12/15mm</code>透過PNGも出力できます。</p>
+      <p class="subtitle" data-lang="ko">일본 실무 빈출 48쌍 이상의 신자체↔구자체/이체자(<code>高↔髙</code>, <code>崎↔﨑</code>, <code>辺↔邊/邉</code>, <code>吉↔𠮷</code> 등)를 원탭 치환하고, 각 글자의 유니코드(<code>U+XXXX</code>)·서로게이트 페어 여부 및 시스템 명조/고딕 폰트 굵기 편차·깨짐을 즉시 진단합니다.</p>
+    </section>
+
+    <section class="card">
+      <div class="tool-grid">
+        <div>
+          <label class="field-lbl" for="kyu-name">
+            <span data-lang="ja">お名前を入力（1〜4文字・サロゲートペア安全対応）</span>
+            <span data-lang="ko">성명 입력 (1~4글자 · 서로게이트 페어 안전 처리)</span>
+          </label>
+          <input id="kyu-name" class="name-input" type="text" value="髙橋" placeholder="例：高橋 / 山﨑 / 𠮷田" autocomplete="off">
+          <div class="hint" data-lang="ja">※ 入力文字に該当する旧字体・異体字があると下のボタンでワンタップ置換できます。</div>
+          <div class="hint" data-lang="ko">※ 입력한 글자에 대응하는 구자체/이체자가 있으면 아래 버튼으로 원탭 치환할 수 있습니다.</div>
+
+          <div class="sample-row">
+            <button class="sample-chip" type="button" onclick="setSample('髙橋')">髙橋</button>
+            <button class="sample-chip" type="button" onclick="setSample('山﨑')">山﨑</button>
+            <button class="sample-chip" type="button" onclick="setSample('渡邊')">渡邊</button>
+            <button class="sample-chip" type="button" onclick="setSample('齋藤')">齋藤</button>
+            <button class="sample-chip" type="button" onclick="setSample('𠮷田')">𠮷田</button>
+            <button class="sample-chip" type="button" onclick="setSample('廣瀨')">廣瀨</button>
+          </div>
+
+          <div class="kyu-action-bar">
+            <button class="kyu-mini-btn" type="button" onclick="convertAllToKyujitai()">
+              <span data-lang="ja">✨ まとめて旧字体・異体字へ変換</span>
+              <span data-lang="ko">✨ 모두 구자체·이체자로 일괄 변환</span>
+            </button>
+            <button class="kyu-mini-btn" type="button" onclick="convertAllToShinjitai()">
+              <span data-lang="ja">↩️ まとめて新字体へ戻す</span>
+              <span data-lang="ko">↩️ 모두 신자체로 되돌리기</span>
+            </button>
+          </div>
+
+          <div class="kyu-swap-box">
+            <div class="kyu-swap-title">
+              <span data-lang="ja">ワンタップ異体字スワップ（現在の入力文字に一致）</span>
+              <span data-lang="ko">원탭 이체자 치환 버튼 (현재 입력 성명 기준)</span>
+            </div>
+            <div id="swap-controls" class="kyu-swap-list"></div>
+          </div>
+
+          <div class="field-lbl">
+            <span data-lang="ja">互換文字の実寸PNG出力サイズ（pHYs DPI）</span>
+            <span data-lang="ko">호환 문자 실측 PNG 출력 크기 (pHYs 물리 DPI)</span>
+          </div>
+          <div class="size-grid" role="radiogroup" aria-label="ハンコ実寸サイズ選択">
+            <button type="button" class="size-btn active" data-mm="10.5" onclick="selectSize(10.5)">
+              <strong>10.5 mm</strong>
+              <span data-lang="ja">認印 標準</span>
+              <span data-lang="ko">막도장 표준</span>
+            </button>
+            <button type="button" class="size-btn" data-mm="12" onclick="selectSize(12)">
+              <strong>12.0 mm</strong>
+              <span data-lang="ja">銀行印 目安</span>
+              <span data-lang="ko">중형 표준</span>
+            </button>
+            <button type="button" class="size-btn" data-mm="15" onclick="selectSize(15)">
+              <strong>15.0 mm</strong>
+              <span data-lang="ja">大きめ丸印</span>
+              <span data-lang="ko">큰 원형인</span>
+            </button>
+          </div>
+
+          <button id="btn-download-png" class="btn-download" type="button" onclick="downloadHankoPng()">
+            <span data-lang="ja">⬇️ システム明朝で透過PNG（1024px・pHYs）をダウンロード</span>
+            <span data-lang="ko">⬇️ 현재 시스템 폰트 기준 투명 PNG (1024px·pHYs) 다운로드</span>
+          </button>
+          <div id="spec-strip" class="spec-strip"></div>
+        </div>
+
+        <div class="preview-box">
+          <canvas id="hanko-preview-canvas" width="1024" height="1024" aria-label="旧字体ハンコ プレビュー"></canvas>
+          <div id="preview-cap" class="preview-cap"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card" aria-label="文字別Unicode・システムフォント崩れ診断">
+      <h2 class="section-heading">
+        <span data-lang="ja">文字別 Unicode・システム明朝/ゴシック崩れ診断</span>
+        <span data-lang="ko">글자별 유니코드 · 시스템 명조/고딕 깨짐 및 굵기 편차 진단</span>
+      </h2>
+      <p class="section-sub" data-lang="ja">お使いの端末OSフォントで各文字が正しく描画されるか、明朝体とゴシック体で太さ・幅のズレ（フォールバック崩れ）が発生しないかをリアルタイム計測します。</p>
+      <p class="section-sub" data-lang="ko">각 글자의 유니코드 코드포인트(<code>U+XXXX</code>)·서로게이트 페어 여부 및 브라우저 내 시스템 명조·고딕 폰트 렌더링 잉크량/굵기 편차를 실시간 비교 진단합니다.</p>
+      <div id="diag-grid" class="diag-grid"></div>
+      <div class="ofl-banner">
+        <div data-lang="ja">
+          <strong>⚠️ なぜWeb版では端末ごとに字形が変わるのか？</strong> ブラウザ描画は端末OSのシステムフォントに依存するため、環境依存文字（<code>髙・﨑・濵・𠮷</code>など）は別書体へ置換され印影バランスが崩れる場合があります。アプリ版『電子印鑑スタジオ』は <strong>SIL OFL 1.1 の印章・書道フォント4種を完全内蔵</strong> しているため、どのスマートフォンでも<strong>文字崩れ0%・均一な太さ</strong>で実寸出力できます。
+        </div>
+        <div data-lang="ko">
+          <strong>⚠️ 웹 도구에서 기기마다 글꼴이 달라지는 이유:</strong> 웹 브라우저는 OS 기본 폰트에 의존하므로 환경의존문자(<code>髙·﨑·濵·𠮷</code> 등)가 다른 서체로 폴백되어 굵기 편차나 두부(□) 깨짐이 발생할 수 있습니다. 앱 버전 『전자도장 스튜디오』는 <strong>SIL OFL 1.1 인장·서예 폰트 4종을 오프라인 내장</strong>해 기종과 무관하게 <strong>깨짐 0%</strong>로 출력합니다.
+        </div>
+      </div>
+    </section>
+
+    <div id="tool-conversion-mount"></div>
+
+    <section class="card" aria-label="新字体・旧字体・異体字 48組以上クイック辞典">
+      <h2 class="section-heading">
+        <span data-lang="ja">実務頻出 新字体↔旧字体・異体字 クイック辞典（全48組）</span>
+        <span data-lang="ko">일본 실무 빈출 신자체↔구자체·이체자 48쌍 퀵 사전</span>
+      </h2>
+      <p class="section-sub" data-lang="ja">文字をタップすると上の入力欄にすぐ反映（同一グループの文字は自動置換・未含文字は末尾追加）できます。</p>
+      <p class="section-sub" data-lang="ko">사전 속 한자를 클릭하면 상단 입력창에 즉시 치환(또는 추가)되어 실시간 진단과 도장 미리보기에 반영됩니다.</p>
+      <div class="dict-search-row">
+        <input id="dict-filter" class="dict-search-input" type="text" placeholder="漢字・読み・例で検索（例：たか / さき / なべ / 髙 / 𠮷）" autocomplete="off">
+        <span id="dict-count" class="dict-count"></span>
+      </div>
+      <div id="dict-grid" class="dict-grid"></div>
+    </section>
+
+    <section class="card" aria-label="よくある質問">
+      <h2 class="section-heading">
+        <span data-lang="ja">よくある質問（旧字体・異体字ハンコ診断）</span>
+        <span data-lang="ko">자주 묻는 질문 (구자체·이체자 진단기)</span>
+      </h2>
+      <div class="faq-list" data-lang="ja">
+        <div class="faq-item">
+          <h3>Q. 「髙」「﨑」「𠮷」がWordやWebツールで太さが違ったり□になるのはなぜですか？</h3>
+          <p>これらの文字は環境依存文字（CJK互換漢字やUnicode拡張Bのサロゲートペア）のため、標準フォントに字形が収録されておらず別フォントへ自動代替されるためです。アプリ版では内蔵のSIL OFL 1.1書体4種で均一に描画します。</p>
+        </div>
+        <div class="faq-item">
+          <h3>Q. サロゲートペア文字「𠮷（つちよし）」を入れても2文字扱いになりませんか？</h3>
+          <p>はい。Unicodeコードポイント単位（Array.from）で正確に1文字として処理するため、縦書き配置や文字数カウントが崩れません。</p>
+        </div>
+        <div class="faq-item">
+          <h3>Q. 作成した旧字体透過PNGの物理サイズ仕様は？</h3>
+          <p>1024×1024px・背景完全透過（Alpha=0）で、選択した10.5mm・12.0mm・15.0mmに対応するpHYs物理DPIチャンクをPNG内部に直接記録して出力します。</p>
+        </div>
+      </div>
+      <div class="faq-list" data-lang="ko">
+        <div class="faq-item">
+          <h3>Q. 髙·﨑·𠮷 같은 글자가 웹 도구에서 굵기가 다르거나 깨지는 이유는 무엇인가요?</h3>
+          <p>CJK 호환 한자나 UTF-16 서로게이트 페어(확장 영역) 글자는 OS 기본 폰트에 글리프가 빠져 다른 폰트로 대체되기 때문입니다. 앱 버전은 SIL OFL 1.1 인장·서예 폰트 4종을 내장해 깨짐 0%로 출력합니다.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Q. 서로게이트 페어(𠮷) 입력 시 2글자로 잘못 잘리지 않나요?</h3>
+          <p>아니요. <code>Array.from()</code> 기반 유니코드 코드포인트 단위로 처리하여 1글자로 정확히 진단 및 세로 배치합니다.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Q. 다운로드되는 PNG 파일의 규격은 어떻게 되나요?</h3>
+          <p>1024×1024px 배경투명(Alpha=0) PNG이며, 선택한 10.5 / 12.0 / 15.0mm에 맞는 <code>pHYs</code> 물리 해상도 청크가 자동 주입됩니다.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div id="other-tools-mount"></div>
+    </section>
+
+    <div id="compliance-mount"></div>
+    <div id="footer-mount"></div>
+  </div>
+
+  <script src="../shared/hanko-web-core.js"></script>
+  <script>
+    var selectedMm = 10.5;
+    var DIM = 1024;
+    var VERMILION = "#D9381E";
+    var SYSTEM_MINCHO_FONT = '"Hiragino Mincho ProN", "Yu Mincho", "YuMincho", "Noto Serif JP", "MS PMincho", serif';
+    var SYSTEM_GOTHIC_FONT = '"Hiragino Sans", "Yu Gothic", "Noto Sans JP", Meiryo, sans-serif';
+
+    // 48+ practical Japanese Shinji <-> Kyujitai / Itaiji pairs
+    var KYUJITAI_DB = [
+      { shin: "高", vars: ["髙"], reading: "たか・はしごだか", ex: "高橋→髙橋" },
+      { shin: "崎", vars: ["﨑"], reading: "さき・たつさき", ex: "山崎→山﨑" },
+      { shin: "辺", vars: ["邊", "邉"], reading: "べ・なべ", ex: "渡辺→渡邊・渡邉" },
+      { shin: "斎", vars: ["齋", "齊", "斉"], reading: "さい", ex: "斎藤→齋藤・齊藤" },
+      { shin: "吉", vars: ["𠮷"], reading: "よし・つちよし", ex: "吉田→𠮷田" },
+      { shin: "沢", vars: ["澤"], reading: "さわ", ex: "黒沢→黒澤" },
+      { shin: "浜", vars: ["濱", "濵"], reading: "はま", ex: "横浜→横濱・横濵" },
+      { shin: "広", vars: ["廣"], reading: "ひろ", ex: "広瀬→廣瀬" },
+      { shin: "国", vars: ["國"], reading: "くに", ex: "国分→國分" },
+      { shin: "桜", vars: ["櫻"], reading: "さくら", ex: "桜井→櫻井" },
+      { shin: "学", vars: ["學"], reading: "まなぶ・がく", ex: "学→學" },
+      { shin: "栄", vars: ["榮"], reading: "えい・さかえ", ex: "栄→榮" },
+      { shin: "万", vars: ["萬"], reading: "まん・よろず", ex: "万田→萬田" },
+      { shin: "竜", vars: ["龍"], reading: "りゅう・たつ", ex: "竜崎→龍﨑" },
+      { shin: "黒", vars: ["黑"], reading: "くろ", ex: "黒田→黑田" },
+      { shin: "増", vars: ["增"], reading: "ます", ex: "増田→增田" },
+      { shin: "徳", vars: ["德"], reading: "とく", ex: "徳川→德川" },
+      { shin: "横", vars: ["橫"], reading: "よこ", ex: "横山→橫山" },
+      { shin: "青", vars: ["靑"], reading: "あお", ex: "青木→靑木" },
+      { shin: "真", vars: ["眞"], reading: "ま・しん", ex: "真鍋→眞鍋" },
+      { shin: "島", vars: ["嶋", "嶌"], reading: "しま", ex: "中島→中嶋・中嶌" },
+      { shin: "渋", vars: ["澁"], reading: "しぶ", ex: "渋谷→澁谷" },
+      { shin: "滝", vars: ["瀧"], reading: "たき", ex: "滝川→瀧川" },
+      { shin: "塚", vars: ["塚"], reading: "つか", ex: "大塚→大塚" },
+      { shin: "富", vars: ["冨"], reading: "とみ", ex: "富田→冨田" },
+      { shin: "柳", vars: ["栁"], reading: "やなぎ", ex: "柳沢→栁澤" },
+      { shin: "関", vars: ["關"], reading: "せき", ex: "関口→關口" },
+      { shin: "塩", vars: ["鹽"], reading: "しお", ex: "塩田→鹽田" },
+      { shin: "浅", vars: ["淺"], reading: "あさ", ex: "浅野→淺野" },
+      { shin: "松", vars: ["枩"], reading: "まつ", ex: "松本→枩本" },
+      { shin: "梅", vars: ["梅"], reading: "うめ", ex: "梅田→梅田" },
+      { shin: "神", vars: ["神"], reading: "かみ・じん", ex: "神田→神田" },
+      { shin: "福", vars: ["福"], reading: "ふく", ex: "福島→福島" },
+      { shin: "祥", vars: ["祥"], reading: "しょう", ex: "祥→祥" },
+      { shin: "猪", vars: ["猪"], reading: "いの", ex: "猪瀬→猪瀬" },
+      { shin: "鶴", vars: ["鶴"], reading: "つる", ex: "鶴田→鶴田" },
+      { shin: "瀬", vars: ["瀨"], reading: "せ", ex: "広瀬→廣瀨" },
+      { shin: "満", vars: ["滿"], reading: "みつ・まん", ex: "満田→滿田" },
+      { shin: "実", vars: ["實"], reading: "み・じつ", ex: "実川→實川" },
+      { shin: "宝", vars: ["寶"], reading: "たから", ex: "宝田→寶田" },
+      { shin: "穂", vars: ["穗"], reading: "ほ", ex: "穂積→穗積" },
+      { shin: "亀", vars: ["龜"], reading: "かめ", ex: "亀井→龜井" },
+      { shin: "鉄", vars: ["鐵"], reading: "てつ", ex: "鉄→鐵" },
+      { shin: "会", vars: ["會"], reading: "あい・かい", ex: "会田→會田" },
+      { shin: "条", vars: ["條"], reading: "じょう", ex: "北条→北條" },
+      { shin: "峰", vars: ["峯"], reading: "みね", ex: "峰岸→峯岸" },
+      { shin: "恵", vars: ["惠"], reading: "めぐみ・けい", ex: "恵→惠" },
+      { shin: "豊", vars: ["豐"], reading: "とよ", ex: "豊田→豐田" }
+    ];
+
+    // Fast lookup map: char -> entry
+    var CHAR_TO_ENTRY = {};
+    (function buildLookup() {
+      for (var i = 0; i < KYUJITAI_DB.length; i++) {
+        var e = KYUJITAI_DB[i];
+        CHAR_TO_ENTRY[e.shin] = e;
+        for (var j = 0; j < e.vars.length; j++) {
+          CHAR_TO_ENTRY[e.vars[j]] = e;
+        }
+      }
+    })();
+
+    function getNameChars() {
+      var input = document.getElementById("kyu-name");
+      var raw = (input ? input.value : "髙橋").replace(/\s+/g, "");
+      var chars = Array.from(raw).slice(0, 4);
+      if (chars.length === 0) return ["髙", "橋"];
+      return chars;
+    }
+
+    function setInputChars(chars) {
+      var input = document.getElementById("kyu-name");
+      if (input) input.value = chars.slice(0, 4).join("");
+      updateAll();
+    }
+
+    function getCodePointHex(ch) {
+      var cp = ch.codePointAt(0);
+      var hex = cp.toString(16).toUpperCase();
+      while (hex.length < 4) hex = "0" + hex;
+      return "U+" + hex;
+    }
+
+    function classifyCharRisk(ch) {
+      var cp = ch.codePointAt(0);
+      var isSurrogate = ch.length > 1 || cp > 0xFFFF;
+      var isCompat = (cp >= 0xF900 && cp <= 0xFAFF) || (cp >= 0x2F800 && cp <= 0x2FA1F);
+      var entry = CHAR_TO_ENTRY[ch];
+      var isVariant = !!(entry && entry.shin !== ch);
+
+      if (isSurrogate) {
+        return {
+          level: "high",
+          isSurrogate: true,
+          jaLabel: "高リスク（サロゲートペア / 拡張漢字）",
+          koLabel: "고위험 (서로게이트 페어 / 확장 한자)"
+        };
+      }
+      if (isCompat || isVariant) {
+        return {
+          level: "warn",
+          isSurrogate: false,
+          jaLabel: "注意（旧字体・環境依存文字）",
+          koLabel: "주의 (구자체·환경의존문자)"
+        };
+      }
+      return {
+        level: "ok",
+        isSurrogate: false,
+        jaLabel: "標準（一般新字体）",
+        koLabel: "안전 (표준 신자체)"
+      };
+    }
+
+    // Measure pixel ink & bounding box on an offscreen 64x64 canvas to detect font differences
+    var measureCanvas = document.createElement("canvas");
+    measureCanvas.width = 64;
+    measureCanvas.height = 64;
+    var measureCtx = measureCanvas.getContext("2d", { willReadFrequently: true });
+
+    function measureGlyphInk(ch, fontStack) {
+      measureCtx.clearRect(0, 0, 64, 64);
+      measureCtx.fillStyle = "#000000";
+      measureCtx.textAlign = "center";
+      measureCtx.textBaseline = "middle";
+      measureCtx.font = "700 44px " + fontStack;
+      measureCtx.fillText(ch, 32, 32);
+      var data = measureCtx.getImageData(0, 0, 64, 64).data;
+      var ink = 0;
+      for (var i = 3; i < data.length; i += 4) {
+        if (data[i] > 40) ink++;
+      }
+      return ink;
+    }
+
+    function drawMaruinStamp(canvas, chars) {
+      var ctx = canvas.getContext("2d");
+      var w = canvas.width;
+      var h = canvas.height;
+      ctx.clearRect(0, 0, w, h); // Alpha=0 transparent background
+
+      var cx = w / 2;
+      var cy = h / 2;
+      var radius = w * 0.42;
+      var strokeW = w * 0.056;
+
+      ctx.strokeStyle = VERMILION;
+      ctx.fillStyle = VERMILION;
+      ctx.lineWidth = strokeW;
+      ctx.beginPath();
+      ctx.arc(cx, cy, radius, 0, Math.PI * 2);
+      ctx.stroke();
+
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+
+      var innerR = radius - strokeW * 0.85;
+      if (chars.length === 1) {
+        ctx.font = "700 " + Math.round(innerR * 1.15) + "px " + SYSTEM_MINCHO_FONT;
+        ctx.fillText(chars[0], cx, cy + 8);
+      } else if (chars.length === 2) {
+        var f2 = Math.round(innerR * 0.78);
+        ctx.font = "700 " + f2 + "px " + SYSTEM_MINCHO_FONT;
+        ctx.fillText(chars[0], cx, cy - innerR * 0.36);
+        ctx.fillText(chars[1], cx, cy + innerR * 0.40);
+      } else if (chars.length === 3) {
+        var f3 = Math.round(innerR * 0.54);
+        ctx.font = "700 " + f3 + "px " + SYSTEM_MINCHO_FONT;
+        ctx.fillText(chars[0], cx, cy - innerR * 0.54);
+        ctx.fillText(chars[1], cx, cy + 4);
+        ctx.fillText(chars[2], cx, cy + innerR * 0.58);
+      } else {
+        var f4 = Math.round(innerR * 0.52);
+        ctx.font = "700 " + f4 + "px " + SYSTEM_MINCHO_FONT;
+        var dx = innerR * 0.32;
+        var dy = innerR * 0.34;
+        ctx.fillText(chars[0], cx + dx, cy - dy);
+        ctx.fillText(chars[1], cx + dx, cy + dy + 4);
+        ctx.fillText(chars[2], cx - dx, cy - dy);
+        ctx.fillText(chars[3], cx - dx, cy + dy + 4);
+      }
+    }
+
+    function swapCharAt(index, newChar) {
+      var chars = getNameChars();
+      if (index >= 0 && index < chars.length) {
+        chars[index] = newChar;
+        setInputChars(chars);
+      }
+    }
+
+    function convertAllToKyujitai() {
+      var chars = getNameChars();
+      var next = chars.map(function(ch) {
+        var e = CHAR_TO_ENTRY[ch];
+        return (e && e.vars.length > 0) ? e.vars[0] : ch;
+      });
+      setInputChars(next);
+    }
+
+    function convertAllToShinjitai() {
+      var chars = getNameChars();
+      var next = chars.map(function(ch) {
+        var e = CHAR_TO_ENTRY[ch];
+        return e ? e.shin : ch;
+      });
+      setInputChars(next);
+    }
+
+    function applyDictChar(ch) {
+      var input = document.getElementById("kyu-name");
+      var raw = (input ? input.value : "").replace(/\s+/g, "");
+      var chars = Array.from(raw);
+      var entry = CHAR_TO_ENTRY[ch];
+      var replaced = false;
+      if (entry) {
+        var group = [entry.shin].concat(entry.vars);
+        for (var i = 0; i < chars.length; i++) {
+          if (group.indexOf(chars[i]) !== -1) {
+            chars[i] = ch;
+            replaced = true;
+            break;
+          }
+        }
+      }
+      if (!replaced) {
+        if (chars.length >= 4) {
+          chars[0] = ch;
+        } else {
+          chars.push(ch);
+        }
+      }
+      setInputChars(chars);
+      if (input) input.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+
+    function renderSwapControls(chars, isKo) {
+      var box = document.getElementById("swap-controls");
+      if (!box) return;
+      var html = "";
+      for (var i = 0; i < chars.length; i++) {
+        var ch = chars[i];
+        var entry = CHAR_TO_ENTRY[ch];
+        if (!entry) continue;
+        var candidates = [entry.shin].concat(entry.vars).filter(function(c) { return c !== ch; });
+        for (var j = 0; j < candidates.length; j++) {
+          var target = candidates[j];
+          html += '<button class="kyu-swap-pill" type="button" data-idx="' + i + '" data-ch="' + target + '">' +
+            ch + ' → ' + target + '</button>';
+        }
+      }
+      if (!html) {
+        box.innerHTML = '<p class="kyu-empty-note">' +
+          (isKo
+            ? "현재 입력 성명에 등록된 구자체·이체자 후보가 없습니다. 아래 48쌍 사전에서 직접 선택해 보세요."
+            : "現在の入力文字に一致する旧字体・異体字候補はありません。下の48組辞典から直接選択できます。") +
+          '</p>';
+        return;
+      }
+      box.innerHTML = html;
+      box.querySelectorAll(".kyu-swap-pill").forEach(function(btn) {
+        btn.addEventListener("click", function() {
+          swapCharAt(Number(btn.getAttribute("data-idx")), btn.getAttribute("data-ch"));
+        });
+      });
+    }
+
+    function renderDiagnostics(chars, isKo) {
+      var grid = document.getElementById("diag-grid");
+      if (!grid) return;
+      var html = "";
+      for (var i = 0; i < chars.length; i++) {
+        var ch = chars[i];
+        var hex = getCodePointHex(ch);
+        var risk = classifyCharRisk(ch);
+        var minchoInk = measureGlyphInk(ch, SYSTEM_MINCHO_FONT);
+        var gothicInk = measureGlyphInk(ch, SYSTEM_GOTHIC_FONT);
+        var diffPct = Math.max(minchoInk, gothicInk) > 0
+          ? Math.round((Math.abs(minchoInk - gothicInk) / Math.max(minchoInk, gothicInk)) * 100)
+          : 0;
+        var inkOk = minchoInk > 35;
+
+        var riskClass = risk.level === "high" ? "risk-high" : (risk.level === "warn" ? "risk-warn" : "risk-ok");
+        var riskText = isKo ? risk.koLabel : risk.jaLabel;
+        var surrogateNote = risk.isSurrogate
+          ? (isKo ? "UTF-16 서로게이트 페어 (2 코드유닛 · Array.from 안전)" : "UTF-16 サロゲートペア（2コードユニット・Array.from安全処理）")
+          : (isKo ? "BMP 기본 다국어 평면 (1 코드유닛)" : "BMP 基本多言語面（1コードユニット）");
+        var renderNote = !inkOk
+          ? (isKo ? "⚠️ 현재 기기 시스템 폰트 결락/깨짐 의심 — 앱 내장 폰트 권장" : "⚠️ 端末システムフォント欠落・崩れの疑い（アプリ内蔵フォント推奨）")
+          : (isKo
+            ? ("명조/고딕 잉크 편차: " + diffPct + "% (명조 " + minchoInk + "px / 고딕 " + gothicInk + "px)")
+            : ("明朝/ゴシック太さ・描画差：" + diffPct + "%（明朝 " + minchoInk + "px / ゴシック " + gothicInk + "px）"));
+
+        html +=
+          '<div class="diag-card">' +
+            '<div class="diag-head">' +
+              '<div class="diag-char-meta">' +
+                '<span class="diag-char-big">' + ch + '</span>' +
+                '<span class="diag-code">' + hex + '</span>' +
+              '</div>' +
+              '<span class="risk-tag ' + riskClass + '">' + riskText + '</span>' +
+            '</div>' +
+            '<div class="font-cmp-row">' +
+              '<div class="font-cmp-cell">' +
+                '<div class="font-cmp-lbl">' + (isKo ? "시스템 명조" : "システム明朝") + '</div>' +
+                '<div class="font-cmp-glyph font-mincho">' + ch + '</div>' +
+              '</div>' +
+              '<div class="font-cmp-cell">' +
+                '<div class="font-cmp-lbl">' + (isKo ? "시스템 고딕" : "システムゴシック") + '</div>' +
+                '<div class="font-cmp-glyph font-gothic">' + ch + '</div>' +
+              '</div>' +
+            '</div>' +
+            '<div class="diag-info">' +
+              '<div>' + surrogateNote + '</div>' +
+              '<div>' + renderNote + '</div>' +
+            '</div>' +
+          '</div>';
+      }
+      grid.innerHTML = html;
+    }
+
+    function renderDictionary() {
+      var filterEl = document.getElementById("dict-filter");
+      var q = (filterEl ? filterEl.value : "").trim().toLowerCase();
+      var grid = document.getElementById("dict-grid");
+      var countEl = document.getElementById("dict-count");
+      var isKo = document.body.classList.contains("lang-ko");
+      if (!grid) return;
+
+      var matched = KYUJITAI_DB.filter(function(e) {
+        if (!q) return true;
+        var hay = (e.shin + e.vars.join("") + e.reading + e.ex).toLowerCase();
+        return hay.indexOf(q) !== -1;
+      });
+
+      if (countEl) {
+        countEl.textContent = isKo
+          ? ("표시 중: " + matched.length + " / " + KYUJITAI_DB.length + "쌍")
+          : ("表示中：" + matched.length + " / " + KYUJITAI_DB.length + "組");
+      }
+
+      var html = "";
+      for (var i = 0; i < matched.length; i++) {
+        var item = matched[i];
+        var btns = '<button class="dict-char-btn" type="button" data-ch="' + item.shin + '">' + item.shin + '</button><span>↔</span>';
+        for (var j = 0; j < item.vars.length; j++) {
+          btns += '<button class="dict-char-btn is-variant" type="button" data-ch="' + item.vars[j] + '">' + item.vars[j] + '</button>';
+        }
+        html +=
+          '<div class="dict-card">' +
+            '<div class="dict-pair-row">' + btns + '</div>' +
+            '<div class="dict-note">' + item.ex + '（' + item.reading + '）</div>' +
+          '</div>';
+      }
+      grid.innerHTML = html;
+      grid.querySelectorAll(".dict-char-btn").forEach(function(btn) {
+        btn.addEventListener("click", function() {
+          applyDictChar(btn.getAttribute("data-ch"));
+        });
+      });
+    }
+
+    function updateAll() {
+      var chars = getNameChars();
+      var canvas = document.getElementById("hanko-preview-canvas");
+      drawMaruinStamp(canvas, chars);
+
+      var metrics = window.HankoWebCore.calcPhysMetrics(selectedMm, DIM);
+      var isKo = document.body.classList.contains("lang-ko");
+
+      renderSwapControls(chars, isKo);
+      renderDiagnostics(chars, isKo);
+
+      var strip = document.getElementById("spec-strip");
+      if (strip) {
+        strip.textContent = isKo
+          ? ("출력 규격: 1024×1024px 배경투명(Alpha=0) · " + selectedMm + "mm (pHYs = " + metrics.ppm + " px/m, 약 " + metrics.dpi + " DPI)")
+          : ("出力仕様：1024×1024px 背景透過（Alpha=0）｜ 物理サイズ " + selectedMm + "mm（pHYs = " + metrics.ppm + " px/m ・ 約" + metrics.dpi + " DPI）");
+      }
+      var cap = document.getElementById("preview-cap");
+      if (cap) {
+        cap.textContent = isKo
+          ? ("실시간 미리보기 (" + chars.join("") + " · " + selectedMm + "mm · 시스템 명조)")
+          : ("リアルタイムプレビュー（" + chars.join("") + " ・ " + selectedMm + "mm ・ システム明朝）");
+      }
+    }
+
+    function downloadHankoPng() {
+      var chars = getNameChars();
+      var canvas = document.getElementById("hanko-preview-canvas");
+      updateAll();
+      var filename = "hanko_kyujitai_" + String(selectedMm).replace(".", "_") + "mm.png";
+      window.HankoWebCore.downloadPhysPng(canvas, filename, selectedMm, DIM);
+    }
+
+    window.__buildHankoPngInfo = function() {
+      var canvas = document.getElementById("hanko-preview-canvas");
+      updateAll();
+      return window.HankoWebCore.buildPngInfoForQa(canvas, selectedMm, DIM);
+    };
+
+    function setSample(name) {
+      var input = document.getElementById("kyu-name");
+      if (input) input.value = name;
+      updateAll();
+    }
+
+    function selectSize(mm) {
+      selectedMm = mm;
+      document.querySelectorAll(".size-btn").forEach(function(btn) {
+        btn.classList.toggle("active", Number(btn.getAttribute("data-mm")) === Number(mm));
+      });
+      updateAll();
+    }
+
+    function setLang(lang) {
+      window.HankoWebCore.applyLanguage(lang, function() {
+        updateAll();
+        renderDictionary();
+      });
+    }
+
+    (function initTool() {
+      window.HankoWebCore.mountTopBar("topbar-mount", { currentSlug: "kyujitai-checker" });
+      window.HankoWebCore.mountClusterNav("cluster-nav-mount", "kyujitai-checker");
+      window.HankoWebCore.mountConversionWidget("tool-conversion-mount", "kyujitai-checker");
+      window.HankoWebCore.mountToolClusterGrid("other-tools-mount", {
+        currentSlug: "kyujitai-checker",
+        excludeSlug: "kyujitai-checker"
+      });
+      window.HankoWebCore.mountComplianceNotice("compliance-mount");
+      window.HankoWebCore.mountFooter("footer-mount", { currentSlug: "kyujitai-checker" });
+
+      var langState = window.HankoWebCore.initLanguageState();
+      var input = document.getElementById("kyu-name");
+      if (input) {
+        input.addEventListener("input", updateAll);
+      }
+      var filterEl = document.getElementById("dict-filter");
+      if (filterEl) {
+        filterEl.addEventListener("input", renderDictionary);
+      }
+      setLang(langState.lang);
+    })();
+  </script>
+</body>
+</html>

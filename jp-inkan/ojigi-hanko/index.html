@@ -1,0 +1,547 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Expires" content="0">
+  <title>お辞儀印（斜め印）-15°〜+15° 無料作成ツール｜Excel・Word実寸透過PNG</title>
+  <meta name="description" content="100%ブラウザ内処理（外部送信ゼロ）。上司への稟議書や回覧板で使われる左傾き10°・15°の「お辞儀印（斜め印）」を、枠ごと回転・文字のみ回転を選んで10.5/12/15mm実寸pHYs付き1024px背景透過PNGで無料作成。">
+  <link rel="canonical" href="https://koo-by.github.io/jp-inkan/ojigi-hanko/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://koo-by.github.io/jp-inkan/ojigi-hanko/">
+  <meta property="og:title" content="お辞儀印（斜め印）無料作成Webツール｜-15°〜+15°実寸透過PNG">
+  <meta property="og:description" content="左10°・15°ワンタップ対応。印影全体回転と外枠固定・文字回転を切り替え、Excel/Wordで巨大化しないpHYs実寸透過PNGを3秒生成。">
+  <meta property="og:image" content="https://koo-by.github.io/press_hero_1200x630.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "お辞儀印（斜め印）実寸透過PNG無料作成ツール",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "Web",
+    "inLanguage": "ja",
+    "url": "https://koo-by.github.io/jp-inkan/ojigi-hanko/",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "JPY"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Jisik Gongbang"
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "お辞儀印（斜め印）とは何ですか？どちらに何ど傾けるのが一般的ですか？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "日本の社内稟議書や回覧板で、左隣の上司の押印欄に向かって頭を下げるように印影を左へ傾けて押すビジネスマナーです。実務では読みやすさを保ちながら控えめな敬意を示す左10°（-10°）が定番で、より強調したい場合は左15°（-15°）が使われます。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "「印影全体を回転」と「外枠固定・文字のみ回転」の違いは何ですか？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "「印影全体を回転」は実物のハンコを手首で傾けて押した自然な印象を再現します。「外枠固定・文字のみ回転」は真円の外枠を枠線にきれいに収めつつ、中の苗字だけをお辞儀角度に傾けたいExcel・Word表向けの設定です。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "作成したお辞儀印PNGをExcelやWordに貼ると大きくなりませんか？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "本ツールは1024×1024pxの背景透過PNGに10.5mm・12mm・15mmの物理サイズ（pHYsチャンク）を直接書き込むため、ExcelやWordへ貼り付けても27cmに巨大化せず実寸で配置できます。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "入力した苗字や生成した印影はサーバーに保存されますか？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "いいえ。すべての描画とPNG生成はブラウザ内（Canvas API）で完結し、外部サーバーへ送信・保存されることは一切ありません。"
+        }
+      }
+    ]
+  }
+  </script>
+  <link rel="stylesheet" href="../shared/hanko-web.css">
+  <style>
+    .ctrl-group { margin-bottom: 16px; }
+    .slider-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+    .angle-badge {
+      display: inline-block;
+      background: var(--crimson-50);
+      color: var(--crimson-800);
+      border: 1px solid #fecaca;
+      border-radius: 999px;
+      padding: 2px 10px;
+      font-size: 13px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+    }
+    .angle-range {
+      width: 100%;
+      accent-color: var(--vermilion);
+      cursor: pointer;
+      margin: 4px 0 10px;
+    }
+    .preset-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+    @media (max-width: 480px) {
+      .preset-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    .preset-btn {
+      appearance: none;
+      border: 1.5px solid #cbd5e1;
+      background: #ffffff;
+      border-radius: 10px;
+      padding: 8px 6px;
+      cursor: pointer;
+      text-align: center;
+      color: var(--slate-900);
+    }
+    .preset-btn strong { display: block; font-size: 14px; font-weight: 800; }
+    .preset-btn span { display: block; font-size: 11px; color: var(--slate-500); }
+    .preset-btn.active {
+      border-color: var(--vermilion);
+      background: var(--crimson-50);
+      color: var(--crimson-800);
+    }
+    .preset-btn.active span { color: var(--crimson-800); font-weight: 700; }
+    .mode-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+    @media (max-width: 480px) {
+      .mode-grid { grid-template-columns: 1fr; }
+    }
+    .mode-btn {
+      appearance: none;
+      border: 2px solid #cbd5e1;
+      background: #ffffff;
+      border-radius: 12px;
+      padding: 10px 12px;
+      cursor: pointer;
+      text-align: left;
+      color: var(--slate-900);
+    }
+    .mode-btn strong { display: block; font-size: 13.5px; font-weight: 800; }
+    .mode-btn span { display: block; font-size: 11.5px; color: var(--slate-500); margin-top: 2px; }
+    .mode-btn.active {
+      border-color: var(--vermilion);
+      background: var(--crimson-50);
+      color: var(--crimson-800);
+    }
+    .mode-btn.active span { color: var(--crimson-800); }
+  </style>
+</head>
+<body class="lang-ja">
+  <div class="wrap">
+    <div id="topbar-mount"></div>
+    <div id="cluster-nav-mount"></div>
+
+    <section class="card">
+      <span class="hero-badge" data-lang="ja">無料・登録不要・日本商習慣「お辞儀印」専用（100%ブラウザ完結）</span>
+      <span class="hero-badge" data-lang="ko">무료·가입 불필요·일본 관례 '오지기인(기울임 도장)' 전용 (100% 온디바이스)</span>
+      <h1 data-lang="ja">お辞儀印（斜め印）-15°〜+15° 透過PNG無料作成ツール</h1>
+      <h1 data-lang="ko">오지기인(기울임 도장) -15°~+15° 실측 투명 PNG 무료 생성기</h1>
+      <p class="subtitle" data-lang="ja">稟議書や社内回覧で上司側へ少し傾けて押す「お辞儀印（斜め印）」を1°単位で自在に作成。定番の左傾き10°・15°ワンタップ切替、印影全体回転／外枠固定・文字のみ回転の選択に対応し、Excel・Wordで巨大化しない実寸pHYs入り1024px背景透過PNGを即ダウンロードできます。</p>
+      <p class="subtitle" data-lang="ko">일본 사내 품의서·회람판에서 상사 쪽(왼쪽)으로 살짝 기울여 찍는 '오지기인(お辞儀印)'을 1° 단위로 정밀 생성합니다. 관례 좌경사 -10°/-15° 원탭 프리셋과 전체 회전/테두리 고정·문자 회전 전환을 지원하며, Excel·Word 실측 <code>pHYs</code> 1024px 투명 PNG를 즉시 출력합니다.</p>
+    </section>
+
+    <section class="card">
+      <div class="tool-grid">
+        <div>
+          <div class="ctrl-group">
+            <label class="field-lbl" for="ojigi-name">
+              <span data-lang="ja">お名前（苗字 1〜4文字）</span>
+              <span data-lang="ko">성씨 입력 (1~4글자)</span>
+            </label>
+            <input id="ojigi-name" class="name-input" type="text" maxlength="4" value="佐藤" placeholder="例：佐藤" autocomplete="off">
+            <div class="hint" data-lang="ja">※ 1〜3文字は縦書き、4文字は2×2配列（右上→右下→左上→左下）で描画します。</div>
+            <div class="hint" data-lang="ko">※ 1~3글자는 세로쓰기, 4글자는 전통 2×2 배열(우상→우하→좌상→좌하)로 그려집니다.</div>
+            <div class="sample-row">
+              <button class="sample-chip" type="button" onclick="setSampleName('佐藤')">佐藤</button>
+              <button class="sample-chip" type="button" onclick="setSampleName('鈴木')">鈴木</button>
+              <button class="sample-chip" type="button" onclick="setSampleName('高橋')">高橋</button>
+              <button class="sample-chip" type="button" onclick="setSampleName('佐々木')">佐々木</button>
+            </div>
+          </div>
+
+          <div class="ctrl-group">
+            <div class="slider-head">
+              <label class="field-lbl" for="ojigi-angle" style="margin:0;">
+                <span data-lang="ja">傾き角度（-15° 左傾き 〜 +15° 右傾き）</span>
+                <span data-lang="ko">기울기 각도 (-15° 좌경사 ~ +15° 우경사)</span>
+              </label>
+              <span id="angle-readout" class="angle-badge">-10°</span>
+            </div>
+            <input id="ojigi-angle" class="angle-range" type="range" min="-15" max="15" step="1" value="-10">
+            <div class="preset-grid" role="group" aria-label="傾きプリセット">
+              <button type="button" class="preset-btn" data-deg="-15" onclick="selectAngle(-15)">
+                <strong>-15°</strong>
+                <span data-lang="ja">丁寧なお辞儀</span>
+                <span data-lang="ko">깊은 좌경사</span>
+              </button>
+              <button type="button" class="preset-btn active" data-deg="-10" onclick="selectAngle(-10)">
+                <strong>-10°</strong>
+                <span data-lang="ja">定番・左傾き</span>
+                <span data-lang="ko">일본 관례 표준</span>
+              </button>
+              <button type="button" class="preset-btn" data-deg="0" onclick="selectAngle(0)">
+                <strong>0°</strong>
+                <span data-lang="ja">まっすぐ</span>
+                <span data-lang="ko">정위치</span>
+              </button>
+              <button type="button" class="preset-btn" data-deg="10" onclick="selectAngle(10)">
+                <strong>+10°</strong>
+                <span data-lang="ja">右傾き</span>
+                <span data-lang="ko">우경사</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="ctrl-group">
+            <div class="field-lbl">
+              <span data-lang="ja">回転方式の選択</span>
+              <span data-lang="ko">회전 방식 선택</span>
+            </div>
+            <div class="mode-grid" role="radiogroup" aria-label="回転方式">
+              <button type="button" class="mode-btn active" data-mode="whole" onclick="selectRotateMode('whole')">
+                <strong data-lang="ja">印影全体を回転</strong>
+                <strong data-lang="ko">인영 전체 회전</strong>
+                <span data-lang="ja">実物の押印に近い自然な傾き</span>
+                <span data-lang="ko">실물 도장을 기울여 찍은 자연스러움</span>
+              </button>
+              <button type="button" class="mode-btn" data-mode="text" onclick="selectRotateMode('text')">
+                <strong data-lang="ja">外枠固定・文字のみ回転</strong>
+                <strong data-lang="ko">테두리 고정·문자만 회전</strong>
+                <span data-lang="ja">真円の枠を保ち文字だけお辞儀</span>
+                <span data-lang="ko">정원 테두리 유지·내부 글자만 기울임</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="ctrl-group">
+            <div class="field-lbl">
+              <span data-lang="ja">Excel / Word 実寸サイズ（pHYs DPI）</span>
+              <span data-lang="ko">Excel / Word 실측 크기 (PNG pHYs DPI)</span>
+            </div>
+            <div class="size-grid" role="radiogroup" aria-label="実寸サイズ選択">
+              <button type="button" class="size-btn active" data-mm="10.5" onclick="selectSize(10.5)">
+                <strong>10.5 mm</strong>
+                <span data-lang="ja">認印 標準</span>
+                <span data-lang="ko">막도장 표준</span>
+              </button>
+              <button type="button" class="size-btn" data-mm="12" onclick="selectSize(12)">
+                <strong>12.0 mm</strong>
+                <span data-lang="ja">やや大きめ</span>
+                <span data-lang="ko">중형 표준</span>
+              </button>
+              <button type="button" class="size-btn" data-mm="15" onclick="selectSize(15)">
+                <strong>15.0 mm</strong>
+                <span data-lang="ja">大きめ丸印</span>
+                <span data-lang="ko">큰 원형인</span>
+              </button>
+            </div>
+          </div>
+
+          <button id="btn-download-png" class="btn-download" type="button" onclick="downloadOjigiPng()">
+            <span data-lang="ja">⬇️ お辞儀印 透過PNG（1024px・実寸pHYs）をダウンロード</span>
+            <span data-lang="ko">⬇️ 오지기인 실측 pHYs 투명 PNG (1024×1024) 다운로드</span>
+          </button>
+
+          <div id="spec-strip" class="spec-strip"></div>
+        </div>
+
+        <div class="preview-box">
+          <canvas id="ojigi-preview-canvas" width="1024" height="1024" aria-label="お辞儀印 プレビュー"></canvas>
+          <div id="preview-cap" class="preview-cap"></div>
+        </div>
+      </div>
+    </section>
+
+    <div id="tool-conversion-mount"></div>
+
+    <section class="card" aria-label="よくある質問">
+      <h2 class="section-heading">
+        <span data-lang="ja">よくある質問（お辞儀印・斜め印マナー＆出力仕様）</span>
+        <span data-lang="ko">자주 묻는 질문 (오지기인 관례 &amp; 실측 출력 사양)</span>
+      </h2>
+      <div class="faq-list" data-lang="ja">
+        <div class="faq-item">
+          <h3>Q. お辞儀印はどちらへ何ど傾けるのがマナーですか？</h3>
+          <p>日本の稟議書では左側に上位役職者の押印欄が並ぶことが多いため、左へ10°（-10°）〜15°（-15°）ほど傾けるのが一般的です。文字が読みにくくなりすぎない「-10°」が最も無難です。</p>
+        </div>
+        <div class="faq-item">
+          <h3>Q. 「印影全体を回転」と「外枠固定・文字のみ回転」はどう使い分けますか？</h3>
+          <p>紙のハンコを斜めに押したリアルな印象を出したい場合は「印影全体を回転」、Excelの押印枠へ真円のまま綺麗に収めたい場合は「外枠固定・文字のみ回転」をおすすめします。</p>
+        </div>
+        <div class="faq-item">
+          <h3>Q. 作成したPNGをExcel・Wordへ貼る際のコツはありますか？</h3>
+          <p>pHYs物理サイズ情報を内蔵しているため、挿入するだけで10.5mm等の実寸サイズになります。表の枠線と重ねる場合はWord/Excelの配置オプションを「前面」に設定すると綺麗に重なります。</p>
+        </div>
+        <div class="faq-item">
+          <h3>Q. PDFの稟議書へ直接お辞儀印を押したい場合は？</h3>
+          <p>アプリ版『電子印鑑スタジオ』（iOS / Android）を使えば、外部PDFを開いて承認欄の角度を微調整しながらテキスト無劣化のまま直接押印・保存できます。</p>
+        </div>
+      </div>
+      <div class="faq-list" data-lang="ko">
+        <div class="faq-item">
+          <h3>Q. 오지기인은 어느 쪽으로 몇 도 기울이는 것이 관례인가요?</h3>
+          <p>일본 품의서는 왼쪽에 상급자 결재란이 놓이는 경우가 많아 왼쪽으로 10°(-10°) ~ 15°(-15°) 기울이는 것이 일반적입니다. 가독성과 예의를 함께 지키는 -10°가 가장 표준입니다.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Q. '인영 전체 회전'과 '테두리 고정·문자만 회전'의 차이는 무엇인가요?</h3>
+          <p>실제 도장을 비스듬히 찍은 자연스러운 느낌을 원하면 '인영 전체 회전'을, Excel/Word 결재 칸에 정원 테두리를 깔끔히 맞추면서 글자만 기울이려면 '테두리 고정·문자만 회전'을 선택하세요.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Q. Excel·Word에 삽입할 때 크기가 커지지 않나요?</h3>
+          <p>1024px 배경투명(Alpha=0) PNG에 10.5/12/15mm 물리 <code>pHYs</code> DPI를 직접 주입하므로 27cm 거대화 없이 실측으로 삽입됩니다.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Q. 외부 PDF 품의서에 직접 오지기인을 날인하려면?</h3>
+          <p>앱 버전 『전자도장 스튜디오』(iOS / Android)에서 원본 PDF를 열어 결재란에 각도를 미세 조정해 텍스트 무손실로 직접 날인·보관할 수 있습니다.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div id="other-tools-mount"></div>
+    </section>
+
+    <div id="compliance-mount"></div>
+    <div id="footer-mount"></div>
+  </div>
+
+  <script src="../shared/hanko-web-core.js"></script>
+  <script>
+    var selectedMm = 10.5;
+    var selectedAngle = -10;
+    var rotateMode = "whole";
+    var DIM = 1024;
+    var VERMILION = "#D9381E";
+    var SYSTEM_MINCHO_FONT = '"Hiragino Mincho ProN", "Yu Mincho", "YuMincho", "Noto Serif JP", "MS PMincho", serif';
+
+    function drawNameChars(ctx, chars, cx, cy, innerR) {
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillStyle = VERMILION;
+
+      if (chars.length === 1) {
+        ctx.font = "700 " + Math.round(innerR * 1.15) + "px " + SYSTEM_MINCHO_FONT;
+        ctx.fillText(chars[0], cx, cy + 8);
+      } else if (chars.length === 2) {
+        var f2 = Math.round(innerR * 0.78);
+        ctx.font = "700 " + f2 + "px " + SYSTEM_MINCHO_FONT;
+        ctx.fillText(chars[0], cx, cy - innerR * 0.36);
+        ctx.fillText(chars[1], cx, cy + innerR * 0.40);
+      } else if (chars.length === 3) {
+        var f3 = Math.round(innerR * 0.54);
+        ctx.font = "700 " + f3 + "px " + SYSTEM_MINCHO_FONT;
+        ctx.fillText(chars[0], cx, cy - innerR * 0.54);
+        ctx.fillText(chars[1], cx, cy + 4);
+        ctx.fillText(chars[2], cx, cy + innerR * 0.58);
+      } else {
+        var f4 = Math.round(innerR * 0.52);
+        ctx.font = "700 " + f4 + "px " + SYSTEM_MINCHO_FONT;
+        var dx = innerR * 0.32;
+        var dy = innerR * 0.34;
+        ctx.fillText(chars[0], cx + dx, cy - dy);
+        ctx.fillText(chars[1], cx + dx, cy + dy + 4);
+        ctx.fillText(chars[2], cx - dx, cy - dy);
+        ctx.fillText(chars[3], cx - dx, cy + dy + 4);
+      }
+    }
+
+    function drawOjigiStamp(canvas, rawName, deg, mode) {
+      var ctx = canvas.getContext("2d");
+      var w = canvas.width;
+      var h = canvas.height;
+      ctx.clearRect(0, 0, w, h); // Strictly transparent Alpha=0 background
+
+      var chars = Array.from((rawName || "").replace(/\s+/g, "")).slice(0, 4);
+      if (chars.length === 0) chars = ["佐", "藤"];
+
+      var cx = w / 2;
+      var cy = h / 2;
+      var radius = w * 0.41;
+      var strokeW = w * 0.055;
+      var innerR = radius - strokeW * 0.85;
+      var rad = (Number(deg) || 0) * Math.PI / 180;
+
+      ctx.strokeStyle = VERMILION;
+      ctx.fillStyle = VERMILION;
+      ctx.lineWidth = strokeW;
+
+      if (mode === "whole") {
+        ctx.save();
+        ctx.translate(cx, cy);
+        ctx.rotate(rad);
+        // Subtle hand-stamped vertical oval ratio (0.985 x 1.015) so whole-seal rotation reads naturally
+        ctx.save();
+        ctx.scale(0.985, 1.015);
+        ctx.beginPath();
+        ctx.arc(0, 0, radius, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.restore();
+        drawNameChars(ctx, chars, 0, 0, innerR);
+        ctx.restore();
+      } else {
+        // Fixed circular outer frame + rotated inner characters
+        ctx.beginPath();
+        ctx.arc(cx, cy, radius, 0, Math.PI * 2);
+        ctx.stroke();
+
+        ctx.save();
+        ctx.translate(cx, cy);
+        ctx.rotate(rad);
+        drawNameChars(ctx, chars, 0, 0, innerR);
+        ctx.restore();
+      }
+    }
+
+    function formatDeg(deg) {
+      var n = Number(deg) || 0;
+      return (n > 0 ? "+" : "") + n + "°";
+    }
+
+    function updatePreview() {
+      var input = document.getElementById("ojigi-name");
+      var canvas = document.getElementById("ojigi-preview-canvas");
+      drawOjigiStamp(canvas, input ? input.value : "佐藤", selectedAngle, rotateMode);
+
+      var readout = document.getElementById("angle-readout");
+      if (readout) {
+        readout.textContent = formatDeg(selectedAngle);
+      }
+
+      var metrics = window.HankoWebCore.calcPhysMetrics(selectedMm, DIM);
+      var isKo = document.body.classList.contains("lang-ko");
+      var modeTextJa = rotateMode === "whole" ? "印影全体回転" : "外枠固定・文字回転";
+      var modeTextKo = rotateMode === "whole" ? "인영 전체 회전" : "테두리 고정·문자 회전";
+
+      var strip = document.getElementById("spec-strip");
+      if (strip) {
+        strip.textContent = isKo
+          ? ("출력 규격: 1024×1024px 투명(Alpha=0) · " + formatDeg(selectedAngle) + " (" + modeTextKo + ") · " + selectedMm + "mm (pHYs = " + metrics.ppm + " px/m, 약 " + metrics.dpi + " DPI)")
+          : ("出力仕様：1024×1024px 背景透過（Alpha=0）｜ " + formatDeg(selectedAngle) + "（" + modeTextJa + "）｜ " + selectedMm + "mm（pHYs = " + metrics.ppm + " px/m ・ 約" + metrics.dpi + " DPI）");
+      }
+
+      var cap = document.getElementById("preview-cap");
+      if (cap) {
+        cap.textContent = isKo
+          ? ("실시간 미리보기 (" + formatDeg(selectedAngle) + " · " + modeTextKo + " · " + selectedMm + "mm)")
+          : ("リアルタイムプレビュー（" + formatDeg(selectedAngle) + " ・ " + modeTextJa + " ・ " + selectedMm + "mm）");
+      }
+    }
+
+    function downloadOjigiPng() {
+      var input = document.getElementById("ojigi-name");
+      var canvas = document.getElementById("ojigi-preview-canvas");
+      var safeName = ((input ? input.value : "ojigi") || "ojigi").replace(/[^\w\u3040-\u30ff\u4e00-\u9faf]/g, "") || "ojigi";
+      var angleLabel = (selectedAngle < 0 ? "L" : (selectedAngle > 0 ? "R" : "")) + Math.abs(selectedAngle) + "deg";
+      updatePreview();
+      var filename = "ojigi_" + safeName + "_" + angleLabel + "_" + String(selectedMm).replace(".", "_") + "mm.png";
+      window.HankoWebCore.downloadPhysPng(canvas, filename, selectedMm, DIM);
+    }
+
+    window.__buildHankoPngInfo = function() {
+      var canvas = document.getElementById("ojigi-preview-canvas");
+      updatePreview();
+      return window.HankoWebCore.buildPngInfoForQa(canvas, selectedMm, DIM);
+    };
+
+    function setSampleName(name) {
+      var input = document.getElementById("ojigi-name");
+      if (input) input.value = name;
+      updatePreview();
+    }
+
+    function syncPresetHighlight() {
+      document.querySelectorAll(".preset-btn").forEach(function(btn) {
+        btn.classList.toggle("active", Number(btn.getAttribute("data-deg")) === Number(selectedAngle));
+      });
+    }
+
+    function selectAngle(deg) {
+      selectedAngle = Math.max(-15, Math.min(15, Number(deg) || 0));
+      var slider = document.getElementById("ojigi-angle");
+      if (slider) slider.value = String(selectedAngle);
+      syncPresetHighlight();
+      updatePreview();
+    }
+
+    function selectRotateMode(mode) {
+      rotateMode = mode === "text" ? "text" : "whole";
+      document.querySelectorAll(".mode-btn").forEach(function(btn) {
+        btn.classList.toggle("active", btn.getAttribute("data-mode") === rotateMode);
+      });
+      updatePreview();
+    }
+
+    function selectSize(mm) {
+      selectedMm = mm;
+      document.querySelectorAll(".size-btn").forEach(function(btn) {
+        btn.classList.toggle("active", Number(btn.getAttribute("data-mm")) === Number(mm));
+      });
+      updatePreview();
+    }
+
+    function setLang(lang) {
+      window.HankoWebCore.applyLanguage(lang, function() {
+        updatePreview();
+      });
+    }
+
+    (function initTool() {
+      window.HankoWebCore.mountTopBar("topbar-mount", { currentSlug: "ojigi-hanko" });
+      window.HankoWebCore.mountClusterNav("cluster-nav-mount", "ojigi-hanko");
+      window.HankoWebCore.mountConversionWidget("tool-conversion-mount", "ojigi-hanko");
+      window.HankoWebCore.mountToolClusterGrid("other-tools-mount", {
+        currentSlug: "ojigi-hanko",
+        excludeSlug: "ojigi-hanko"
+      });
+      window.HankoWebCore.mountComplianceNotice("compliance-mount");
+      window.HankoWebCore.mountFooter("footer-mount", { currentSlug: "ojigi-hanko" });
+
+      var langState = window.HankoWebCore.initLanguageState();
+      var input = document.getElementById("ojigi-name");
+      if (input) input.addEventListener("input", updatePreview);
+
+      var slider = document.getElementById("ojigi-angle");
+      if (slider) {
+        slider.addEventListener("input", function() {
+          selectedAngle = Number(slider.value) || 0;
+          syncPresetHighlight();
+          updatePreview();
+        });
+      }
+
+      setLang(langState.lang);
+    })();
+  </script>
+</body>
+</html>

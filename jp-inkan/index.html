@@ -7,12 +7,12 @@
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
   <title>電子印鑑スタジオ - 透過ハンコ作成＆PDF押印｜公式スマートリンク（iOS / Android 両対応 公開中）</title>
-  <meta name="description" content="会員登録不要・完全オフラインの電子印鑑＆無劣化PDF押印アプリ『電子印鑑スタジオ』公式案内ページ。App Store（iOS / iPadOS）・Google Play（Android）両対応 公開中。iPhone・PCでも使える10.5mm透過PNG作成Webツールも無料公開中。">
+  <meta name="description" content="会員登録不要・完全オフラインの電子印鑑＆無劣化PDF押印アプリ『電子印鑑スタジオ』公式案内ページ。App Store（iOS / iPadOS）・Google Play（Android）両対応 公開中。登録不要で使える無料Web透過ハンコツール6種も公開中。">
   <link rel="canonical" href="https://koo-by.github.io/jp-inkan/">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://koo-by.github.io/jp-inkan/">
-  <meta property="og:title" content="電子印鑑スタジオ - 透過ハンコ作成＆PDF押印｜公式ダウンロード＆無料Webツール">
-  <meta property="og:description" content="元のPDFの文字が劣化しないロスレスPDF直接押印・Excel実寸mm対応透過PNG・法人代表者印・角印・実物ハンコ透過スキャンを100%端末内で完結。">
+  <meta property="og:title" content="電子印鑑スタジオ - 透過ハンコ作成＆PDF押印｜公式ダウンロード＆無料Webツール6種">
+  <meta property="og:description" content="元のPDFの文字が劣化しないロスレスPDF直接押印・Excel実寸mm対応透過PNG・お辞儀印・日付印・旧字体チェック・法人印体験を100%端末内で完結。">
   <meta property="og:image" content="https://koo-by.github.io/press_hero_1200x630.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -58,93 +58,8 @@
     }
   }
   </script>
+  <link rel="stylesheet" href="./shared/hanko-web.css">
   <style>
-    :root {
-      --crimson-900: #450a0a;
-      --crimson-800: #991b1b;
-      --vermilion: #d9381e;
-      --vermilion-soft: #fef2f2;
-      --slate-900: #0f172a;
-      --slate-700: #334155;
-      --slate-500: #64748b;
-      --bg: #f8fafc;
-      --card: #ffffff;
-      --border: #e2e8f0;
-      --emerald-700: #047857;
-      --emerald-50: #ecfdf5;
-      --amber-bg: #fffbeb;
-      --amber-bd: #fcd34d;
-    }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Noto Sans JP", Meiryo, sans-serif;
-      background: linear-gradient(180deg, #1e293b 0%, #7f1d1d 255px, #f8fafc 255px, #f8fafc 100%);
-      color: var(--slate-900);
-      line-height: 1.65;
-      min-height: 100vh;
-    }
-    .wrap {
-      max-width: 760px;
-      margin: 0 auto;
-      padding: 20px 16px 56px;
-    }
-    .topbar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 18px;
-    }
-    .brand-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 6px 13px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.14);
-      border: 1px solid rgba(255, 255, 255, 0.24);
-      color: #f8fafc;
-      font-size: 13px;
-      font-weight: 700;
-      text-decoration: none;
-    }
-    .brand-pill:hover { background: rgba(255, 255, 255, 0.22); }
-    .lang-switch {
-      display: none;
-      background: rgba(15, 23, 42, 0.45);
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      border-radius: 999px;
-      padding: 3px;
-      gap: 4px;
-    }
-    body.lang-ko .lang-switch,
-    body.qa-preview .lang-switch {
-      display: inline-flex;
-    }
-    .lang-btn {
-      appearance: none;
-      border: 0;
-      background: transparent;
-      color: #e2e8f0;
-      font-size: 12.5px;
-      font-weight: 700;
-      padding: 6px 12px;
-      border-radius: 999px;
-      cursor: pointer;
-    }
-    .lang-btn.active {
-      background: #ffffff;
-      color: var(--slate-900);
-    }
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 22px;
-      padding: 28px 24px;
-      box-shadow: 0 18px 42px rgba(15, 23, 42, 0.12);
-    }
     .status-banner {
       display: none;
       flex-direction: column;
@@ -202,33 +117,13 @@
       color: #065f46;
       font-size: 11.5px;
       font-weight: 700;
-      padding: 4px 10px;
+      padding: 5px 10px;
       border-radius: 999px;
       cursor: pointer;
     }
     .qa-btn:hover { background: #d1fae5; }
-    .hero-badge {
-      display: inline-block;
-      background: var(--vermilion-soft);
-      color: var(--crimson-800);
-      border: 1px solid #fecaca;
-      font-size: 12px;
-      font-weight: 800;
-      padding: 4px 11px;
-      border-radius: 999px;
-      margin-bottom: 10px;
-    }
-    h1 {
-      margin: 0 0 8px;
-      font-size: 25px;
-      line-height: 1.3;
-      color: var(--slate-900);
-      font-weight: 800;
-    }
     .subtitle {
       margin: 0 0 20px;
-      font-size: 14.5px;
-      color: #475569;
     }
     .cta-stack {
       display: grid;
@@ -271,6 +166,7 @@
       flex-direction: column;
       text-align: left;
       line-height: 1.28;
+      min-width: 0;
     }
     .store-btn .btn-small {
       font-size: 12px;
@@ -299,25 +195,8 @@
       display: flex;
       gap: 10px;
       flex-wrap: wrap;
+      align-items: center;
       margin-bottom: 20px;
-    }
-    .copy-btn {
-      appearance: none;
-      border: 1px solid #cbd5e1;
-      background: #f8fafc;
-      color: var(--slate-900);
-      font-size: 13px;
-      font-weight: 700;
-      padding: 9px 14px;
-      border-radius: 10px;
-      cursor: pointer;
-    }
-    .copy-btn:hover { background: #e2e8f0; }
-    .copy-toast {
-      font-size: 12.5px;
-      font-weight: 700;
-      color: var(--emerald-700);
-      align-self: center;
     }
     .qr-panel {
       display: flex;
@@ -347,6 +226,9 @@
       width: 148px;
       height: 148px;
     }
+    .qr-text {
+      min-width: 0;
+    }
     .qr-text h2 {
       margin: 0 0 6px;
       font-size: 16px;
@@ -357,17 +239,6 @@
       font-size: 13.5px;
       color: #475569;
     }
-    .url-chip {
-      display: inline-block;
-      background: #e2e8f0;
-      color: var(--slate-900);
-      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      font-size: 12px;
-      font-weight: 700;
-      padding: 4px 9px;
-      border-radius: 8px;
-      word-break: break-all;
-    }
     .features-title {
       margin: 0 0 12px;
       font-size: 16px;
@@ -376,7 +247,7 @@
     }
     .features {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 10px;
       margin-bottom: 20px;
     }
@@ -388,6 +259,7 @@
       border: 1px solid #fecaca;
       border-radius: 12px;
       padding: 12px 14px;
+      min-width: 0;
     }
     .feat-item strong {
       display: block;
@@ -401,57 +273,12 @@
       color: var(--slate-700);
       line-height: 1.5;
     }
-    .compliance-note {
-      background: #fffbeb;
-      border: 1px solid #fde68a;
-      border-radius: 12px;
-      padding: 12px 14px;
-      font-size: 12.5px;
-      color: #78350f;
-      margin-bottom: 18px;
-    }
-    .footer {
-      border-top: 1px solid var(--border);
-      padding-top: 14px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 10px;
-      font-size: 12.5px;
-      color: var(--slate-500);
-    }
-    .footer-links {
-      display: flex;
-      gap: 14px;
-      flex-wrap: wrap;
-    }
-    .footer-links a {
-      color: var(--crimson-800);
-      text-decoration: none;
-      font-weight: 700;
-    }
-    .footer-links a:hover { text-decoration: underline; }
-    body.lang-ja [data-lang="ko"],
-    body.lang-ko [data-lang="ja"] {
-      display: none !important;
-    }
   </style>
 </head>
 <body class="lang-ja">
-  <div class="wrap">
-    <div class="topbar">
-      <a class="brand-pill" href="/">
-        <span>Jisik Gongbang（知識工房）</span>
-        <span>•</span>
-        <span data-lang="ja">電子印鑑スタジオ 公式リンク</span>
-        <span data-lang="ko">전자도장 스튜디오 스마트 원링크</span>
-      </a>
-      <div class="lang-switch" role="group" aria-label="Language">
-        <button id="btn-ja" class="lang-btn active" type="button" onclick="setLang('ja')">🇯🇵 日本語</button>
-        <button id="btn-ko" class="lang-btn" type="button" onclick="setLang('ko')">🇰🇷 한국어 검수</button>
-      </div>
-    </div>
+  <div class="wrap wrap-narrow">
+    <div id="topbar-mount"></div>
+    <div id="cluster-nav-mount"></div>
 
     <div class="card">
       <div id="redirect-banner" class="status-banner" role="status">
@@ -460,7 +287,8 @@
           <span data-lang="ko" id="redirect-msg-ko">검수 모드(?lang=ko / ?qa=1) 또는 PC 접속 중이므로 자동 이동을 정지했습니다. 아래 버튼으로 Android / iOS / Desktop 분기를 시뮬레이션할 수 있습니다.</span>
         </div>
         <div class="qa-box">
-          <div>추적 Google Play URL (UTM referrer 자동 결합): <code id="qa-play-url" style="word-break:break-all;"></code></div>
+          <div>추적 Google Play URL (UTM referrer 자동 결합): <code id="qa-play-url"></code></div>
+          <div>App Store URL (<code>pt</code> 슬롯: <strong id="qa-ios-pt">미설정</strong>): <code id="qa-ios-url"></code></div>
           <div>현재 <code>IOS_LIVE</code> 플래그: <strong id="qa-ios-flag">true</strong></div>
           <div class="qa-actions">
             <button class="qa-btn" type="button" onclick="applyPlatformState('android', false)">Android 접속 시뮬</button>
@@ -511,7 +339,7 @@
           </span>
         </a>
 
-        <a id="btn-web-hanko-tool" class="store-btn webtool" href="/jp-inkan/hanko-size-tool/">
+        <a id="btn-web-hanko-tool" class="store-btn webtool" href="./hanko-size-tool/" data-base="./hanko-size-tool/">
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="12" cy="12" r="9"/><path d="M9 10h6M12 8v8M9 14h6"/>
           </svg>
@@ -533,20 +361,20 @@
       </div>
 
       <div class="qr-panel">
-        <div class="qr-box">
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 35 35" width="180" height="180" shape-rendering="crispEdges" role="img" aria-label="QR Code 電子印鑑スタジオ"><rect width="35" height="35" fill="#ffffff"/><path d="M3,3h1v1h-1zM4,3h1v1h-1zM5,3h1v1h-1zM6,3h1v1h-1zM7,3h1v1h-1zM8,3h1v1h-1zM9,3h1v1h-1zM12,3h1v1h-1zM14,3h1v1h-1zM16,3h1v1h-1zM19,3h1v1h-1zM20,3h1v1h-1zM21,3h1v1h-1zM22,3h1v1h-1zM25,3h1v1h-1zM26,3h1v1h-1zM27,3h1v1h-1zM28,3h1v1h-1zM29,3h1v1h-1zM30,3h1v1h-1zM31,3h1v1h-1zM3,4h1v1h-1zM9,4h1v1h-1zM11,4h1v1h-1zM13,4h1v1h-1zM17,4h1v1h-1zM18,4h1v1h-1zM19,4h1v1h-1zM20,4h1v1h-1zM22,4h1v1h-1zM25,4h1v1h-1zM31,4h1v1h-1zM3,5h1v1h-1zM5,5h1v1h-1zM6,5h1v1h-1zM7,5h1v1h-1zM9,5h1v1h-1zM13,5h1v1h-1zM16,5h1v1h-1zM17,5h1v1h-1zM19,5h1v1h-1zM22,5h1v1h-1zM25,5h1v1h-1zM27,5h1v1h-1zM28,5h1v1h-1zM29,5h1v1h-1zM31,5h1v1h-1zM3,6h1v1h-1zM5,6h1v1h-1zM6,6h1v1h-1zM7,6h1v1h-1zM9,6h1v1h-1zM13,6h1v1h-1zM14,6h1v1h-1zM16,6h1v1h-1zM17,6h1v1h-1zM18,6h1v1h-1zM21,6h1v1h-1zM25,6h1v1h-1zM27,6h1v1h-1zM28,6h1v1h-1zM29,6h1v1h-1zM31,6h1v1h-1zM3,7h1v1h-1zM5,7h1v1h-1zM6,7h1v1h-1zM7,7h1v1h-1zM9,7h1v1h-1zM11,7h1v1h-1zM13,7h1v1h-1zM15,7h1v1h-1zM17,7h1v1h-1zM20,7h1v1h-1zM21,7h1v1h-1zM22,7h1v1h-1zM23,7h1v1h-1zM25,7h1v1h-1zM27,7h1v1h-1zM28,7h1v1h-1zM29,7h1v1h-1zM31,7h1v1h-1zM3,8h1v1h-1zM9,8h1v1h-1zM12,8h1v1h-1zM14,8h1v1h-1zM15,8h1v1h-1zM16,8h1v1h-1zM21,8h1v1h-1zM22,8h1v1h-1zM25,8h1v1h-1zM31,8h1v1h-1zM3,9h1v1h-1zM4,9h1v1h-1zM5,9h1v1h-1zM6,9h1v1h-1zM7,9h1v1h-1zM8,9h1v1h-1zM9,9h1v1h-1zM11,9h1v1h-1zM13,9h1v1h-1zM15,9h1v1h-1zM17,9h1v1h-1zM19,9h1v1h-1zM21,9h1v1h-1zM23,9h1v1h-1zM25,9h1v1h-1zM26,9h1v1h-1zM27,9h1v1h-1zM28,9h1v1h-1zM29,9h1v1h-1zM30,9h1v1h-1zM31,9h1v1h-1zM12,10h1v1h-1zM13,10h1v1h-1zM16,10h1v1h-1zM17,10h1v1h-1zM19,10h1v1h-1zM20,10h1v1h-1zM21,10h1v1h-1zM3,11h1v1h-1zM5,11h1v1h-1zM7,11h1v1h-1zM9,11h1v1h-1zM12,11h1v1h-1zM13,11h1v1h-1zM15,11h1v1h-1zM17,11h1v1h-1zM18,11h1v1h-1zM19,11h1v1h-1zM20,11h1v1h-1zM21,11h1v1h-1zM23,11h1v1h-1zM27,11h1v1h-1zM30,11h1v1h-1zM6,12h1v1h-1zM10,12h1v1h-1zM11,12h1v1h-1zM14,12h1v1h-1zM17,12h1v1h-1zM18,12h1v1h-1zM23,12h1v1h-1zM24,12h1v1h-1zM25,12h1v1h-1zM28,12h1v1h-1zM31,12h1v1h-1zM4,13h1v1h-1zM5,13h1v1h-1zM6,13h1v1h-1zM7,13h1v1h-1zM8,13h1v1h-1zM9,13h1v1h-1zM10,13h1v1h-1zM14,13h1v1h-1zM16,13h1v1h-1zM20,13h1v1h-1zM25,13h1v1h-1zM26,13h1v1h-1zM27,13h1v1h-1zM29,13h1v1h-1zM30,13h1v1h-1zM31,13h1v1h-1zM4,14h1v1h-1zM5,14h1v1h-1zM6,14h1v1h-1zM7,14h1v1h-1zM10,14h1v1h-1zM11,14h1v1h-1zM12,14h1v1h-1zM14,14h1v1h-1zM15,14h1v1h-1zM19,14h1v1h-1zM20,14h1v1h-1zM21,14h1v1h-1zM22,14h1v1h-1zM23,14h1v1h-1zM24,14h1v1h-1zM25,14h1v1h-1zM27,14h1v1h-1zM30,14h1v1h-1zM3,15h1v1h-1zM5,15h1v1h-1zM9,15h1v1h-1zM10,15h1v1h-1zM11,15h1v1h-1zM12,15h1v1h-1zM14,15h1v1h-1zM15,15h1v1h-1zM18,15h1v1h-1zM19,15h1v1h-1zM20,15h1v1h-1zM24,15h1v1h-1zM25,15h1v1h-1zM28,15h1v1h-1zM30,15h1v1h-1zM31,15h1v1h-1zM3,16h1v1h-1zM4,16h1v1h-1zM5,16h1v1h-1zM6,16h1v1h-1zM7,16h1v1h-1zM8,16h1v1h-1zM11,16h1v1h-1zM12,16h1v1h-1zM15,16h1v1h-1zM16,16h1v1h-1zM23,16h1v1h-1zM25,16h1v1h-1zM26,16h1v1h-1zM28,16h1v1h-1zM31,16h1v1h-1zM3,17h1v1h-1zM4,17h1v1h-1zM5,17h1v1h-1zM6,17h1v1h-1zM8,17h1v1h-1zM9,17h1v1h-1zM10,17h1v1h-1zM12,17h1v1h-1zM13,17h1v1h-1zM14,17h1v1h-1zM17,17h1v1h-1zM19,17h1v1h-1zM20,17h1v1h-1zM21,17h1v1h-1zM23,17h1v1h-1zM26,17h1v1h-1zM28,17h1v1h-1zM30,17h1v1h-1zM31,17h1v1h-1zM3,18h1v1h-1zM4,18h1v1h-1zM11,18h1v1h-1zM15,18h1v1h-1zM16,18h1v1h-1zM17,18h1v1h-1zM19,18h1v1h-1zM20,18h1v1h-1zM22,18h1v1h-1zM27,18h1v1h-1zM28,18h1v1h-1zM30,18h1v1h-1zM5,19h1v1h-1zM6,19h1v1h-1zM8,19h1v1h-1zM9,19h1v1h-1zM11,19h1v1h-1zM14,19h1v1h-1zM15,19h1v1h-1zM17,19h1v1h-1zM18,19h1v1h-1zM19,19h1v1h-1zM20,19h1v1h-1zM22,19h1v1h-1zM23,19h1v1h-1zM25,19h1v1h-1zM28,19h1v1h-1zM30,19h1v1h-1zM31,19h1v1h-1zM4,20h1v1h-1zM6,20h1v1h-1zM7,20h1v1h-1zM8,20h1v1h-1zM10,20h1v1h-1zM11,20h1v1h-1zM12,20h1v1h-1zM13,20h1v1h-1zM17,20h1v1h-1zM19,20h1v1h-1zM20,20h1v1h-1zM21,20h1v1h-1zM23,20h1v1h-1zM24,20h1v1h-1zM25,20h1v1h-1zM28,20h1v1h-1zM29,20h1v1h-1zM31,20h1v1h-1zM3,21h1v1h-1zM5,21h1v1h-1zM7,21h1v1h-1zM8,21h1v1h-1zM9,21h1v1h-1zM10,21h1v1h-1zM11,21h1v1h-1zM12,21h1v1h-1zM13,21h1v1h-1zM16,21h1v1h-1zM21,21h1v1h-1zM23,21h1v1h-1zM24,21h1v1h-1zM26,21h1v1h-1zM30,21h1v1h-1zM31,21h1v1h-1zM4,22h1v1h-1zM6,22h1v1h-1zM7,22h1v1h-1zM11,22h1v1h-1zM12,22h1v1h-1zM13,22h1v1h-1zM14,22h1v1h-1zM18,22h1v1h-1zM20,22h1v1h-1zM22,22h1v1h-1zM23,22h1v1h-1zM24,22h1v1h-1zM25,22h1v1h-1zM27,22h1v1h-1zM28,22h1v1h-1zM30,22h1v1h-1zM3,23h1v1h-1zM7,23h1v1h-1zM8,23h1v1h-1zM9,23h1v1h-1zM14,23h1v1h-1zM19,23h1v1h-1zM20,23h1v1h-1zM21,23h1v1h-1zM23,23h1v1h-1zM24,23h1v1h-1zM25,23h1v1h-1zM26,23h1v1h-1zM27,23h1v1h-1zM11,24h1v1h-1zM12,24h1v1h-1zM14,24h1v1h-1zM16,24h1v1h-1zM19,24h1v1h-1zM23,24h1v1h-1zM27,24h1v1h-1zM29,24h1v1h-1zM30,24h1v1h-1zM31,24h1v1h-1zM3,25h1v1h-1zM4,25h1v1h-1zM5,25h1v1h-1zM6,25h1v1h-1zM7,25h1v1h-1zM8,25h1v1h-1zM9,25h1v1h-1zM14,25h1v1h-1zM15,25h1v1h-1zM17,25h1v1h-1zM22,25h1v1h-1zM23,25h1v1h-1zM25,25h1v1h-1zM27,25h1v1h-1zM28,25h1v1h-1zM30,25h1v1h-1zM31,25h1v1h-1zM3,26h1v1h-1zM9,26h1v1h-1zM12,26h1v1h-1zM13,26h1v1h-1zM15,26h1v1h-1zM16,26h1v1h-1zM17,26h1v1h-1zM20,26h1v1h-1zM21,26h1v1h-1zM23,26h1v1h-1zM27,26h1v1h-1zM28,26h1v1h-1zM30,26h1v1h-1zM31,26h1v1h-1zM3,27h1v1h-1zM5,27h1v1h-1zM6,27h1v1h-1zM7,27h1v1h-1zM9,27h1v1h-1zM11,27h1v1h-1zM12,27h1v1h-1zM14,27h1v1h-1zM15,27h1v1h-1zM17,27h1v1h-1zM18,27h1v1h-1zM19,27h1v1h-1zM20,27h1v1h-1zM23,27h1v1h-1zM24,27h1v1h-1zM25,27h1v1h-1zM26,27h1v1h-1zM27,27h1v1h-1zM31,27h1v1h-1zM3,28h1v1h-1zM5,28h1v1h-1zM6,28h1v1h-1zM7,28h1v1h-1zM9,28h1v1h-1zM12,28h1v1h-1zM14,28h1v1h-1zM16,28h1v1h-1zM17,28h1v1h-1zM19,28h1v1h-1zM26,28h1v1h-1zM27,28h1v1h-1zM29,28h1v1h-1zM30,28h1v1h-1zM31,28h1v1h-1zM3,29h1v1h-1zM5,29h1v1h-1zM6,29h1v1h-1zM7,29h1v1h-1zM9,29h1v1h-1zM11,29h1v1h-1zM13,29h1v1h-1zM14,29h1v1h-1zM16,29h1v1h-1zM19,29h1v1h-1zM21,29h1v1h-1zM26,29h1v1h-1zM27,29h1v1h-1zM28,29h1v1h-1zM31,29h1v1h-1zM3,30h1v1h-1zM9,30h1v1h-1zM12,30h1v1h-1zM13,30h1v1h-1zM14,30h1v1h-1zM16,30h1v1h-1zM17,30h1v1h-1zM19,30h1v1h-1zM20,30h1v1h-1zM21,30h1v1h-1zM22,30h1v1h-1zM23,30h1v1h-1zM27,30h1v1h-1zM30,30h1v1h-1zM3,31h1v1h-1zM4,31h1v1h-1zM5,31h1v1h-1zM6,31h1v1h-1zM7,31h1v1h-1zM8,31h1v1h-1zM9,31h1v1h-1zM11,31h1v1h-1zM12,31h1v1h-1zM13,31h1v1h-1zM15,31h1v1h-1zM18,31h1v1h-1zM19,31h1v1h-1zM20,31h1v1h-1zM22,31h1v1h-1zM23,31h1v1h-1zM24,31h1v1h-1zM30,31h1v1h-1zM31,31h1v1h-1z" fill="#0f172a"/></svg>
-        </div>
+        <div id="hub-qr-box" class="qr-box"></div>
         <div class="qr-text">
           <h2 data-lang="ja">パソコン（PC）でご覧の方へ</h2>
           <h2 data-lang="ko">PC 브라우저에서 접속하셨나요?</h2>
-          <p data-lang="ja">スマートフォンのカメラで左のQRコードを読み取ると、iPhone / iPadではApp Storeへ、Android端末ではGoogle Playへ自動接続します（PCでは無料Web透過ハンコツールもご利用いただけます）。</p>
-          <p data-lang="ko">스마트폰 카메라로 왼쪽 QR 코드를 스캔하면 iPhone/iPad는 App Store로, Android 기기는 Google Play로 자동 연결되며 PC 사용자는 무료 웹 도장 도구도 이용할 수 있습니다.</p>
+          <p data-lang="ja">スマートフォンのカメラで左のQRコードを読み取ると、iPhone / iPadではApp Storeへ、Android端末ではGoogle Playへ自動接続します（PCでは下の無料Webツール6種もすぐにご利用いただけます）。</p>
+          <p data-lang="ko">스마트폰 카메라로 왼쪽 QR 코드를 스캔하면 iPhone/iPad는 App Store로, Android 기기는 Google Play로 자동 연결되며 PC 사용자는 아래 무료 웹 도구 6종도 바로 이용할 수 있습니다.</p>
           <span class="url-chip">https://koo-by.github.io/jp-inkan/</span>
         </div>
       </div>
 
-      <h3 class="features-title" data-lang="ja">『電子印鑑スタジオ』が選ばれる4つの特長</h3>
-      <h3 class="features-title" data-lang="ko">『전자도장 스튜디오』가 선택받는 4대 핵심 무기</h3>
+      <div id="hub-tools-mount"></div>
+
+      <h3 class="features-title" data-lang="ja">『電子印鑑スタジオ』アプリ版が選ばれる4つの特長</h3>
+      <h3 class="features-title" data-lang="ko">『전자도장 스튜디오』 앱 본품이 선택받는 4대 핵심 무기</h3>
       <div class="features">
         <div class="feat-item">
           <strong data-lang="ja">1. 文字が劣化しない「無劣化PDF直接押印」</strong>
@@ -574,111 +402,41 @@
         </div>
       </div>
 
-      <div class="compliance-note" data-lang="ja">
-        <strong>ご注意（電子署名法・セキュリティについて）：</strong> 本アプリで作成される電子印鑑は、見積書・請求書・領収書・社内稟議書などの日常業務書類における視覚的な印影画像を作成するツールです。電子署名法に基づく第三者認証局の電子証明書や公的な実印登録証明を付与するものではありません。また、偽造・悪用防止のため、<strong>自治体に登録された実印や銀行届出印をスキャン・登録して使用することはお控えください</strong>。
-      </div>
-      <div class="compliance-note" data-lang="ko">
-        <strong>주의사항 (일본 전자서명법 &amp; 실인 스캔 금지):</strong> 본 앱은 일상 업무 서류용 시각적 인영 도구이며, 전자서명법에 따른 공인 전자증명서나 공적 인감증명을 부여하지 않습니다. 지자체 등록 실인(実印)이나 은행 신고인을 스캔해 사용하는 것은 삼가 주세요.
-      </div>
-
-      <div class="footer">
-        <span>Jisik Gongbang（知識工房） • 100% On-Device Studio</span>
-        <div class="footer-links">
-          <a id="link-tool" href="/jp-inkan/hanko-size-tool/" data-base="/jp-inkan/hanko-size-tool/">
-            <span data-lang="ja">無料10.5mm透過PNGツール</span>
-            <span data-lang="ko">무료 10.5mm 웹 도구</span>
-          </a>
-          <a id="link-press" href="/press_app01_denshi_inkan.html" data-base="/press_app01_denshi_inkan.html">
-            <span data-lang="ja">公式プレスキット</span>
-            <span data-lang="ko">공식 프레스킷</span>
-          </a>
-          <a id="link-privacy" href="/privacy.html" data-base="/privacy.html">
-            <span data-lang="ja">プライバシーポリシー</span>
-            <span data-lang="ko">개인정보처리방침</span>
-          </a>
-          <a id="link-terms" href="/terms.html" data-base="/terms.html">
-            <span data-lang="ja">利用規約</span>
-            <span data-lang="ko">이용약관</span>
-          </a>
-          <a id="link-tokushoho" href="/tokushoho.html" data-base="/tokushoho.html">
-            <span data-lang="ja">特定商取引法に基づく表記</span>
-            <span data-lang="ko">특정상거래법 표기</span>
-          </a>
-        </div>
-      </div>
+      <div id="compliance-mount"></div>
+      <div id="footer-mount"></div>
     </div>
   </div>
 
+  <script src="./shared/hanko-web-core.js"></script>
   <script>
-    // Single-line switch: set IOS_LIVE = true once Apple App Store build reaches READY_FOR_SALE.
-    var IOS_LIVE = true;
-    var PLAY_BASE_URL = "https://play.google.com/store/apps/details?id=com.knowledgestudio.japan.app_01_denshi_inkan&hl=ja&gl=JP";
-    var APP_STORE_ID = "6827110841";
+    var IOS_LIVE = window.HANKO_WEB_CONFIG.iosLive;
+    var PLAY_BASE_URL = window.HANKO_WEB_CONFIG.playBaseUrl;
+    var APP_STORE_ID = window.HANKO_WEB_CONFIG.appStoreId;
 
-    function getAppStoreUrl() {
+    function getAppStoreUrl(searchStr) {
       if (!IOS_LIVE) return null;
-      return "https://" + "apps.apple.com/jp/app/id" + APP_STORE_ID;
+      return window.HankoWebCore.buildAppStoreUrl({ searchStr: searchStr });
     }
 
     function buildGooglePlayUrl(searchStr) {
-      var params = new URLSearchParams(searchStr !== undefined ? searchStr : (window.location.search || ""));
-      var customRef = params.get("referrer");
-      var referrerValue = customRef;
-      if (!referrerValue) {
-        var utmSource = params.get("utm_source") || params.get("src") || "onelink";
-        var utmMedium = params.get("utm_medium") || "web_redirect";
-        var utmCampaign = params.get("utm_campaign") || "jp_android_wave1";
-        var utmContent = params.get("utm_content") || "";
-        var utmTerm = params.get("utm_term") || "";
-        var parts = [
-          "utm_source=" + encodeURIComponent(utmSource),
-          "utm_medium=" + encodeURIComponent(utmMedium),
-          "utm_campaign=" + encodeURIComponent(utmCampaign)
-        ];
-        if (utmContent) parts.push("utm_content=" + encodeURIComponent(utmContent));
-        if (utmTerm) parts.push("utm_term=" + encodeURIComponent(utmTerm));
-        referrerValue = parts.join("&");
-      }
-      return PLAY_BASE_URL + "&referrer=" + encodeURIComponent(referrerValue);
+      return window.HankoWebCore.buildGooglePlayUrl({
+        searchStr: searchStr,
+        utmCampaign: window.HANKO_WEB_CONFIG.hubDefaultCampaign
+      });
     }
 
     function detectTargetPlatform(ua, platform, maxTouchPoints) {
-      var u = ua || "";
-      var p = platform || "";
-      var touch = typeof maxTouchPoints === "number" ? maxTouchPoints : 0;
-      if (/Android/i.test(u)) {
-        return { os: "android", shouldRedirect: true };
-      }
-      if (/iPhone|iPad|iPod/i.test(u) || (/Macintosh/i.test(u) && touch > 1) || (/MacIntel/i.test(p) && touch > 1)) {
-        return { os: "ios", shouldRedirect: IOS_LIVE };
-      }
-      return { os: "desktop", shouldRedirect: false };
+      return window.HankoWebCore.detectTargetPlatform(ua, platform, maxTouchPoints);
     }
 
     function setLang(lang) {
-      var target = lang === "ko" ? "ko" : "ja";
-      var keepQa = document.body.classList.contains("qa-preview");
-      document.body.className = "lang-" + target + (keepQa ? " qa-preview" : "");
-      document.documentElement.lang = target;
-
-      var btnJa = document.getElementById("btn-ja");
-      var btnKo = document.getElementById("btn-ko");
-      if (btnJa) btnJa.classList.toggle("active", target === "ja");
-      if (btnKo) btnKo.classList.toggle("active", target === "ko");
-
-      var qaQuery = target === "ko" ? "?lang=ko" : (keepQa ? "?qa=1" : "");
-      ["link-tool", "link-press", "link-privacy", "link-terms", "link-tokushoho"].forEach(function(id) {
-        var el = document.getElementById(id);
-        if (el) el.href = el.getAttribute("data-base") + qaQuery;
+      window.HankoWebCore.applyLanguage(lang, function(target, keepQa) {
+        var banner = document.getElementById("redirect-banner");
+        var currentOs = document.documentElement.getAttribute("data-detected-os") || "desktop";
+        if (banner) {
+          banner.classList.toggle("visible", (target === "ko") || keepQa || (currentOs === "android") || (currentOs === "ios" && IOS_LIVE));
+        }
       });
-      var bwt = document.getElementById("btn-web-hanko-tool");
-      if (bwt) bwt.href = "/jp-inkan/hanko-size-tool/" + qaQuery;
-
-      var banner = document.getElementById("redirect-banner");
-      var currentOs = document.documentElement.getAttribute("data-detected-os") || "desktop";
-      if (banner) {
-        banner.classList.toggle("visible", (target === "ko") || keepQa || (currentOs === "android") || (currentOs === "ios" && IOS_LIVE));
-      }
     }
 
     function applyPlatformState(os, allowRedirect) {
@@ -705,6 +463,10 @@
 
       var qaPlay = document.getElementById("qa-play-url");
       if (qaPlay) qaPlay.textContent = targetPlayUrl;
+      var qaIosUrl = document.getElementById("qa-ios-url");
+      if (qaIosUrl) qaIosUrl.textContent = appStoreUrl || "(disabled)";
+      var qaIosPt = document.getElementById("qa-ios-pt");
+      if (qaIosPt) qaIosPt.textContent = window.HANKO_WEB_CONFIG.appStorePt ? window.HANKO_WEB_CONFIG.appStorePt : "미설정 (기본 URL 사용)";
       var qaFlag = document.getElementById("qa-ios-flag");
       if (qaFlag) qaFlag.textContent = String(IOS_LIVE);
 
@@ -758,67 +520,40 @@
       } else {
         if (banner) banner.classList.toggle("visible", isQaMode);
         if (msgJa) {
-          msgJa.textContent = "PCでご覧の方はQRコードまたは無料Web透過ハンコツールをご利用ください。";
+          msgJa.textContent = "PCでご覧の方はQRコードまたは下の無料Webツール6種をご利用ください。";
         }
         if (msgKo) {
-          msgKo.textContent = "[시뮬레이션: Desktop/PC] 자동 이동 없이 QR 코드, Google Play 버튼, 무료 10.5mm 웹 도장 도구를 표시합니다.";
+          msgKo.textContent = "[시뮬레이션: Desktop/PC] 자동 이동 없이 QR 코드, 스토어 버튼, 무료 웹 도구 6종 허브를 표시합니다.";
         }
       }
     }
 
     function copyPlayLink() {
       var url = buildGooglePlayUrl();
-      var toast = document.getElementById("copy-toast");
-      var isKo = document.body.classList.contains("lang-ko");
-      var doneMsg = isKo ? "✓ Google Play 링크를 복사했습니다!" : "✓ Google Playのリンクをコピーしました！";
-      var failMsg = isKo ? "⚠️ 복사 실패 — 주소를 길게 눌러 복사하세요." : "⚠️ コピーに失敗しました。URLを長押ししてコピーしてください。";
-      if (fallbackCopyText(url, toast, doneMsg)) return;
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(url).then(function() {
-          if (toast) toast.textContent = doneMsg;
-        }).catch(function() {
-          if (toast) toast.textContent = failMsg;
-        });
-      } else if (toast) {
-        toast.textContent = failMsg;
-      }
-    }
-
-    function fallbackCopyText(text, toast, doneMsg) {
-      var ta = document.createElement("textarea");
-      ta.value = text;
-      ta.setAttribute("readonly", "");
-      ta.style.position = "fixed";
-      ta.style.left = "-9999px";
-      ta.style.opacity = "0";
-      document.body.appendChild(ta);
-      ta.select();
-      var copied = false;
-      try {
-        copied = !!document.execCommand("copy");
-      } catch (e) {
-        copied = false;
-      }
-      document.body.removeChild(ta);
-      if (copied && toast) toast.textContent = doneMsg;
-      return copied;
+      window.HankoWebCore.copyText(url, "copy-toast");
     }
 
     (function initOneLink() {
+      window.HankoWebCore.mountTopBar("topbar-mount", { currentSlug: "hub" });
+      window.HankoWebCore.mountClusterNav("cluster-nav-mount", "hub");
+      window.HankoWebCore.mountQr("hub-qr-box", "hub", {
+        width: 148,
+        height: 148,
+        ariaLabel: "QR Code 電子印鑑スタジオ"
+      });
+      window.HankoWebCore.mountToolClusterGrid("hub-tools-mount", { currentSlug: "hub" });
+      window.HankoWebCore.mountComplianceNotice("compliance-mount");
+      window.HankoWebCore.mountFooter("footer-mount", { currentSlug: "hub" });
+
+      var langState = window.HankoWebCore.initLanguageState();
+      setLang(langState.lang);
+
       var params = new URLSearchParams(window.location.search);
-      var qLang = params.get("lang");
-      var qaParam = params.get("qa") === "1" || params.get("qa") === "true" || params.get("preview") === "1" || params.get("no_redirect") === "1";
       var osOverride = params.get("os");
-
-      if (qaParam || qLang === "ko") {
-        document.body.classList.add("qa-preview");
-      }
-      setLang(qLang === "ko" ? "ko" : "ja");
-
       var detected = detectTargetPlatform(navigator.userAgent, navigator.platform, navigator.maxTouchPoints);
       var effectiveOs = (osOverride === "android" || osOverride === "ios" || osOverride === "desktop") ? osOverride : detected.os;
 
-      if (qaParam || qLang === "ko") {
+      if (langState.qaParam || langState.lang === "ko") {
         var banner = document.getElementById("redirect-banner");
         if (banner) banner.classList.add("visible");
         applyPlatformState(effectiveOs, false);

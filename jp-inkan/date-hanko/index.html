@@ -1,0 +1,585 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Expires" content="0">
+  <title>日付データ印（和暦令和・西暦）無料作成ツール｜3段データーネーム実寸透過PNG</title>
+  <meta name="description" content="100%ブラウザ内処理（外部送信ゼロ）。上段（部署・領収・検収）、中段（和暦令和・西暦日付ワンタッチ切替）、下段（氏名）の3段日付データ印を5色インキ＆12/15/18mm実寸pHYs付き1024px背景透過PNGで無料作成。">
+  <link rel="canonical" href="https://koo-by.github.io/jp-inkan/date-hanko/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://koo-by.github.io/jp-inkan/date-hanko/">
+  <meta property="og:title" content="日付データ印（和暦令和・西暦）無料作成Webツール｜5色インキ＆実寸PNG">
+  <meta property="og:description" content="経理・営業・領収・検収などの3段日付印を今日の日付や任意の日付で3秒生成。Excel・Word実寸pHYs対応1024px透過PNG。">
+  <meta property="og:image" content="https://koo-by.github.io/press_hero_1200x630.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "日付データ印（和暦令和・西暦）実寸透過PNG無料作成ツール",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "Web",
+    "inLanguage": "ja",
+    "url": "https://koo-by.github.io/jp-inkan/date-hanko/",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "JPY"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Jisik Gongbang"
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "日付データ印の和暦（令和）と西暦は自動で切り替わりますか？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "はい。日付ピッカーで選んだ年月日をもとに、ボタン1つで「令和◯.MM.DD」と「YYYY.MM.DD」を自動変換します。「今日」ボタンで常に当日の日付へワンタップ復帰できます。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "日付データ印のサイズ（12mm・15mm・18mm）はどう選べばよいですか？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "一般的な社内検印や伝票の枠には15.0mm（5号相当）が標準です。狭い表組やExcelセルには12.0mm（4号相当）、領収書や検収書で日付を目立たせたい場合は18.0mm（6号相当）が適しています。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "5色のインキカラー（朱・深紅・藍・緑・黒）の使い分けは？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "公式な領収・検収・承認には朱色または深紅が定番です。社内受付・回覧・控えの区分けには藍（紺）や緑、モノクロ印刷前提の事務書類には黒が広く使われます。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "入力した部署名や氏名データは外部サーバーに送られますか？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "いいえ。すべての描画およびpHYs物理サイズ書き込みはブラウザ内のみで実行され、外部送信は一切行われません。"
+        }
+      }
+    ]
+  }
+  </script>
+  <link rel="stylesheet" href="../shared/hanko-web.css">
+  <style>
+    .ctrl-group { margin-bottom: 15px; }
+    .two-col {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+    @media (max-width: 520px) {
+      .two-col { grid-template-columns: 1fr; }
+    }
+    .date-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+    .today-btn {
+      appearance: none;
+      border: 2px solid #cbd5e1;
+      background: #f8fafc;
+      color: var(--slate-900);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 13.5px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .today-btn:hover {
+      border-color: var(--vermilion);
+      color: var(--crimson-800);
+      background: var(--crimson-50);
+    }
+    .era-toggle {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+    .era-btn {
+      appearance: none;
+      border: 2px solid #cbd5e1;
+      background: #ffffff;
+      border-radius: 10px;
+      padding: 9px 10px;
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--slate-900);
+      cursor: pointer;
+      text-align: center;
+    }
+    .era-btn.active {
+      border-color: var(--vermilion);
+      background: var(--crimson-50);
+      color: var(--crimson-800);
+    }
+    .ink-row {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 8px;
+    }
+    @media (max-width: 480px) {
+      .ink-row { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+    .ink-btn {
+      appearance: none;
+      border: 2px solid #cbd5e1;
+      background: #ffffff;
+      border-radius: 10px;
+      padding: 8px 4px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--slate-900);
+    }
+    .ink-btn.active {
+      border-color: var(--slate-900);
+      background: #f1f5f9;
+      box-shadow: 0 0 0 1px var(--slate-900);
+    }
+    .ink-dot {
+      width: 22px;
+      height: 22px;
+      border-radius: 999px;
+      display: inline-block;
+      border: 1px solid rgba(15, 23, 42, 0.16);
+    }
+  </style>
+</head>
+<body class="lang-ja">
+  <div class="wrap">
+    <div id="topbar-mount"></div>
+    <div id="cluster-nav-mount"></div>
+
+    <section class="card">
+      <span class="hero-badge" data-lang="ja">無料・登録不要・和暦令和/西暦対応 3段データ印（100%ブラウザ完結）</span>
+      <span class="hero-badge" data-lang="ko">무료·가입 불필요·화력 레이와/서기 3단 날짜 데이터인 (100% 온디바이스)</span>
+      <h1 data-lang="ja">日付データ印（和暦 令和・西暦）透過PNG無料作成ツール</h1>
+      <h1 data-lang="ko">날짜 데이터인(화력 令和 / 서기) 실측 투명 PNG 무료 생성기</h1>
+      <p class="subtitle" data-lang="ja">上段（部署・用途）、中段（和暦「令和」または西暦の日付）、下段（氏名）の3段構成データーネーム印をブラウザ内で作成。伝統的な5色インキ（朱・深紅・藍・緑・黒）と12/15/18mm実寸pHYs入り1024px背景透過PNGを即ダウンロードできます。</p>
+      <p class="subtitle" data-lang="ko">상단(부서·용도), 중단(화력 令和 / 서기 날짜), 하단(성명) 3단 데이터인을 브라우저에서 즉시 생성합니다. 5색 전통 인주와 12/15/18mm 실측 <code>pHYs</code> 1024px 투명 PNG를 바로 내려받을 수 있습니다.</p>
+    </section>
+
+    <section class="card">
+      <div class="tool-grid">
+        <div>
+          <div class="two-col ctrl-group">
+            <div>
+              <label class="field-lbl" for="date-top">
+                <span data-lang="ja">上段（部署・用途）</span>
+                <span data-lang="ko">상단 (부서·용도)</span>
+              </label>
+              <input id="date-top" class="text-input" type="text" maxlength="6" value="経理" placeholder="例：経理" autocomplete="off">
+            </div>
+            <div>
+              <label class="field-lbl" for="date-bottom">
+                <span data-lang="ja">下段（氏名）</span>
+                <span data-lang="ko">하단 (성명)</span>
+              </label>
+              <input id="date-bottom" class="text-input" type="text" maxlength="5" value="佐藤" placeholder="例：佐藤" autocomplete="off">
+            </div>
+          </div>
+
+          <div class="sample-row">
+            <button class="sample-chip" type="button" onclick="setTopPreset('経理')">経理</button>
+            <button class="sample-chip" type="button" onclick="setTopPreset('営業')">営業</button>
+            <button class="sample-chip" type="button" onclick="setTopPreset('領収')">領収</button>
+            <button class="sample-chip" type="button" onclick="setTopPreset('検収')">検収</button>
+            <button class="sample-chip" type="button" onclick="setTopPreset('確認')">確認</button>
+            <button class="sample-chip" type="button" onclick="setTopPreset('総務')">総務</button>
+          </div>
+
+          <div class="ctrl-group">
+            <label class="field-lbl" for="date-picker">
+              <span data-lang="ja">中段（日付・和暦/西暦切替）</span>
+              <span data-lang="ko">중단 (날짜 · 화력/서기 전환)</span>
+            </label>
+            <div class="date-row">
+              <input id="date-picker" class="text-input" type="date">
+              <button type="button" class="today-btn" onclick="setTodayDate()">
+                <span data-lang="ja">📅 今日</span>
+                <span data-lang="ko">📅 오늘</span>
+              </button>
+            </div>
+            <div class="era-toggle" role="radiogroup" aria-label="和暦・西暦切替">
+              <button type="button" class="era-btn active" data-era="wareki" onclick="selectEra('wareki')">
+                <span data-lang="ja">和暦（令和表記）</span>
+                <span data-lang="ko">화력 (令和 표기)</span>
+              </button>
+              <button type="button" class="era-btn" data-era="seireki" onclick="selectEra('seireki')">
+                <span data-lang="ja">西暦（YYYY.MM.DD）</span>
+                <span data-lang="ko">서기 (YYYY.MM.DD)</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="ctrl-group">
+            <div class="field-lbl">
+              <span data-lang="ja">インキカラー（伝統5色）</span>
+              <span data-lang="ko">인주 색상 (전통 5색)</span>
+            </div>
+            <div class="ink-row" role="radiogroup" aria-label="インキカラー選択">
+              <button type="button" class="ink-btn active" data-ink="#D9381E" onclick="selectInk('#D9381E')">
+                <span class="ink-dot" style="background:#D9381E;"></span>
+                <span data-lang="ja">朱色</span>
+                <span data-lang="ko">주홍</span>
+              </button>
+              <button type="button" class="ink-btn" data-ink="#B91C1C" onclick="selectInk('#B91C1C')">
+                <span class="ink-dot" style="background:#B91C1C;"></span>
+                <span data-lang="ja">深紅</span>
+                <span data-lang="ko">진홍</span>
+              </button>
+              <button type="button" class="ink-btn" data-ink="#1D4ED8" onclick="selectInk('#1D4ED8')">
+                <span class="ink-dot" style="background:#1D4ED8;"></span>
+                <span data-lang="ja">藍・紺</span>
+                <span data-lang="ko">감청</span>
+              </button>
+              <button type="button" class="ink-btn" data-ink="#15803D" onclick="selectInk('#15803D')">
+                <span class="ink-dot" style="background:#15803D;"></span>
+                <span data-lang="ja">緑</span>
+                <span data-lang="ko">녹색</span>
+              </button>
+              <button type="button" class="ink-btn" data-ink="#1E293B" onclick="selectInk('#1E293B')">
+                <span class="ink-dot" style="background:#1E293B;"></span>
+                <span data-lang="ja">黒</span>
+                <span data-lang="ko">흑색</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="ctrl-group">
+            <div class="field-lbl">
+              <span data-lang="ja">Excel / Word 実寸サイズ（pHYs DPI）</span>
+              <span data-lang="ko">Excel / Word 실측 크기 (PNG pHYs DPI)</span>
+            </div>
+            <div class="size-grid" role="radiogroup" aria-label="データ印サイズ選択">
+              <button type="button" class="size-btn" data-mm="12" onclick="selectSize(12)">
+                <strong>12.0 mm</strong>
+                <span data-lang="ja">小型データ印</span>
+                <span data-lang="ko">소형 데이터인</span>
+              </button>
+              <button type="button" class="size-btn active" data-mm="15" onclick="selectSize(15)">
+                <strong>15.0 mm</strong>
+                <span data-lang="ja">標準（5号相当）</span>
+                <span data-lang="ko">표준 (15mm)</span>
+              </button>
+              <button type="button" class="size-btn" data-mm="18" onclick="selectSize(18)">
+                <strong>18.0 mm</strong>
+                <span data-lang="ja">大型・領収用</span>
+                <span data-lang="ko">대형·영수용</span>
+              </button>
+            </div>
+          </div>
+
+          <button id="btn-download-png" class="btn-download" type="button" onclick="downloadDatePng()">
+            <span data-lang="ja">⬇️ 日付データ印 透過PNG（1024px・実寸pHYs）をダウンロード</span>
+            <span data-lang="ko">⬇️ 날짜 데이터인 실측 pHYs 투명 PNG (1024×1024) 다운로드</span>
+          </button>
+
+          <div id="spec-strip" class="spec-strip"></div>
+        </div>
+
+        <div class="preview-box">
+          <canvas id="date-preview-canvas" width="1024" height="1024" aria-label="日付データ印 プレビュー"></canvas>
+          <div id="preview-cap" class="preview-cap"></div>
+        </div>
+      </div>
+    </section>
+
+    <div id="tool-conversion-mount"></div>
+
+    <section class="card" aria-label="よくある質問">
+      <h2 class="section-heading">
+        <span data-lang="ja">よくある質問（3段日付データ印・和暦令和）</span>
+        <span data-lang="ko">자주 묻는 질문 (3단 날짜 데이터인 · 화력 令和)</span>
+      </h2>
+      <div class="faq-list" data-lang="ja">
+        <div class="faq-item">
+          <h3>Q. 令和（和暦）の年号計算は自動ですか？</h3>
+          <p>はい。日付を選択すると自動で「令和◯.MM.DD」へ変換されます。2019年4月以前の日付を指定した場合は平成表記にも対応し、西暦（YYYY.MM.DD）ともワンタップで切り替えできます。</p>
+        </div>
+        <div class="faq-item">
+          <h3>Q. 上段や下段は空欄にしても使えますか？</h3>
+          <p>はい。上段に「領収」「検収」のみを入れ下段を空欄にしたり、逆に部署名なしで氏名と日付だけの構成にすることも可能です。</p>
+        </div>
+        <div class="faq-item">
+          <h3>Q. 日付印の定番サイズ（12/15/18mm）の目安は？</h3>
+          <p>社内書類の受領・検印には15.0mmが最も一般的です。Excelの細かい欄には12.0mm、領収書や納品書で視認性を重視する場合は18.0mmをおすすめします。</p>
+        </div>
+        <div class="faq-item">
+          <h3>Q. 毎日の日付を自動更新してPDFへ押したい場合は？</h3>
+          <p>アプリ版『電子印鑑スタジオ』（iOS / Android）の保管庫に登録しておけば、アプリを開くだけで今日の日付へ自動更新され、そのままPDF書類へ1タップ押印できます。</p>
+        </div>
+      </div>
+      <div class="faq-list" data-lang="ko">
+        <div class="faq-item">
+          <h3>Q. 화력(令和) 연도 계산은 자동으로 되나요?</h3>
+          <p>네. 날짜를 선택하면 자동으로 '令和◯.MM.DD' 형식으로 변환되며, 버튼 한 번으로 서기(YYYY.MM.DD)와 전환할 수 있습니다.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Q. 상단이나 하단을 비워두고 사용할 수도 있나요?</h3>
+          <p>네. 상단에 '領収'·'検収'만 넣고 하단을 비우거나, 부서 없이 날짜와 성명만 넣는 구성도 자유롭게 가능합니다.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Q. 12/15/18mm 크기 선택 기준은 무엇인가요?</h3>
+          <p>일반 사내 결재·검수에는 15.0mm가 표준이며, 좁은 Excel 셀에는 12.0mm, 영수증·납품서 강조용은 18.0mm를 권장합니다.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Q. 매일 날짜가 자동 갱신되는 도장으로 PDF에 바로 찍으려면?</h3>
+          <p>앱 버전 『전자도장 스튜디오』(iOS / Android) 보관함에 저장해 두면 매일 오늘 날짜로 자동 갱신되어 PDF 서류에 1초 만에 직접 날인할 수 있습니다.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div id="other-tools-mount"></div>
+    </section>
+
+    <div id="compliance-mount"></div>
+    <div id="footer-mount"></div>
+  </div>
+
+  <script src="../shared/hanko-web-core.js"></script>
+  <script>
+    var selectedMm = 15;
+    var selectedEra = "wareki";
+    var selectedInk = "#D9381E";
+    var DIM = 1024;
+    var SYSTEM_MINCHO_FONT = '"Hiragino Mincho ProN", "Yu Mincho", "YuMincho", "Noto Serif JP", "MS PMincho", serif';
+    var SYSTEM_GOTHIC_FONT = '"Hiragino Sans", "Yu Gothic UI", "Noto Sans JP", Meiryo, sans-serif';
+
+    function getTodayIso() {
+      var d = new Date();
+      var y = d.getFullYear();
+      var m = String(d.getMonth() + 1).padStart(2, "0");
+      var day = String(d.getDate()).padStart(2, "0");
+      return y + "-" + m + "-" + day;
+    }
+
+    function formatStampDate(isoStr, eraMode) {
+      var parts = (isoStr || getTodayIso()).split("-");
+      var y = parseInt(parts[0], 10);
+      var m = parseInt(parts[1], 10);
+      var d = parseInt(parts[2], 10);
+      if (!y || !m || !d) {
+        var now = new Date();
+        y = now.getFullYear();
+        m = now.getMonth() + 1;
+        d = now.getDate();
+      }
+      var mm = String(m).padStart(2, "0");
+      var dd = String(d).padStart(2, "0");
+
+      if (eraMode === "seireki") {
+        return y + "." + mm + "." + dd;
+      }
+      // Japanese era conversion (Reiwa starts 2019-05-01, Heisei 1989-01-08)
+      if (y > 2019 || (y === 2019 && m >= 5)) {
+        var rYear = y - 2018;
+        return "令和" + rYear + "." + mm + "." + dd;
+      }
+      if (y > 1989 || (y === 1989 && (m > 1 || d >= 8))) {
+        var hYear = y - 1988;
+        return "平成" + hYear + "." + mm + "." + dd;
+      }
+      return y + "." + mm + "." + dd;
+    }
+
+    function drawDateStamp(canvas, topText, dateStr, bottomText, inkColor) {
+      var ctx = canvas.getContext("2d");
+      var w = canvas.width;
+      var h = canvas.height;
+      ctx.clearRect(0, 0, w, h); // Strictly transparent Alpha=0 background
+
+      var cx = w / 2;
+      var cy = h / 2;
+      var radius = w * 0.43;
+      var outerStroke = w * 0.040;
+      var lineStroke = w * 0.024;
+      var bandHalfH = radius * 0.27;
+      var chordHalfW = Math.sqrt(Math.max(0, radius * radius - bandHalfH * bandHalfH));
+
+      ctx.strokeStyle = inkColor;
+      ctx.fillStyle = inkColor;
+
+      // Outer circle
+      ctx.lineWidth = outerStroke;
+      ctx.beginPath();
+      ctx.arc(cx, cy, radius, 0, Math.PI * 2);
+      ctx.stroke();
+
+      // Horizontal dividers clipped precisely to outer circle chord
+      ctx.lineWidth = lineStroke;
+      ctx.beginPath();
+      ctx.moveTo(cx - chordHalfW, cy - bandHalfH);
+      ctx.lineTo(cx + chordHalfW, cy - bandHalfH);
+      ctx.moveTo(cx - chordHalfW, cy + bandHalfH);
+      ctx.lineTo(cx + chordHalfW, cy + bandHalfH);
+      ctx.stroke();
+
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+
+      // Top section (department / purpose)
+      var cleanTop = (topText || "").trim();
+      if (cleanTop) {
+        var topLen = Array.from(cleanTop).length;
+        var topFont = topLen <= 2 ? 156 : (topLen === 3 ? 132 : (topLen === 4 ? 112 : 92));
+        ctx.font = "700 " + topFont + "px " + SYSTEM_MINCHO_FONT;
+        ctx.fillText(cleanTop, cx, cy - radius * 0.57, chordHalfW * 1.48);
+      }
+
+      // Middle section (date)
+      var dateFont = dateStr.length >= 10 ? 106 : 118;
+      ctx.font = "700 " + dateFont + "px " + SYSTEM_GOTHIC_FONT;
+      ctx.fillText(dateStr, cx, cy + 4, chordHalfW * 1.84);
+
+      // Bottom section (surname)
+      var cleanBottom = (bottomText || "").trim();
+      if (cleanBottom) {
+        var botLen = Array.from(cleanBottom).length;
+        var botFont = botLen <= 2 ? 160 : (botLen === 3 ? 132 : (botLen === 4 ? 112 : 94));
+        ctx.font = "700 " + botFont + "px " + SYSTEM_MINCHO_FONT;
+        ctx.fillText(cleanBottom, cx, cy + radius * 0.59, chordHalfW * 1.48);
+      }
+    }
+
+    function updatePreview() {
+      var topEl = document.getElementById("date-top");
+      var botEl = document.getElementById("date-bottom");
+      var dateEl = document.getElementById("date-picker");
+      var canvas = document.getElementById("date-preview-canvas");
+
+      var topVal = topEl ? topEl.value : "経理";
+      var botVal = botEl ? botEl.value : "佐藤";
+      var dateStr = formatStampDate(dateEl ? dateEl.value : getTodayIso(), selectedEra);
+
+      drawDateStamp(canvas, topVal, dateStr, botVal, selectedInk);
+
+      var metrics = window.HankoWebCore.calcPhysMetrics(selectedMm, DIM);
+      var isKo = document.body.classList.contains("lang-ko");
+
+      var strip = document.getElementById("spec-strip");
+      if (strip) {
+        strip.textContent = isKo
+          ? ("출력 규격: 1024×1024px 투명(Alpha=0) · " + dateStr + " · " + selectedMm + "mm (pHYs = " + metrics.ppm + " px/m, 약 " + metrics.dpi + " DPI)")
+          : ("出力仕様：1024×1024px 背景透過（Alpha=0）｜ " + dateStr + " ｜ " + selectedMm + "mm（pHYs = " + metrics.ppm + " px/m ・ 約" + metrics.dpi + " DPI）");
+      }
+
+      var cap = document.getElementById("preview-cap");
+      if (cap) {
+        cap.textContent = isKo
+          ? ("실시간 미리보기 (" + dateStr + " · " + selectedMm + "mm 3단 데이터인)")
+          : ("リアルタイムプレビュー（" + dateStr + " ・ " + selectedMm + "mm 3段データ印）");
+      }
+    }
+
+    function downloadDatePng() {
+      var topEl = document.getElementById("date-top");
+      var dateEl = document.getElementById("date-picker");
+      var canvas = document.getElementById("date-preview-canvas");
+      var safeTop = ((topEl ? topEl.value : "date") || "date").replace(/[^\w\u3040-\u30ff\u4e00-\u9faf]/g, "") || "date";
+      var dateTag = (dateEl && dateEl.value ? dateEl.value : getTodayIso()).replace(/-/g, "");
+      updatePreview();
+      var filename = "date_hanko_" + safeTop + "_" + dateTag + "_" + String(selectedMm).replace(".", "_") + "mm.png";
+      window.HankoWebCore.downloadPhysPng(canvas, filename, selectedMm, DIM);
+    }
+
+    window.__buildHankoPngInfo = function() {
+      var canvas = document.getElementById("date-preview-canvas");
+      updatePreview();
+      return window.HankoWebCore.buildPngInfoForQa(canvas, selectedMm, DIM);
+    };
+
+    function setTopPreset(label) {
+      var topEl = document.getElementById("date-top");
+      if (topEl) topEl.value = label;
+      updatePreview();
+    }
+
+    function setTodayDate() {
+      var dateEl = document.getElementById("date-picker");
+      if (dateEl) dateEl.value = getTodayIso();
+      updatePreview();
+    }
+
+    function selectEra(era) {
+      selectedEra = era === "seireki" ? "seireki" : "wareki";
+      document.querySelectorAll(".era-btn").forEach(function(btn) {
+        btn.classList.toggle("active", btn.getAttribute("data-era") === selectedEra);
+      });
+      updatePreview();
+    }
+
+    function selectInk(hex) {
+      selectedInk = hex;
+      document.querySelectorAll(".ink-btn").forEach(function(btn) {
+        btn.classList.toggle("active", btn.getAttribute("data-ink") === hex);
+      });
+      updatePreview();
+    }
+
+    function selectSize(mm) {
+      selectedMm = mm;
+      document.querySelectorAll(".size-btn").forEach(function(btn) {
+        btn.classList.toggle("active", Number(btn.getAttribute("data-mm")) === Number(mm));
+      });
+      updatePreview();
+    }
+
+    function setLang(lang) {
+      window.HankoWebCore.applyLanguage(lang, function() {
+        updatePreview();
+      });
+    }
+
+    (function initTool() {
+      window.HankoWebCore.mountTopBar("topbar-mount", { currentSlug: "date-hanko" });
+      window.HankoWebCore.mountClusterNav("cluster-nav-mount", "date-hanko");
+      window.HankoWebCore.mountConversionWidget("tool-conversion-mount", "date-hanko");
+      window.HankoWebCore.mountToolClusterGrid("other-tools-mount", {
+        currentSlug: "date-hanko",
+        excludeSlug: "date-hanko"
+      });
+      window.HankoWebCore.mountComplianceNotice("compliance-mount");
+      window.HankoWebCore.mountFooter("footer-mount", { currentSlug: "date-hanko" });
+
+      var dateEl = document.getElementById("date-picker");
+      if (dateEl) {
+        dateEl.value = getTodayIso();
+        dateEl.addEventListener("change", updatePreview);
+      }
+      var topEl = document.getElementById("date-top");
+      if (topEl) topEl.addEventListener("input", updatePreview);
+      var botEl = document.getElementById("date-bottom");
+      if (botEl) botEl.addEventListener("input", updatePreview);
+
+      var langState = window.HankoWebCore.initLanguageState();
+      setLang(langState.lang);
+    })();
+  </script>
+</body>
+</html>

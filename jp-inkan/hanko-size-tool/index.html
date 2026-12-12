@@ -35,364 +35,44 @@
     }
   }
   </script>
-  <style>
-    :root {
-      --vermilion: #d9381e;
-      --crimson-800: #991b1b;
-      --crimson-50: #fef2f2;
-      --slate-900: #0f172a;
-      --slate-700: #334155;
-      --slate-500: #64748b;
-      --bg: #f8fafc;
-      --card: #ffffff;
-      --border: #e2e8f0;
-      --emerald-700: #047857;
-      --emerald-50: #ecfdf5;
-    }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Noto Sans JP", Meiryo, sans-serif;
-      background: linear-gradient(180deg, #1e293b 0%, #7f1d1d 240px, #f8fafc 240px, #f8fafc 100%);
-      color: var(--slate-900);
-      line-height: 1.6;
-      min-height: 100vh;
-    }
-    .wrap {
-      max-width: 960px;
-      margin: 0 auto;
-      padding: 18px 16px 56px;
-    }
-    .topbar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 16px;
-    }
-    .brand-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 6px 13px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.14);
-      border: 1px solid rgba(255, 255, 255, 0.24);
-      color: #f8fafc;
-      font-size: 13px;
-      font-weight: 700;
-      text-decoration: none;
-    }
-    .brand-pill:hover { background: rgba(255, 255, 255, 0.22); }
-    .lang-switch {
-      display: none;
-      background: rgba(15, 23, 42, 0.45);
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      border-radius: 999px;
-      padding: 3px;
-      gap: 4px;
-    }
-    body.lang-ko .lang-switch,
-    body.qa-preview .lang-switch {
-      display: inline-flex;
-    }
-    .lang-btn {
-      appearance: none;
-      border: 0;
-      background: transparent;
-      color: #e2e8f0;
-      font-size: 12.5px;
-      font-weight: 700;
-      padding: 6px 12px;
-      border-radius: 999px;
-      cursor: pointer;
-    }
-    .lang-btn.active {
-      background: #ffffff;
-      color: var(--slate-900);
-    }
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 26px 24px;
-      box-shadow: 0 16px 38px rgba(15, 23, 42, 0.1);
-      margin-bottom: 18px;
-    }
-    .hero-badge {
-      display: inline-block;
-      background: var(--crimson-50);
-      color: var(--crimson-800);
-      border: 1px solid #fecaca;
-      font-size: 12px;
-      font-weight: 800;
-      padding: 4px 11px;
-      border-radius: 999px;
-      margin-bottom: 10px;
-    }
-    h1 {
-      margin: 0 0 8px;
-      font-size: 24px;
-      line-height: 1.3;
-      color: var(--slate-900);
-      font-weight: 800;
-    }
-    .subtitle {
-      margin: 0;
-      font-size: 14.5px;
-      color: #475569;
-    }
-    .tool-grid {
-      display: grid;
-      grid-template-columns: 1.05fr 0.95fr;
-      gap: 20px;
-      align-items: start;
-    }
-    @media (max-width: 760px) {
-      .tool-grid { grid-template-columns: 1fr; }
-      .card { padding: 20px 16px; }
-      h1 { font-size: 20.5px; }
-    }
-    .field-lbl {
-      display: block;
-      font-size: 13.5px;
-      font-weight: 800;
-      color: var(--slate-900);
-      margin-bottom: 6px;
-    }
-    .name-input {
-      width: 100%;
-      padding: 13px 14px;
-      border: 2px solid #cbd5e1;
-      border-radius: 12px;
-      font-size: 19px;
-      font-weight: 700;
-      color: var(--slate-900);
-      background: #ffffff;
-      outline: none;
-    }
-    .name-input:focus {
-      border-color: var(--vermilion);
-    }
-    .hint {
-      font-size: 12.5px;
-      color: var(--slate-500);
-      margin: 6px 0 14px;
-    }
-    .sample-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 18px;
-    }
-    .sample-chip {
-      appearance: none;
-      border: 1px solid #cbd5e1;
-      background: #f8fafc;
-      color: var(--slate-700);
-      font-size: 13px;
-      font-weight: 700;
-      padding: 6px 12px;
-      border-radius: 999px;
-      cursor: pointer;
-    }
-    .sample-chip:hover {
-      border-color: var(--vermilion);
-      color: var(--crimson-800);
-      background: var(--crimson-50);
-    }
-    .size-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-      margin-bottom: 18px;
-    }
-    @media (max-width: 440px) {
-      .size-grid { grid-template-columns: 1fr; }
-    }
-    .size-btn {
-      appearance: none;
-      border: 2px solid #cbd5e1;
-      background: #ffffff;
-      border-radius: 12px;
-      padding: 11px 10px;
-      cursor: pointer;
-      text-align: center;
-      color: var(--slate-900);
-      transition: all 0.12s ease;
-    }
-    .size-btn strong {
-      display: block;
-      font-size: 16px;
-      font-weight: 800;
-    }
-    .size-btn span {
-      display: block;
-      font-size: 11.5px;
-      color: var(--slate-500);
-      margin-top: 2px;
-    }
-    .size-btn.active {
-      border-color: var(--vermilion);
-      background: var(--crimson-50);
-      color: var(--crimson-800);
-    }
-    .size-btn.active span {
-      color: var(--crimson-800);
-      font-weight: 700;
-    }
-    .btn-download {
-      width: 100%;
-      appearance: none;
-      border: 0;
-      border-radius: 14px;
-      padding: 15px 18px;
-      font-size: 16px;
-      font-weight: 800;
-      color: #ffffff;
-      background: linear-gradient(135deg, #d9381e, #b91c1c);
-      box-shadow: 0 10px 22px rgba(217, 56, 30, 0.28);
-      cursor: pointer;
-    }
-    .btn-download:hover { opacity: 0.95; }
-    .spec-strip {
-      margin-top: 12px;
-      background: var(--emerald-50);
-      border: 1px solid #a7f3d0;
-      color: #065f46;
-      border-radius: 10px;
-      padding: 10px 12px;
-      font-size: 12.5px;
-      font-weight: 700;
-    }
-    .preview-box {
-      border: 1px solid #cbd5e1;
-      border-radius: 16px;
-      padding: 18px;
-      background-color: #ffffff;
-      background-image:
-        linear-gradient(45deg, #eef2f6 25%, transparent 25%),
-        linear-gradient(-45deg, #eef2f6 25%, transparent 25%),
-        linear-gradient(45deg, transparent 75%, #eef2f6 75%),
-        linear-gradient(-45deg, transparent 75%, #eef2f6 75%);
-      background-size: 24px 24px;
-      background-position: 0 0, 0 12px, 12px -12px, -12px 0;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-    }
-    #hanko-preview-canvas {
-      width: 240px;
-      height: 240px;
-      max-width: 100%;
-      display: block;
-    }
-    .preview-cap {
-      margin-top: 10px;
-      background: rgba(255, 255, 255, 0.94);
-      border: 1px solid #cbd5e1;
-      border-radius: 999px;
-      padding: 4px 12px;
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--slate-700);
-    }
-    .compare-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 14px;
-      margin-top: 12px;
-    }
-    @media (max-width: 680px) {
-      .compare-grid { grid-template-columns: 1fr; }
-    }
-    .cmp-card {
-      border-radius: 14px;
-      padding: 16px 18px;
-      border: 1px solid var(--border);
-      background: #f8fafc;
-    }
-    .cmp-card.app {
-      background: linear-gradient(180deg, #fff5f5 0%, #ffffff 100%);
-      border: 2px solid #fca5a5;
-    }
-    .cmp-card h3 {
-      margin: 0 0 10px;
-      font-size: 15.5px;
-      color: var(--slate-900);
-    }
-    .cmp-card ul {
-      margin: 0;
-      padding-left: 18px;
-      font-size: 13.5px;
-      color: var(--slate-700);
-    }
-    .cmp-card li { margin: 5px 0; }
-    .upsell-cta {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      text-decoration: none;
-      margin-top: 14px;
-      padding: 14px 18px;
-      border-radius: 12px;
-      background: linear-gradient(135deg, #047857, #065f46);
-      color: #ffffff;
-      font-size: 15px;
-      font-weight: 800;
-      text-align: center;
-      box-shadow: 0 8px 20px rgba(4, 120, 87, 0.22);
-    }
-    .upsell-cta:hover { opacity: 0.95; }
-    .compliance-note {
-      background: #fffbeb;
-      border: 1px solid #fde68a;
-      border-radius: 12px;
-      padding: 13px 16px;
-      font-size: 12.5px;
-      color: #78350f;
-    }
-    .footer {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 10px;
-      font-size: 12.5px;
-      color: var(--slate-500);
-      padding: 4px 4px 0;
-    }
-    .footer-links {
-      display: flex;
-      gap: 14px;
-      flex-wrap: wrap;
-    }
-    .footer-links a {
-      color: var(--crimson-800);
-      text-decoration: none;
-      font-weight: 700;
-    }
-    .footer-links a:hover { text-decoration: underline; }
-    body.lang-ja [data-lang="ko"],
-    body.lang-ko [data-lang="ja"] {
-      display: none !important;
-    }
-  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "なぜExcelやWordにハンコPNGを貼ると約27cmに巨大化するのですか？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "1024pxの高解像度PNGに物理サイズ情報（pHYsチャンク）が記録されていない場合、ExcelやWordが標準の96DPIとして解釈し約27cmで貼り付けてしまうためです。本ツールは10.5mm・12mm・15mmに相当するpHYs（px/m）をPNGへ直接書き込んで出力します。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "認印・銀行印など、どのサイズ（mm）を選べばよいですか？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "見積書・請求書・社内回覧の一般的な個人認印には10.5mmが標準です。少し存在感を出したい場合や書類の押印欄が広い場合は12.0mm、役職印や大きめの枠には15.0mmが適しています。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "入力した苗字や生成した印影画像はサーバーに送信されますか？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "いいえ、100%お使いのブラウザ内（Canvas API）のみで描画とPNG生成を行うため、入力文字や画像が外部サーバーへ送信・保存されることは一切ありません。"
+        }
+      }
+    ]
+  }
+  </script>
+  <link rel="stylesheet" href="../shared/hanko-web.css">
 </head>
 <body class="lang-ja">
   <div class="wrap">
-    <div class="topbar">
-      <a id="back-onelink" class="brand-pill" href="/jp-inkan/">
-        <span data-lang="ja">← 電子印鑑スタジオ 公式ページへ</span>
-        <span data-lang="ko">← 전자도장 스튜디오 스마트 원링크로 돌아가기</span>
-      </a>
-      <div class="lang-switch" role="group" aria-label="Language">
-        <button id="btn-ja" class="lang-btn active" type="button" onclick="setLang('ja')">🇯🇵 日本語</button>
-        <button id="btn-ko" class="lang-btn" type="button" onclick="setLang('ko')">🇰🇷 한국어 검수</button>
-      </div>
-    </div>
+    <div id="topbar-mount"></div>
+    <div id="cluster-nav-mount"></div>
 
     <section class="card">
       <span class="hero-badge" data-lang="ja">無料・会員登録不要・100%ブラウザ内処理（サーバー送信ゼロ）</span>
@@ -458,6 +138,8 @@
       </div>
     </section>
 
+    <div id="tool-conversion-mount"></div>
+
     <section class="card">
       <h2 style="margin:0 0 8px;font-size:18px;color:#0f172a;">
         <span data-lang="ja">Webツール（簡易認印1種）と『電子印鑑スタジオ』アプリ版の違い</span>
@@ -499,132 +181,63 @@
             <li><strong>종이 위 실물 도장 카메라 스캔</strong> (수동 크롭·1024px 배경 투명화)</li>
             <li><strong>원본 무손실 벡터 PDF 직접 날인</strong> (텍스트 보존 · 20p 초과 · 다중 날인)</li>
           </ul>
-          <a id="cta-app-link" class="upsell-cta" href="/jp-inkan/?utm_source=web_hanko_tool&amp;utm_medium=web_cta&amp;utm_campaign=jp_android_wave1">
-            <span data-lang="ja">📱 アプリ版（Android先行公開中 ／ PDF直接押印・法人印も対応）を見る →</span>
-            <span data-lang="ko">📱 앱 버전(Android 선행 공개 중 / PDF 날인·법인인·스캔) 보러가기 →</span>
+          <a id="cta-app-link" class="upsell-cta" href="../?utm_source=web_tool&amp;utm_medium=web_cta&amp;utm_campaign=jp_web_tools_cluster&amp;utm_content=hanko-size-tool" data-base="../?utm_source=web_tool&amp;utm_medium=web_cta&amp;utm_campaign=jp_web_tools_cluster&amp;utm_content=hanko-size-tool">
+            <span data-lang="ja">📱 アプリ版（iOS / Android 公開中・PDF直接押印＆法人印）を見る →</span>
+            <span data-lang="ko">📱 앱 버전(iOS / Android 양대 스토어 공개 중 · PDF 날인·법인인) 보기 →</span>
           </a>
         </div>
       </div>
     </section>
 
-    <div class="compliance-note" data-lang="ja">
-      <strong>法的効力およびセキュリティに関するご注意（電子署名法）：</strong> 本ツールおよび『電子印鑑スタジオ』で作成される印影画像は、見積書・請求書・納品書・領収書・社内稟議書などの日常業務書類における視覚的な印影を補助するものであり、電子署名法に基づく認証局の電子証明書や公的な実印証明を付与するものではありません。また、偽造・悪用防止のため、<strong>自治体に登録された実印や銀行届出印を模倣・スキャンして使用することはお控えください</strong>。入力したお名前や生成画像はサーバーへ一切送信されません。
-    </div>
-    <div class="compliance-note" data-lang="ko">
-      <strong>법적 효력 및 보안 고지 (전자서명법 준수):</strong> 본 웹 도구 및 앱에서 생성되는 인영은 일상 업무 서류의 시각적 날인 보조 용도이며, 전자서명법상 공인 전자증명서가 아닙니다. 관공서 등록 실인(実印) 또는 은행 신고인의 스캔·모방 사용을 금지합니다. 모든 연산은 브라우저/기기 내부에서 100% 완결됩니다.
-    </div>
-
-    <div class="footer">
-      <span>Jisik Gongbang（知識工房） • 100% On-Device Tool</span>
-      <div class="footer-links">
-        <a id="link-home" href="/jp-inkan/" data-base="/jp-inkan/">
-          <span data-lang="ja">アプリ案内（/jp-inkan/）</span>
-          <span data-lang="ko">앱 안내 (/jp-inkan/)</span>
-        </a>
-        <a id="link-press" href="/press_app01_denshi_inkan.html" data-base="/press_app01_denshi_inkan.html">
-          <span data-lang="ja">公式プレスキット</span>
-          <span data-lang="ko">공식 프레스킷</span>
-        </a>
-        <a id="link-privacy" href="/privacy.html" data-base="/privacy.html">
-          <span data-lang="ja">プライバシーポリシー</span>
-          <span data-lang="ko">개인정보처리방침</span>
-        </a>
-        <a id="link-terms" href="/terms.html" data-base="/terms.html">
-          <span data-lang="ja">利用規約</span>
-          <span data-lang="ko">이용약관</span>
-        </a>
+    <section class="card" aria-label="よくある質問">
+      <h2 class="section-heading">
+        <span data-lang="ja">よくある質問（Excel/Word実寸透過PNG）</span>
+        <span data-lang="ko">자주 묻는 질문 (Excel·Word 실측 투명 PNG)</span>
+      </h2>
+      <div class="faq-list" data-lang="ja">
+        <div class="faq-item">
+          <h3>Q. なぜ一般的なWebツールで作ったPNGはExcelで27cmになるのですか？</h3>
+          <p>1024px画像に物理解像度（pHYs）が書かれていないと、Officeソフトが96DPIとして計算し約27cmで貼り付けてしまいます。本ツールは10.5mm・12mm・15mmに対応するpHYs値をPNG内部に記録して解決します。</p>
+        </div>
+        <div class="faq-item">
+          <h3>Q. 認印・銀行印の標準サイズは何mmですか？</h3>
+          <p>日常の請求書・見積書・社内確認用の個人認印は10.5mmが標準です。書類の枠が大きめの場合や視認性を高めたい場合は12.0mmまたは15.0mmをお選びください。</p>
+        </div>
+        <div class="faq-item">
+          <h3>Q. 入力した氏名や印影データは外部に送信されますか？</h3>
+          <p>いいえ。描画とpHYsバイナリ処理はすべてブラウザ内のみで完結し、外部サーバーへ一切送信されません。</p>
+        </div>
       </div>
-    </div>
+      <div class="faq-list" data-lang="ko">
+        <div class="faq-item">
+          <h3>Q. 일반 웹 도구의 PNG를 Excel에 붙이면 왜 27cm로 커지나요?</h3>
+          <p>1024px PNG에 물리 해상도(pHYs)가 없으면 Excel/Word가 96DPI로 계산해 약 27cm로 삽입합니다. 본 도구는 10.5/12/15mm에 해당하는 pHYs를 PNG 내부에 직접 기록합니다.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Q. 개인 막도장 표준 크기는 몇 mm인가요?</h3>
+          <p>일반 견적서·청구서·사내 서류에는 10.5mm가 표준이며, 도장 칸이 크거나 강조가 필요한 경우 12.0mm 또는 15.0mm를 선택합니다.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Q. 입력한 이름이나 생성 이미지가 외부 서버로 전송되나요?</h3>
+          <p>아니요. 모든 캔버스 렌더링과 pHYs 바이너리 주입은 브라우저 내부에서만 100% 처리됩니다.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div id="other-tools-mount"></div>
+    </section>
+
+    <div id="compliance-mount"></div>
+    <div id="footer-mount"></div>
   </div>
 
+  <script src="../shared/hanko-web-core.js"></script>
   <script>
     var selectedMm = 10.5;
     var DIM = 1024;
     var VERMILION = "#D9381E";
     var SYSTEM_MINCHO_FONT = '"Hiragino Mincho ProN", "Yu Mincho", "YuMincho", "Noto Serif JP", "MS PMincho", serif';
-
-    var CRC32_TABLE = (function() {
-      var tbl = new Uint32Array(256);
-      for (var n = 0; n < 256; n++) {
-        var c = n;
-        for (var k = 0; k < 8; k++) {
-          c = (c & 1) ? (0xedb88320 ^ (c >>> 1)) : (c >>> 1);
-        }
-        tbl[n] = c >>> 0;
-      }
-      return tbl;
-    })();
-
-    function crc32(bytes) {
-      var c = 0xffffffff;
-      for (var i = 0; i < bytes.length; i++) {
-        c = CRC32_TABLE[(c ^ bytes[i]) & 0xff] ^ (c >>> 8);
-      }
-      return (c ^ 0xffffffff) >>> 0;
-    }
-
-    function readUint32BE(arr, off) {
-      return (((arr[off] << 24) | (arr[off + 1] << 16) | (arr[off + 2] << 8) | arr[off + 3]) >>> 0);
-    }
-
-    function writeUint32BE(arr, off, val) {
-      arr[off] = (val >>> 24) & 0xff;
-      arr[off + 1] = (val >>> 16) & 0xff;
-      arr[off + 2] = (val >>> 8) & 0xff;
-      arr[off + 3] = val & 0xff;
-    }
-
-    function injectPngPhysChunk(pngBytes, sizeMm, pixelDim) {
-      var ppm = Math.round(pixelDim / (sizeMm / 1000.0));
-      var physPayload = new Uint8Array(9);
-      writeUint32BE(physPayload, 0, ppm);
-      writeUint32BE(physPayload, 4, ppm);
-      physPayload[8] = 1; // unit specifier 1 = meter
-
-      var physChunk = new Uint8Array(4 + 4 + 9 + 4);
-      writeUint32BE(physChunk, 0, 9);
-      physChunk[4] = 0x70; // p
-      physChunk[5] = 0x48; // H
-      physChunk[6] = 0x59; // Y
-      physChunk[7] = 0x73; // s
-      physChunk.set(physPayload, 8);
-      var chunkCrc = crc32(physChunk.subarray(4, 17));
-      writeUint32BE(physChunk, 17, chunkCrc);
-
-      var parts = [pngBytes.subarray(0, 8)];
-      var offset = 8;
-      var injected = false;
-
-      while (offset + 8 <= pngBytes.length) {
-        var len = readUint32BE(pngBytes, offset);
-        var chunkEnd = offset + 8 + len + 4;
-        if (chunkEnd > pngBytes.length) {
-          parts.push(pngBytes.subarray(offset));
-          break;
-        }
-        var t0 = pngBytes[offset + 4], t1 = pngBytes[offset + 5], t2 = pngBytes[offset + 6], t3 = pngBytes[offset + 7];
-        var isIhdr = (t0 === 0x49 && t1 === 0x48 && t2 === 0x44 && t3 === 0x52);
-        var isPhys = (t0 === 0x70 && t1 === 0x48 && t2 === 0x59 && t3 === 0x73);
-        if (!isPhys) {
-          parts.push(pngBytes.subarray(offset, chunkEnd));
-          if (isIhdr && !injected) {
-            parts.push(physChunk);
-            injected = true;
-          }
-        }
-        offset = chunkEnd;
-      }
-
-      var totalLen = 0;
-      for (var i = 0; i < parts.length; i++) totalLen += parts[i].length;
-      var out = new Uint8Array(totalLen);
-      var pos = 0;
-      for (var j = 0; j < parts.length; j++) {
-        out.set(parts[j], pos);
-        pos += parts[j].length;
-      }
-      return { bytes: out, ppm: ppm };
-    }
 
     function drawMaruinStamp(canvas, rawName) {
       var ctx = canvas.getContext("2d");
@@ -683,15 +296,14 @@
       var canvas = document.getElementById("hanko-preview-canvas");
       drawMaruinStamp(canvas, input ? input.value : "佐藤");
 
-      var ppm = Math.round(DIM / (selectedMm / 1000.0));
-      var dpi = Math.round(ppm * 0.0254);
+      var metrics = window.HankoWebCore.calcPhysMetrics(selectedMm, DIM);
       var isKo = document.body.classList.contains("lang-ko");
 
       var strip = document.getElementById("spec-strip");
       if (strip) {
         strip.textContent = isKo
-          ? ("출력 규격: 1024×1024px 배경투명(Alpha=0) · 설정 물리 크기 " + selectedMm + "mm (pHYs = " + ppm + " px/m, 약 " + dpi + " DPI)")
-          : ("出力仕様：1024×1024px 背景透過（Alpha=0）｜ 物理サイズ " + selectedMm + "mm（pHYs = " + ppm + " px/m ・ 約" + dpi + " DPI）");
+          ? ("출력 규격: 1024×1024px 배경투명(Alpha=0) · 설정 물리 크기 " + selectedMm + "mm (pHYs = " + metrics.ppm + " px/m, 약 " + metrics.dpi + " DPI)")
+          : ("出力仕様：1024×1024px 背景透過（Alpha=0）｜ 物理サイズ " + selectedMm + "mm（pHYs = " + metrics.ppm + " px/m ・ 約" + metrics.dpi + " DPI）");
       }
       var cap = document.getElementById("preview-cap");
       if (cap) {
@@ -701,58 +313,19 @@
       }
     }
 
-    function exportCurrentHankoPngUint8() {
-      return new Promise(function(resolve, reject) {
-        var canvas = document.getElementById("hanko-preview-canvas");
-        updatePreview();
-        canvas.toBlob(function(blob) {
-          if (!blob) {
-            reject(new Error("Canvas toBlob returned null"));
-            return;
-          }
-          var reader = new FileReader();
-          reader.onload = function() {
-            var raw = new Uint8Array(reader.result);
-            var out = injectPngPhysChunk(raw, selectedMm, DIM);
-            resolve({ bytes: out.bytes, ppm: out.ppm, sizeMm: selectedMm, dpi: Math.round(out.ppm * 0.0254) });
-          };
-          reader.onerror = function() { reject(new Error("FileReader failed")); };
-          reader.readAsArrayBuffer(blob);
-        }, "image/png");
-      });
-    }
-
     function downloadHankoPng() {
       var input = document.getElementById("hanko-name");
+      var canvas = document.getElementById("hanko-preview-canvas");
       var safeName = ((input ? input.value : "hanko") || "hanko").replace(/[^\w\u3040-\u30ff\u4e00-\u9faf]/g, "") || "hanko";
-      exportCurrentHankoPngUint8().then(function(res) {
-        var blob = new Blob([res.bytes], { type: "image/png" });
-        var url = URL.createObjectURL(blob);
-        var a = document.createElement("a");
-        a.href = url;
-        a.download = "hanko_" + safeName + "_" + String(selectedMm).replace(".", "_") + "mm.png";
-        document.body.appendChild(a);
-        a.click();
-        document.body.removeChild(a);
-        window.setTimeout(function() { URL.revokeObjectURL(url); }, 1500);
-      });
+      updatePreview();
+      var filename = "hanko_" + safeName + "_" + String(selectedMm).replace(".", "_") + "mm.png";
+      window.HankoWebCore.downloadPhysPng(canvas, filename, selectedMm, DIM);
     }
 
     window.__buildHankoPngInfo = function() {
-      return exportCurrentHankoPngUint8().then(function(res) {
-        var bin = "";
-        var bytes = res.bytes;
-        for (var i = 0; i < bytes.length; i++) {
-          bin += String.fromCharCode(bytes[i]);
-        }
-        return {
-          sizeMm: res.sizeMm,
-          ppm: res.ppm,
-          dpi: res.dpi,
-          byteLength: bytes.length,
-          base64: btoa(bin)
-        };
-      });
+      var canvas = document.getElementById("hanko-preview-canvas");
+      updatePreview();
+      return window.HankoWebCore.buildPngInfoForQa(canvas, selectedMm, DIM);
     };
 
     function setSampleName(name) {
@@ -770,42 +343,28 @@
     }
 
     function setLang(lang) {
-      var target = lang === "ko" ? "ko" : "ja";
-      var keepQa = document.body.classList.contains("qa-preview");
-      document.body.className = "lang-" + target + (keepQa ? " qa-preview" : "");
-      document.documentElement.lang = target;
-
-      var btnJa = document.getElementById("btn-ja");
-      var btnKo = document.getElementById("btn-ko");
-      if (btnJa) btnJa.classList.toggle("active", target === "ja");
-      if (btnKo) btnKo.classList.toggle("active", target === "ko");
-
-      var qaQuery = target === "ko" ? "?lang=ko" : (keepQa ? "?qa=1" : "");
-      var back = document.getElementById("back-onelink");
-      if (back) back.href = "/jp-inkan/" + qaQuery;
-      var cta = document.getElementById("cta-app-link");
-      if (cta) {
-        cta.href = "/jp-inkan/?utm_source=web_hanko_tool&utm_medium=web_cta&utm_campaign=jp_android_wave1" + (target === "ko" ? "&lang=ko" : (keepQa ? "&qa=1" : ""));
-      }
-      ["link-home", "link-press", "link-privacy", "link-terms"].forEach(function(id) {
-        var el = document.getElementById(id);
-        if (el) el.href = el.getAttribute("data-base") + qaQuery;
+      window.HankoWebCore.applyLanguage(lang, function() {
+        updatePreview();
       });
-      updatePreview();
     }
 
     (function initTool() {
-      var params = new URLSearchParams(window.location.search);
-      var qLang = params.get("lang");
-      var qaParam = params.get("qa") === "1" || params.get("qa") === "true" || params.get("preview") === "1";
-      if (qaParam || qLang === "ko") {
-        document.body.classList.add("qa-preview");
-      }
+      window.HankoWebCore.mountTopBar("topbar-mount", { currentSlug: "hanko-size-tool" });
+      window.HankoWebCore.mountClusterNav("cluster-nav-mount", "hanko-size-tool");
+      window.HankoWebCore.mountConversionWidget("tool-conversion-mount", "hanko-size-tool");
+      window.HankoWebCore.mountToolClusterGrid("other-tools-mount", {
+        currentSlug: "hanko-size-tool",
+        excludeSlug: "hanko-size-tool"
+      });
+      window.HankoWebCore.mountComplianceNotice("compliance-mount");
+      window.HankoWebCore.mountFooter("footer-mount", { currentSlug: "hanko-size-tool" });
+
+      var langState = window.HankoWebCore.initLanguageState();
       var input = document.getElementById("hanko-name");
       if (input) {
         input.addEventListener("input", updatePreview);
       }
-      setLang(qLang === "ko" ? "ko" : "ja");
+      setLang(langState.lang);
     })();
   </script>
 </body>

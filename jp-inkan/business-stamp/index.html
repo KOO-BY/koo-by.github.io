@@ -1,0 +1,694 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Expires" content="0">
+  <title>小判型回覧印＆「済・確認・領収・請求書在中」スタンプ無料作成ツール</title>
+  <meta name="description" content="100%ブラウザ内処理（外部送信ゼロ）。小判型（楕円）の社内回覧印や丸型・角型の「済・確認・領収・検収・控・秘・請求書在中」ビジネススタンプを5色インキ＆10.5/12/15/18mm実寸pHYs付き1024px背景透過PNGで無料作成。">
+  <link rel="canonical" href="https://koo-by.github.io/jp-inkan/business-stamp/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://koo-by.github.io/jp-inkan/business-stamp/">
+  <meta property="og:title" content="小判型回覧印＆実務スタンプ（済/確認/領収/請求書在中）無料作成ツール">
+  <meta property="og:description" content="小判型・丸型・角型をワンタップ切替。5色インキと実寸pHYs対応1024px透過PNGをブラウザだけで即ダウンロード。">
+  <meta property="og:image" content="https://koo-by.github.io/press_hero_1200x630.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "小判型回覧印・実務ビジネススタンプ透過PNG無料作成ツール",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "Web",
+    "inLanguage": "ja",
+    "url": "https://koo-by.github.io/jp-inkan/business-stamp/",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "JPY"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Jisik Gongbang"
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "小判型（楕円）の回覧印はどのような場面で使いますか？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "小判型（縦長の楕円）は日本のオフィスで訂正印や社内回覧板の確認印として定番の形です。狭いExcelの列幅や回覧チェック欄にも省スペースできれいに収まります。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "「請求書在中」スタンプの横書き・縦書きや色マナーは？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "横型封筒やPDF送付状の上部には横書き、縦型封筒の左下部には縦書きを使うのが一般的です。色は青（藍・紺）または黒が最もビジネスマナーに適しており、重要書類の「秘」や「領収」には赤・朱色が使われます。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "プリセット以外の文字（例：写・至急・社内限など）も作れますか？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "はい。文字入力欄に1〜8文字の自由な文言を入力すれば、小判型・丸型・角型のいずれでもリアルタイムに透過PNGを作成できます。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "作成したスタンプPNGはExcelやWordに実寸で貼れますか？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "はい。10.5mm・12mm・15mm・18mmの物理サイズ情報（pHYs）を1024×1024px背景透過PNGへ直接書き込んで出力するため、貼り付け時に巨大化しません。"
+        }
+      }
+    ]
+  }
+  </script>
+  <link rel="stylesheet" href="../shared/hanko-web.css">
+  <style>
+    .ctrl-group { margin-bottom: 15px; }
+    .shape-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+    }
+    @media (max-width: 480px) {
+      .shape-grid { grid-template-columns: 1fr; }
+    }
+    .shape-btn {
+      appearance: none;
+      border: 2px solid #cbd5e1;
+      background: #ffffff;
+      border-radius: 12px;
+      padding: 10px 8px;
+      cursor: pointer;
+      text-align: center;
+      color: var(--slate-900);
+    }
+    .shape-btn strong { display: block; font-size: 13.5px; font-weight: 800; }
+    .shape-btn span { display: block; font-size: 11px; color: var(--slate-500); margin-top: 2px; }
+    .shape-btn.active {
+      border-color: var(--vermilion);
+      background: var(--crimson-50);
+      color: var(--crimson-800);
+    }
+    .shape-btn.active span { color: var(--crimson-800); font-weight: 700; }
+    .dir-row {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      margin-top: 8px;
+    }
+    .dir-btn {
+      appearance: none;
+      border: 1.5px solid #cbd5e1;
+      background: #f8fafc;
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--slate-700);
+      cursor: pointer;
+    }
+    .dir-btn.active {
+      border-color: var(--vermilion);
+      background: var(--crimson-50);
+      color: var(--crimson-800);
+    }
+    .ink-row {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 8px;
+    }
+    @media (max-width: 480px) {
+      .ink-row { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+    .ink-btn {
+      appearance: none;
+      border: 2px solid #cbd5e1;
+      background: #ffffff;
+      border-radius: 10px;
+      padding: 8px 4px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--slate-900);
+    }
+    .ink-btn.active {
+      border-color: var(--slate-900);
+      background: #f1f5f9;
+      box-shadow: 0 0 0 1px var(--slate-900);
+    }
+    .ink-dot {
+      width: 22px;
+      height: 22px;
+      border-radius: 999px;
+      display: inline-block;
+      border: 1px solid rgba(15, 23, 42, 0.16);
+    }
+    .size-grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    @media (max-width: 520px) {
+      .size-grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+  </style>
+</head>
+<body class="lang-ja">
+  <div class="wrap">
+    <div id="topbar-mount"></div>
+    <div id="cluster-nav-mount"></div>
+
+    <section class="card">
+      <span class="hero-badge" data-lang="ja">無料・登録不要・小判型回覧印＆経理スタンプ（100%ブラウザ完結）</span>
+      <span class="hero-badge" data-lang="ko">무료·가입 불필요·소판형 회람인 &amp; 실무 스탬프 (100% 온디바이스)</span>
+      <h1 data-lang="ja">小判型回覧印＆「済・確認・領収・請求書在中」スタンプ作成</h1>
+      <h1 data-lang="ko">소판형 회람인 &amp; '済·確認·領収·請求書在中' 실무 스탬프 생성기</h1>
+      <p class="subtitle" data-lang="ja">日本の社内回覧・経理業務で頻出する「小判型（楕円）回覧印」「丸型スタンプ」「角型スタンプ」をワンタップ切替。「済・確認・領収・検収・控・秘・請求書在中（横/縦）」の定番プリセットや自由文字を5色インキ＆実寸pHYs付き1024px背景透過PNGで即作成できます。</p>
+      <p class="subtitle" data-lang="ko">일본 사내 회람·경리 실무에 필수인 소판형(타원) 회람인, 원형 스탬프, 사각 스탬프를 원탭으로 전환합니다. <code>済</code>·<code>確認</code>·<code>領収</code>·<code>検収</code>·<code>控</code>·<code>秘</code>·<code>請求書在中</code>(가로/세로) 프리셋과 5색 잉크, 10.5~18mm 실측 <code>pHYs</code> 투명 PNG를 즉시 다운로드하세요.</p>
+    </section>
+
+    <section class="card">
+      <div class="tool-grid">
+        <div>
+          <div class="ctrl-group">
+            <div class="field-lbl">
+              <span data-lang="ja">スタンプ形状モード</span>
+              <span data-lang="ko">스탬프 모양 모드</span>
+            </div>
+            <div class="shape-grid" role="radiogroup" aria-label="スタンプ形状選択">
+              <button type="button" class="shape-btn active" data-shape="oval" onclick="selectShape('oval')">
+                <strong data-lang="ja">小判型・回覧印</strong>
+                <strong data-lang="ko">소판형 회람인</strong>
+                <span data-lang="ja">縦長楕円（回覧/訂正）</span>
+                <span data-lang="ko">세로 타원 (회람/정정)</span>
+              </button>
+              <button type="button" class="shape-btn" data-shape="circle" onclick="selectShape('circle')">
+                <strong data-lang="ja">丸型スタンプ</strong>
+                <strong data-lang="ko">원형 스탬프</strong>
+                <span data-lang="ja">済・確認・領収・秘</span>
+                <span data-lang="ko">済·確認·領収·秘</span>
+              </button>
+              <button type="button" class="shape-btn" data-shape="square" onclick="selectShape('square')">
+                <strong data-lang="ja">角型スタンプ</strong>
+                <strong data-lang="ko">사각 스탬프</strong>
+                <span data-lang="ja">検収・請求書在中</span>
+                <span data-lang="ko">検収·請求書在中</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="ctrl-group">
+            <label class="field-lbl" for="stamp-text">
+              <span data-lang="ja">印面文字（1〜8文字・自由入力可）</span>
+              <span data-lang="ko">도장 문구 (1~8자 자유 입력)</span>
+            </label>
+            <input id="stamp-text" class="name-input" type="text" maxlength="8" value="確認" placeholder="例：確認・佐藤・請求書在中" autocomplete="off">
+            <div class="dir-row" role="radiogroup" aria-label="文字方向">
+              <button type="button" class="dir-btn active" data-dir="vertical" onclick="selectDir('vertical')">
+                <span data-lang="ja">縦書き（標準）</span>
+                <span data-lang="ko">세로쓰기 (표준)</span>
+              </button>
+              <button type="button" class="dir-btn" data-dir="horizontal" onclick="selectDir('horizontal')">
+                <span data-lang="ja">横書き（横長枠対応）</span>
+                <span data-lang="ko">가로쓰기 (가로 직사각)</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="ctrl-group">
+            <div class="field-lbl">
+              <span data-lang="ja">ワンタップ実務プリセット</span>
+              <span data-lang="ko">원탭 실무 프리셋</span>
+            </div>
+            <div class="sample-row" style="margin-bottom:0;">
+              <button class="sample-chip" type="button" onclick="applyPreset('佐藤','oval','vertical','#D9381E',10.5)">回覧:佐藤</button>
+              <button class="sample-chip" type="button" onclick="applyPreset('済','circle','vertical','#D9381E',12)">済</button>
+              <button class="sample-chip" type="button" onclick="applyPreset('確認','oval','vertical','#D9381E',12)">確認</button>
+              <button class="sample-chip" type="button" onclick="applyPreset('領収','circle','vertical','#B91C1C',15)">領収</button>
+              <button class="sample-chip" type="button" onclick="applyPreset('検収','square','vertical','#D9381E',15)">検収</button>
+              <button class="sample-chip" type="button" onclick="applyPreset('控','circle','vertical','#1D4ED8',12)">控</button>
+              <button class="sample-chip" type="button" onclick="applyPreset('秘','circle','vertical','#B91C1C',15)">秘</button>
+              <button class="sample-chip" type="button" onclick="applyPreset('請求書在中','square','horizontal','#1D4ED8',18)">請求書在中(横)</button>
+              <button class="sample-chip" type="button" onclick="applyPreset('請求書在中','square','vertical','#1D4ED8',18)">請求書在中(縦)</button>
+            </div>
+          </div>
+
+          <div class="ctrl-group">
+            <div class="field-lbl">
+              <span data-lang="ja">インキカラー（5色）</span>
+              <span data-lang="ko">잉크 색상 (5색)</span>
+            </div>
+            <div class="ink-row" role="radiogroup" aria-label="インキカラー選択">
+              <button type="button" class="ink-btn active" data-ink="#D9381E" onclick="selectInk('#D9381E')">
+                <span class="ink-dot" style="background:#D9381E;"></span>
+                <span data-lang="ja">朱色</span>
+                <span data-lang="ko">주홍</span>
+              </button>
+              <button type="button" class="ink-btn" data-ink="#B91C1C" onclick="selectInk('#B91C1C')">
+                <span class="ink-dot" style="background:#B91C1C;"></span>
+                <span data-lang="ja">深紅</span>
+                <span data-lang="ko">진홍</span>
+              </button>
+              <button type="button" class="ink-btn" data-ink="#1D4ED8" onclick="selectInk('#1D4ED8')">
+                <span class="ink-dot" style="background:#1D4ED8;"></span>
+                <span data-lang="ja">藍・青</span>
+                <span data-lang="ko">감청</span>
+              </button>
+              <button type="button" class="ink-btn" data-ink="#15803D" onclick="selectInk('#15803D')">
+                <span class="ink-dot" style="background:#15803D;"></span>
+                <span data-lang="ja">緑</span>
+                <span data-lang="ko">녹색</span>
+              </button>
+              <button type="button" class="ink-btn" data-ink="#1E293B" onclick="selectInk('#1E293B')">
+                <span class="ink-dot" style="background:#1E293B;"></span>
+                <span data-lang="ja">黒</span>
+                <span data-lang="ko">흑색</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="ctrl-group">
+            <div class="field-lbl">
+              <span data-lang="ja">Excel / Word 実寸サイズ（pHYs DPI）</span>
+              <span data-lang="ko">Excel / Word 실측 크기 (PNG pHYs DPI)</span>
+            </div>
+            <div class="size-grid-4" role="radiogroup" aria-label="スタンプ実寸サイズ選択">
+              <button type="button" class="size-btn" data-mm="10.5" onclick="selectSize(10.5)">
+                <strong>10.5 mm</strong>
+                <span data-lang="ja">小型回覧</span>
+                <span data-lang="ko">소형 회람</span>
+              </button>
+              <button type="button" class="size-btn active" data-mm="12" onclick="selectSize(12)">
+                <strong>12.0 mm</strong>
+                <span data-lang="ja">標準実務</span>
+                <span data-lang="ko">표준 실무</span>
+              </button>
+              <button type="button" class="size-btn" data-mm="15" onclick="selectSize(15)">
+                <strong>15.0 mm</strong>
+                <span data-lang="ja">領収・検収</span>
+                <span data-lang="ko">영수·검수</span>
+              </button>
+              <button type="button" class="size-btn" data-mm="18" onclick="selectSize(18)">
+                <strong>18.0 mm</strong>
+                <span data-lang="ja">大型・在中</span>
+                <span data-lang="ko">대형·재중</span>
+              </button>
+            </div>
+          </div>
+
+          <button id="btn-download-png" class="btn-download" type="button" onclick="downloadStampPng()">
+            <span data-lang="ja">⬇️ ビジネススタンプ 透過PNG（1024px・実寸pHYs）をダウンロード</span>
+            <span data-lang="ko">⬇️ 실무 스탬프 실측 pHYs 투명 PNG (1024×1024) 다운로드</span>
+          </button>
+
+          <div id="spec-strip" class="spec-strip"></div>
+        </div>
+
+        <div class="preview-box">
+          <canvas id="stamp-preview-canvas" width="1024" height="1024" aria-label="ビジネススタンプ プレビュー"></canvas>
+          <div id="preview-cap" class="preview-cap"></div>
+        </div>
+      </div>
+    </section>
+
+    <div id="tool-conversion-mount"></div>
+
+    <section class="card" aria-label="よくある質問">
+      <h2 class="section-heading">
+        <span data-lang="ja">よくある質問（小判型回覧印・実務スタンプ）</span>
+        <span data-lang="ko">자주 묻는 질문 (소판형 회람인 · 실무 스탬프)</span>
+      </h2>
+      <div class="faq-list" data-lang="ja">
+        <div class="faq-item">
+          <h3>Q. 小判型（楕円）回覧印を使うメリットは何ですか？</h3>
+          <p>縦長の楕円形は横幅を取らないため、Excelの狭い回覧欄や訂正箇所へすっきり収まり、通常の丸印（認印）と一目で区別できます。</p>
+        </div>
+        <div class="faq-item">
+          <h3>Q. 「請求書在中」は横書きと縦書きのどちらを選べばよいですか？</h3>
+          <p>横型の洋長3封筒やPDF請求書・送付状の上部には「横書き」、縦型の長形3号封筒の左下には「縦書き」が一般的です。色は青（藍）または黒がマナーとして定着しています。</p>
+        </div>
+        <div class="faq-item">
+          <h3>Q. 「済」「確認」「秘」などの文字を好きな言葉に変えられますか？</h3>
+          <p>はい。印面文字欄に「写」「至急」「原本」「社外秘」など最大8文字まで自由に入力して透過PNGを作成できます。</p>
+        </div>
+        <div class="faq-item">
+          <h3>Q. 複数のスタンプを1枚のPDFにまとめて押したい場合は？</h3>
+          <p>アプリ版『電子印鑑スタジオ』（iOS / Android）を使えば、回覧印・日付印・角印を保管庫から呼び出し、同じPDF書類上へ複数同時に無劣化押印できます。</p>
+        </div>
+      </div>
+      <div class="faq-list" data-lang="ko">
+        <div class="faq-item">
+          <h3>Q. 소판형(타원) 회람인의 장점은 무엇인가요?</h3>
+          <p>세로로 긴 타원형이라 가로 폭을 적게 차지해 좁은 Excel 회람 칸이나 정정란에 깔끔히 들어가며, 일반 원형 막도장과 한눈에 구분됩니다.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Q. '請求書在中'은 가로형과 세로형 중 어떤 것을 쓰나요?</h3>
+          <p>가로형 봉투나 PDF 송부서 상단에는 가로형, 세로형 봉투 좌측 하단에는 세로형이 일반적이며 잉크 색상은 감청(파랑) 또는 흑색이 표준 매너입니다.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Q. 프리셋 외에 원하는 문구도 직접 입력할 수 있나요?</h3>
+          <p>네. 최대 8글자까지 자유롭게 입력해 소판형·원형·사각 실측 투명 PNG로 내려받을 수 있습니다.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Q. 여러 스탬프를 PDF 한 장에 동시에 찍으려면?</h3>
+          <p>앱 버전 『전자도장 스튜디오』(iOS / Android)에서 회람인·날짜인·각인을 보관함에서 불러와 원본 PDF에 복수 동시 무손실 날인할 수 있습니다.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div id="other-tools-mount"></div>
+    </section>
+
+    <div id="compliance-mount"></div>
+    <div id="footer-mount"></div>
+  </div>
+
+  <script src="../shared/hanko-web-core.js"></script>
+  <script>
+    var selectedShape = "oval";
+    var selectedDir = "vertical";
+    var selectedInk = "#D9381E";
+    var selectedMm = 12;
+    var DIM = 1024;
+    var SYSTEM_MINCHO_FONT = '"Hiragino Mincho ProN", "Yu Mincho", "YuMincho", "Noto Serif JP", "MS PMincho", serif';
+    var SYSTEM_GOTHIC_FONT = '"Hiragino Sans", "Yu Gothic UI", "Noto Sans JP", Meiryo, sans-serif';
+
+    function drawRoundedRectPath(ctx, x, y, width, height, r) {
+      var radius = Math.min(r, width / 2, height / 2);
+      ctx.beginPath();
+      ctx.moveTo(x + radius, y);
+      ctx.lineTo(x + width - radius, y);
+      ctx.quadraticCurveTo(x + width, y, x + width, y + radius);
+      ctx.lineTo(x + width, y + height - radius);
+      ctx.quadraticCurveTo(x + width, y + height, x + width - radius, y + height);
+      ctx.lineTo(x + radius, y + height);
+      ctx.quadraticCurveTo(x, y + height, x, y + height - radius);
+      ctx.lineTo(x, y + radius);
+      ctx.quadraticCurveTo(x, y, x + radius, y);
+      ctx.closePath();
+    }
+
+    function drawVerticalColumn(ctx, chars, cx, topY, botY, maxW, fontFamily, baseScale) {
+      var n = chars.length;
+      if (n === 0) return;
+      var span = botY - topY;
+      var step = span / n;
+      var fontSize = Math.round(Math.min(step * (baseScale || 0.88), maxW));
+      ctx.font = "700 " + fontSize + "px " + fontFamily;
+      for (var i = 0; i < n; i++) {
+        var cy = topY + step * (i + 0.5);
+        ctx.fillText(chars[i], cx, cy + fontSize * 0.04, maxW);
+      }
+    }
+
+    function drawBusinessStamp(canvas, rawText, shape, dir, inkColor) {
+      var ctx = canvas.getContext("2d");
+      var w = canvas.width;
+      var h = canvas.height;
+      ctx.clearRect(0, 0, w, h); // Strictly transparent Alpha=0 background
+
+      var chars = Array.from((rawText || "").replace(/\s+/g, "")).slice(0, 8);
+      if (chars.length === 0) chars = ["確", "認"];
+      var fullText = chars.join("");
+
+      var cx = w / 2;
+      var cy = h / 2;
+      ctx.strokeStyle = inkColor;
+      ctx.fillStyle = inkColor;
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+
+      if (shape === "oval") {
+        // Vertical Japanese Koban-gata (小判型) oval circulation stamp
+        var rx = w * 0.255;
+        var ry = h * 0.43;
+        var strokeW = w * 0.044;
+        ctx.lineWidth = strokeW;
+        ctx.beginPath();
+        ctx.ellipse(cx, cy, rx, ry, 0, 0, Math.PI * 2);
+        ctx.stroke();
+
+        var innerH = (ry - strokeW) * 1.72;
+        var innerW = (rx - strokeW) * 1.56;
+        if (dir === "horizontal" && chars.length <= 3) {
+          var fh = Math.round(Math.min(innerW / Math.max(1, chars.length) * 1.12, 220));
+          ctx.font = "700 " + fh + "px " + SYSTEM_MINCHO_FONT;
+          ctx.fillText(fullText, cx, cy + 6, innerW * 1.05);
+        } else {
+          drawVerticalColumn(ctx, chars, cx, cy - innerH / 2, cy + innerH / 2, innerW, SYSTEM_MINCHO_FONT, 0.88);
+        }
+        return;
+      }
+
+      if (shape === "circle") {
+        var r = w * 0.42;
+        var cStroke = w * 0.052;
+        ctx.lineWidth = cStroke;
+        ctx.beginPath();
+        ctx.arc(cx, cy, r, 0, Math.PI * 2);
+        ctx.stroke();
+
+        var innerR = r - cStroke * 0.9;
+        if (dir === "horizontal") {
+          var fontH = chars.length === 1 ? Math.round(innerR * 1.16)
+            : (chars.length === 2 ? Math.round(innerR * 0.74)
+            : (chars.length <= 4 ? Math.round(innerR * 0.50) : Math.round(innerR * 0.36)));
+          ctx.font = "700 " + fontH + "px " + SYSTEM_GOTHIC_FONT;
+          ctx.fillText(fullText, cx, cy + 6, innerR * 1.76);
+        } else {
+          if (chars.length === 1) {
+            ctx.font = "700 " + Math.round(innerR * 1.16) + "px " + SYSTEM_MINCHO_FONT;
+            ctx.fillText(chars[0], cx, cy + 8);
+          } else if (chars.length <= 3) {
+            drawVerticalColumn(ctx, chars, cx, cy - innerR * 0.78, cy + innerR * 0.78, innerR * 1.28, SYSTEM_MINCHO_FONT, 0.9);
+          } else if (chars.length === 4) {
+            var f4 = Math.round(innerR * 0.52);
+            ctx.font = "700 " + f4 + "px " + SYSTEM_MINCHO_FONT;
+            var dx = innerR * 0.32;
+            var dy = innerR * 0.34;
+            ctx.fillText(chars[0], cx + dx, cy - dy);
+            ctx.fillText(chars[1], cx + dx, cy + dy + 4);
+            ctx.fillText(chars[2], cx - dx, cy - dy);
+            ctx.fillText(chars[3], cx - dx, cy + dy + 4);
+          } else {
+            // Split into 2 vertical columns (right then left)
+            var mid = Math.ceil(chars.length / 2);
+            var rightCol = chars.slice(0, mid);
+            var leftCol = chars.slice(mid);
+            drawVerticalColumn(ctx, rightCol, cx + innerR * 0.32, cy - innerR * 0.74, cy + innerR * 0.74, innerR * 0.62, SYSTEM_MINCHO_FONT, 0.88);
+            drawVerticalColumn(ctx, leftCol, cx - innerR * 0.32, cy - innerR * 0.74, cy + innerR * 0.74, innerR * 0.62, SYSTEM_MINCHO_FONT, 0.88);
+          }
+        }
+        return;
+      }
+
+      // Square / Rectangular business stamp
+      var isLongBanner = chars.length >= 5 || (chars.length >= 3 && dir === "horizontal");
+      if (isLongBanner && dir === "horizontal") {
+        // Horizontal banner stamp (e.g. 請求書在中)
+        var rw = w * 0.88;
+        var rh = h * 0.34;
+        var rx0 = (w - rw) / 2;
+        var ry0 = (h - rh) / 2;
+        var sStroke = w * 0.030;
+        ctx.lineWidth = sStroke;
+        drawRoundedRectPath(ctx, rx0, ry0, rw, rh, 36);
+        ctx.stroke();
+
+        var padX = rw * 0.08;
+        var availW = rw - padX * 2;
+        var stepX = availW / chars.length;
+        var bf = Math.round(Math.min(rh * 0.56, stepX * 0.90));
+        ctx.font = "700 " + bf + "px " + SYSTEM_GOTHIC_FONT;
+        for (var hi = 0; hi < chars.length; hi++) {
+          ctx.fillText(chars[hi], rx0 + padX + stepX * (hi + 0.5), cy + 6, stepX * 0.95);
+        }
+      } else if (isLongBanner && dir === "vertical") {
+        // Vertical banner stamp (e.g. 請求書在中 縦)
+        var vw = w * 0.34;
+        var vh = h * 0.88;
+        var vx0 = (w - vw) / 2;
+        var vy0 = (h - vh) / 2;
+        var vStroke = w * 0.030;
+        ctx.lineWidth = vStroke;
+        drawRoundedRectPath(ctx, vx0, vy0, vw, vh, 36);
+        ctx.stroke();
+
+        var padY = vh * 0.07;
+        drawVerticalColumn(ctx, chars, cx, vy0 + padY, vy0 + vh - padY, vw * 0.72, SYSTEM_GOTHIC_FONT, 0.86);
+      } else {
+        // Classic square stamp (1~4 chars)
+        var sq = w * 0.78;
+        var sx0 = (w - sq) / 2;
+        var sy0 = (h - sq) / 2;
+        var qStroke = w * 0.044;
+        ctx.lineWidth = qStroke;
+        drawRoundedRectPath(ctx, sx0, sy0, sq, sq, 44);
+        ctx.stroke();
+
+        var innerSq = sq - qStroke * 2.4;
+        if (dir === "horizontal") {
+          var qfh = chars.length === 1 ? Math.round(innerSq * 0.68)
+            : Math.round(innerSq * 0.44);
+          ctx.font = "700 " + qfh + "px " + SYSTEM_MINCHO_FONT;
+          ctx.fillText(fullText, cx, cy + 8, innerSq * 0.94);
+        } else if (chars.length === 1) {
+          ctx.font = "700 " + Math.round(innerSq * 0.70) + "px " + SYSTEM_MINCHO_FONT;
+          ctx.fillText(chars[0], cx, cy + 10);
+        } else if (chars.length <= 3) {
+          drawVerticalColumn(ctx, chars, cx, cy - innerSq * 0.44, cy + innerSq * 0.44, innerSq * 0.78, SYSTEM_MINCHO_FONT, 0.90);
+        } else {
+          var qf4 = Math.round(innerSq * 0.40);
+          ctx.font = "700 " + qf4 + "px " + SYSTEM_MINCHO_FONT;
+          var qdx = innerSq * 0.24;
+          var qdy = innerSq * 0.24;
+          ctx.fillText(chars[0], cx + qdx, cy - qdy);
+          ctx.fillText(chars[1], cx + qdx, cy + qdy + 6);
+          ctx.fillText(chars[2], cx - qdx, cy - qdy);
+          ctx.fillText(chars[3], cx - qdx, cy + qdy + 6);
+        }
+      }
+    }
+
+    function shapeLabel(shape, isKo) {
+      if (shape === "oval") return isKo ? "소판형 회람인" : "小判型回覧印";
+      if (shape === "circle") return isKo ? "원형 스탬프" : "丸型スタンプ";
+      return isKo ? "사각 스탬프" : "角型スタンプ";
+    }
+
+    function updatePreview() {
+      var input = document.getElementById("stamp-text");
+      var canvas = document.getElementById("stamp-preview-canvas");
+      drawBusinessStamp(canvas, input ? input.value : "確認", selectedShape, selectedDir, selectedInk);
+
+      var metrics = window.HankoWebCore.calcPhysMetrics(selectedMm, DIM);
+      var isKo = document.body.classList.contains("lang-ko");
+      var sName = shapeLabel(selectedShape, isKo);
+
+      var strip = document.getElementById("spec-strip");
+      if (strip) {
+        strip.textContent = isKo
+          ? ("출력 규격: 1024×1024px 투명(Alpha=0) · " + sName + " · " + selectedMm + "mm (pHYs = " + metrics.ppm + " px/m, 약 " + metrics.dpi + " DPI)")
+          : ("出力仕様：1024×1024px 背景透過（Alpha=0）｜ " + sName + " ｜ " + selectedMm + "mm（pHYs = " + metrics.ppm + " px/m ・ 約" + metrics.dpi + " DPI）");
+      }
+
+      var cap = document.getElementById("preview-cap");
+      if (cap) {
+        cap.textContent = isKo
+          ? ("실시간 미리보기 (" + sName + " · " + selectedMm + "mm)")
+          : ("リアルタイムプレビュー（" + sName + " ・ " + selectedMm + "mm）");
+      }
+    }
+
+    function downloadStampPng() {
+      var input = document.getElementById("stamp-text");
+      var canvas = document.getElementById("stamp-preview-canvas");
+      var safeText = ((input ? input.value : "stamp") || "stamp").replace(/[^\w\u3040-\u30ff\u4e00-\u9faf]/g, "") || "stamp";
+      updatePreview();
+      var filename = "business_stamp_" + selectedShape + "_" + safeText + "_" + String(selectedMm).replace(".", "_") + "mm.png";
+      window.HankoWebCore.downloadPhysPng(canvas, filename, selectedMm, DIM);
+    }
+
+    window.__buildHankoPngInfo = function() {
+      var canvas = document.getElementById("stamp-preview-canvas");
+      updatePreview();
+      return window.HankoWebCore.buildPngInfoForQa(canvas, selectedMm, DIM);
+    };
+
+    function syncButtons() {
+      document.querySelectorAll(".shape-btn").forEach(function(btn) {
+        btn.classList.toggle("active", btn.getAttribute("data-shape") === selectedShape);
+      });
+      document.querySelectorAll(".dir-btn").forEach(function(btn) {
+        btn.classList.toggle("active", btn.getAttribute("data-dir") === selectedDir);
+      });
+      document.querySelectorAll(".ink-btn").forEach(function(btn) {
+        btn.classList.toggle("active", btn.getAttribute("data-ink") === selectedInk);
+      });
+      document.querySelectorAll(".size-btn").forEach(function(btn) {
+        btn.classList.toggle("active", Number(btn.getAttribute("data-mm")) === Number(selectedMm));
+      });
+    }
+
+    function selectShape(shape) {
+      selectedShape = (shape === "circle" || shape === "square") ? shape : "oval";
+      syncButtons();
+      updatePreview();
+    }
+
+    function selectDir(dir) {
+      selectedDir = dir === "horizontal" ? "horizontal" : "vertical";
+      syncButtons();
+      updatePreview();
+    }
+
+    function selectInk(hex) {
+      selectedInk = hex;
+      syncButtons();
+      updatePreview();
+    }
+
+    function selectSize(mm) {
+      selectedMm = mm;
+      syncButtons();
+      updatePreview();
+    }
+
+    function applyPreset(text, shape, dir, ink, mm) {
+      var input = document.getElementById("stamp-text");
+      if (input) input.value = text;
+      selectedShape = shape;
+      selectedDir = dir;
+      selectedInk = ink;
+      selectedMm = mm;
+      syncButtons();
+      updatePreview();
+    }
+
+    function setLang(lang) {
+      window.HankoWebCore.applyLanguage(lang, function() {
+        updatePreview();
+      });
+    }
+
+    (function initTool() {
+      window.HankoWebCore.mountTopBar("topbar-mount", { currentSlug: "business-stamp" });
+      window.HankoWebCore.mountClusterNav("cluster-nav-mount", "business-stamp");
+      window.HankoWebCore.mountConversionWidget("tool-conversion-mount", "business-stamp");
+      window.HankoWebCore.mountToolClusterGrid("other-tools-mount", {
+        currentSlug: "business-stamp",
+        excludeSlug: "business-stamp"
+      });
+      window.HankoWebCore.mountComplianceNotice("compliance-mount");
+      window.HankoWebCore.mountFooter("footer-mount", { currentSlug: "business-stamp" });
+
+      var input = document.getElementById("stamp-text");
+      if (input) input.addEventListener("input", updatePreview);
+
+      var langState = window.HankoWebCore.initLanguageState();
+      syncButtons();
+      setLang(langState.lang);
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,1167 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Expires" content="0">
+  <title>法人代表者印・角印プレビュー＆仮想見積書PDF押印・紙印影スキャン体験（無料）</title>
+  <meta name="description" content="100%ブラウザ内処理（サーバー送信ゼロ）。法人代表者印（二重丸印）と法人角印（1〜4列縦書き）のリアルタイム1024pxプレビュー、仮想見積書PDFへの10.5/18/21mm試し押し、紙印影写真の簡易白背景透過を体験できる公式プレビュー館。">
+  <link rel="canonical" href="https://koo-by.github.io/jp-inkan/corporate-pdf-preview/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://koo-by.github.io/jp-inkan/corporate-pdf-preview/">
+  <meta property="og:title" content="法人代表者印・角印＆仮想PDF押印・紙印影透過体験（電子印鑑スタジオ）">
+  <meta property="og:description" content="二重丸印・社判角印のプレビュー、仮想見積書へのクリック押印体験、ローカル画像の簡易背景透過をブラウザだけでお試しいただけます。">
+  <meta property="og:image" content="https://koo-by.github.io/press_hero_1200x630.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "法人代表者印・角印＆PDF押印・紙印影透過プレビュー体験ツール",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "Web",
+    "inLanguage": "ja",
+    "url": "https://koo-by.github.io/jp-inkan/corporate-pdf-preview/",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "JPY"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Jisik Gongbang"
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "法人代表者印（二重丸印）と法人角印（社判）は実務でどう使い分けますか？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "二重丸の代表者印（標準18mm）は契約書や重要な社内決裁に、正方形の法人角印（標準21mm）は見積書・請求書・納品書・領収書など日常の発行書類に社印として押印するのが一般的です。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "手元の契約書や請求書PDFファイル（20ページ以上）へ直接押印できますか？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "このWeb体験館ではブラウザ内蔵の仮想見積書キャンバス上で押印サイズ感をお試しいただけます。実際の外部PDFファイル（20ページ超対応・元の文字データを劣化させないロスレス合成）への直接押印と1024px実寸法人印の正式出力はアプリ版『電子印鑑スタジオ』でご利用いただけます。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "紙に押したハンコ写真を読み込ませてもサーバーにアップロードされませんか？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "はい。FileReaderとHTML5 Canvasを使ってお使いのブラウザメモリ内のみで簡易透過処理を行うため、選択した画像が外部サーバーへ送信・保存されることは一切ありません。なお、自治体登録の実印や銀行届出印のスキャン・使用はお控えください。"
+        }
+      }
+    ]
+  }
+  </script>
+  <link rel="stylesheet" href="../shared/hanko-web.css">
+  <style>
+    .mode-tabs {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .mode-btn {
+      appearance: none;
+      border: 2px solid #cbd5e1;
+      background: #ffffff;
+      color: var(--slate-900);
+      border-radius: 12px;
+      padding: 11px 10px;
+      font-size: 13.5px;
+      font-weight: 800;
+      cursor: pointer;
+      text-align: center;
+    }
+    .mode-btn.active {
+      border-color: var(--vermilion);
+      background: var(--crimson-50);
+      color: var(--crimson-800);
+    }
+    .color-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .color-chip {
+      appearance: none;
+      border: 2px solid #cbd5e1;
+      background: #ffffff;
+      color: var(--slate-900);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .color-chip.active {
+      border-color: var(--vermilion);
+      background: var(--crimson-50);
+      color: var(--crimson-800);
+    }
+    .color-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 999px;
+      display: inline-block;
+    }
+    .lock-cta-box {
+      border: 1.5px solid #fca5a5;
+      background: linear-gradient(135deg, #fff5f5 0%, #ffffff 100%);
+      border-radius: 14px;
+      padding: 14px;
+      margin-top: 10px;
+    }
+    .lock-cta-title {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--crimson-800);
+      margin: 0 0 6px;
+    }
+    .lock-cta-desc {
+      font-size: 12.5px;
+      color: var(--slate-700);
+      margin: 0 0 10px;
+    }
+    .cta-pair {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+    .btn-try-pdf {
+      width: 100%;
+      appearance: none;
+      border: 1.5px solid var(--slate-900);
+      background: #0f172a;
+      color: #ffffff;
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .btn-try-pdf:hover { opacity: 0.92; }
+    .pdf-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+    .pdf-pill {
+      appearance: none;
+      border: 1.5px solid #cbd5e1;
+      background: #ffffff;
+      color: var(--slate-900);
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 7px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .pdf-pill.active,
+    .pdf-pill:hover {
+      border-color: var(--vermilion);
+      background: var(--crimson-50);
+      color: var(--crimson-800);
+    }
+    .pdf-stage {
+      border: 1px solid #cbd5e1;
+      border-radius: 14px;
+      background: #e2e8f0;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+    .pdf-canvas {
+      width: 100%;
+      max-width: 620px;
+      height: auto;
+      display: block;
+      background: #ffffff;
+      border-radius: 8px;
+      box-shadow: 0 10px 26px rgba(15, 23, 42, 0.14);
+      cursor: crosshair;
+      touch-action: manipulation;
+    }
+    .pdf-status {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--slate-700);
+      text-align: center;
+    }
+    .scan-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+    .scan-file-lbl {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 9px 14px;
+      border-radius: 10px;
+      background: #0f172a;
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .scan-file-lbl input {
+      display: none;
+    }
+    .scan-sample-btn {
+      appearance: none;
+      border: 1.5px solid var(--vermilion);
+      background: var(--crimson-50);
+      color: var(--crimson-800);
+      border-radius: 10px;
+      padding: 9px 14px;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .scan-sample-btn:hover {
+      background: var(--vermilion);
+      color: #ffffff;
+    }
+    .scan-slider-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--slate-900);
+    }
+    .scan-slider-row input[type="range"] {
+      flex: 1 1 180px;
+      min-width: 0;
+      accent-color: var(--vermilion);
+    }
+    .scan-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+    @media (max-width: 640px) {
+      .scan-grid { grid-template-columns: 1fr; }
+    }
+    .scan-pane {
+      border: 1px solid #cbd5e1;
+      border-radius: 14px;
+      padding: 12px;
+      background: #f8fafc;
+      text-align: center;
+      min-width: 0;
+    }
+    .scan-pane.alpha-pane {
+      background-color: #ffffff;
+      background-image:
+        linear-gradient(45deg, #eef2f6 25%, transparent 25%),
+        linear-gradient(-45deg, #eef2f6 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #eef2f6 75%),
+        linear-gradient(-45deg, transparent 75%, #eef2f6 75%);
+      background-size: 20px 20px;
+      background-position: 0 0, 0 10px, 10px -10px, -10px 0;
+    }
+    .scan-pane-lbl {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--slate-700);
+      margin-bottom: 8px;
+      background: rgba(255, 255, 255, 0.92);
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      border: 1px solid #cbd5e1;
+    }
+    .scan-pane canvas {
+      width: 100%;
+      max-width: 260px;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+      border-radius: 8px;
+    }
+    .sec-tag {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: #e2e8f0;
+      color: var(--slate-900);
+      margin-bottom: 8px;
+    }
+    .app-note-strip {
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: #fff5f5;
+      border: 1px solid #fecaca;
+      font-size: 13px;
+      color: var(--slate-900);
+    }
+    .app-note-strip strong {
+      color: var(--crimson-800);
+    }
+  </style>
+</head>
+<body class="lang-ja">
+  <div class="wrap">
+    <div id="topbar-mount"></div>
+    <div id="cluster-nav-mount"></div>
+
+    <section class="card">
+      <span class="hero-badge" data-lang="ja">本品アプリ機能 3大インタラクティブ体験館・100%ブラウザ完結</span>
+      <span class="hero-badge" data-lang="ko">앱 본품 핵심 기능 3대 인터랙티브 체험관 · 100% 브라우저 온디바이스</span>
+      <h1 data-lang="ja">法人代表者印・角印プレビュー＆仮想PDF押印・紙印影透過体験</h1>
+      <h1 data-lang="ko">법인 대표자인·법인 각인 미리보기 &amp; 가상 PDF 날인·실물 스캔 체험관</h1>
+      <p class="subtitle" data-lang="ja">① <strong>法人代表者印（二重丸印）＆法人角印（社判1〜4列）</strong>のリアルタイム1024pxプレビュー、② 内蔵<strong>仮想見積書（御見積書）</strong>への10.5/18/21mmクリック押印体験、③ <strong>紙のハンコ写真の簡易白背景透過</strong>を今すぐブラウザでお試しいただけます。</p>
+      <p class="subtitle" data-lang="ko">① <strong>법인 대표자인(이중원형) &amp; 법인 각인(1~4열 세로쓰기)</strong> 실시간 1024px 미리보기, ② 내장 <strong>가상 견적서(御見積書)</strong> 클릭 날인 맛보기, ③ <strong>종이 도장 사진 간이 배경 투명화</strong>를 설치 없이 브라우저에서 바로 체험해 보세요.</p>
+    </section>
+
+    <!-- Section 1: Corporate Seal Preview -->
+    <section class="card" aria-label="法人代表者印・法人角印プレビュー">
+      <span class="sec-tag" data-lang="ja">体験 1 / 3 ｜ 法人印（二重丸印・社判角印）</span>
+      <span class="sec-tag" data-lang="ko">체험 1 / 3 ｜ 법인 대표자인(이중원형) · 법인 각인</span>
+      <h2 class="section-heading">
+        <span data-lang="ja">法人代表者印（二重丸印）＆法人角印 リアルタイム1024pxプレビュー</span>
+        <span data-lang="ko">법인 대표자인(이중원형) &amp; 법인 각인(사각 1~4열) 실시간 1024px 미리보기</span>
+      </h2>
+      <p class="section-sub" data-lang="ja">外枠に会社名を円弧配置する代表者印（18mm標準）と、1〜4列の伝統縦書き法人角印（21mm標準）を切り替えて仕上がりを確認できます。</p>
+      <p class="section-sub" data-lang="ko">외곽 원호 회사명+중앙 직책(대표자인 18mm)과 사각 1~4열 세로쓰기(법인 각인 21mm)를 실시간 전환해 품질을 확인하세요.</p>
+
+      <div class="tool-grid">
+        <div>
+          <div class="mode-tabs" role="tablist" aria-label="法人印タイプ切替">
+            <button id="mode-rep" class="mode-btn active" type="button" onclick="setCorpMode('rep')">
+              <span data-lang="ja">⭕ 代表者印（二重丸・18mm）</span>
+              <span data-lang="ko">⭕ 대표자인 (이중원형 · 18mm)</span>
+            </button>
+            <button id="mode-kaku" class="mode-btn" type="button" onclick="setCorpMode('kaku')">
+              <span data-lang="ja">🟥 法人角印（社判・21mm）</span>
+              <span data-lang="ko">🟥 법인 각인 (사각 1~4열 · 21mm)</span>
+            </button>
+          </div>
+
+          <label class="field-lbl" for="corp-name">
+            <span data-lang="ja">法人名・屋号（最大20文字）</span>
+            <span data-lang="ko">법인명 / 상호 입력 (최대 20자)</span>
+          </label>
+          <input id="corp-name" class="text-input" type="text" maxlength="20" value="株式会社知識工房" placeholder="例：株式会社知識工房" autocomplete="off">
+          <div class="hint" data-lang="ja">※ 角印モードでは末尾に「之印」などを加えると3〜4列の重厚なバランスになります。</div>
+          <div class="hint" data-lang="ko">※ 법인 각인 모드에서는 끝에 '之印'을 붙이면 3~4열 정통 밸런스로 자동 배치됩니다.</div>
+
+          <div class="sample-row">
+            <button class="sample-chip" type="button" onclick="applyCorpPreset('株式会社知識工房', '代表取締役印')">株式会社知識工房</button>
+            <button class="sample-chip" type="button" onclick="applyCorpPreset('合同会社東京ラボ', '代表社員之印')">合同会社東京ラボ</button>
+            <button class="sample-chip" type="button" onclick="applyCorpPreset('株式会社知識工房之印', '代表取締役印')">株式会社知識工房之印</button>
+          </div>
+
+          <div id="rep-title-wrap">
+            <label class="field-lbl" for="corp-title">
+              <span data-lang="ja">中央の役職名（代表者印のみ）</span>
+              <span data-lang="ko">중앙 직책명 (대표자인 전용)</span>
+            </label>
+            <select id="corp-title" class="select-input" style="margin-bottom:14px;">
+              <option value="代表取締役印" selected>代表取締役印</option>
+              <option value="取締役社長印">取締役社長印</option>
+              <option value="代表社員之印">代表社員之印</option>
+              <option value="理事長之印">理事長之印</option>
+            </select>
+          </div>
+
+          <div class="field-lbl">
+            <span data-lang="ja">朱肉カラー</span>
+            <span data-lang="ko">인주 색상</span>
+          </div>
+          <div class="color-row">
+            <button class="color-chip active" type="button" data-color="#D9381E" onclick="setCorpColor('#D9381E')">
+              <span class="color-dot" style="background:#D9381E;"></span>
+              <span data-lang="ja">標準朱色</span><span data-lang="ko">표준 주홍</span>
+            </button>
+            <button class="color-chip" type="button" data-color="#B91C1C" onclick="setCorpColor('#B91C1C')">
+              <span class="color-dot" style="background:#B91C1C;"></span>
+              <span data-lang="ja">濃朱</span><span data-lang="ko">진주홍</span>
+            </button>
+            <button class="color-chip" type="button" data-color="#991B1B" onclick="setCorpColor('#991B1B')">
+              <span class="color-dot" style="background:#991B1B;"></span>
+              <span data-lang="ja">深紅</span><span data-lang="ko">심홍</span>
+            </button>
+          </div>
+
+          <div class="lock-cta-box">
+            <div class="lock-cta-title">
+              <span data-lang="ja">🔒 1024px実寸（18mm/21mm pHYs）法人印の正式出力はアプリ本品専用</span>
+              <span data-lang="ko">🔒 정식 1024px 실측(18mm/21mm pHYs) 법인인 출력은 앱 전용 본품 기능</span>
+            </div>
+            <p class="lock-cta-desc" data-lang="ja">Web体験館では仕上がりプレビューと下の仮想見積書への試し押しをご利用いただけます。高精細1024px透過PNG出力・内蔵印章フォント4種・保管庫保存はアプリ版『電子印鑑スタジオ』で完結します。</p>
+            <p class="lock-cta-desc" data-lang="ko">웹 체험관에서는 실시간 미리보기와 아래 가상 견적서 날인 체험을 제공합니다. 정식 1024px pHYs 투명 PNG 출력 및 내장 인장 서체 4종은 앱 버전에서 이용하세요.</p>
+            <div class="cta-pair">
+              <button class="btn-try-pdf" type="button" onclick="scrollAndStampQuote()">
+                <span data-lang="ja">👇 この法人印を下の仮想見積書PDFに試し押しする</span>
+                <span data-lang="ko">👇 방금 만든 법인인을 아래 가상 견적서 PDF에 찍어보기</span>
+              </button>
+              <a class="upsell-cta" style="margin-top:0;" href="#tool-conversion-mount">
+                <span data-lang="ja">📱 アプリ版（iOS / Android）で1024px法人印を正式出力 →</span>
+                <span data-lang="ko">📱 앱 버전(iOS / Android)에서 1024px 법인인 정식 출력하기 →</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="preview-box">
+          <canvas id="corp-preview-canvas" width="1024" height="1024" aria-label="法人代表者印・角印 1024pxプレビュー"></canvas>
+          <div id="corp-preview-cap" class="preview-cap"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Interactive Virtual Quotation PDF Stamping -->
+    <section id="pdf-preview-section" class="card" aria-label="仮想見積書PDFインタラクティブ押印体験">
+      <span class="sec-tag" data-lang="ja">体験 2 / 3 ｜ 仮想見積書（御見積書）PDF押印味見</span>
+      <span class="sec-tag" data-lang="ko">체험 2 / 3 ｜ 가상 견적서(御見積書) PDF 클릭 날인 맛보기</span>
+      <h2 class="section-heading">
+        <span data-lang="ja">仮想見積書（御見積書）へクリック押印体験（10.5 / 18 / 21mm）</span>
+        <span data-lang="ko">가상 견적서 캔버스 위 실시간 클릭 날인 체험 (10.5 / 18 / 21mm)</span>
+      </h2>
+      <p class="section-sub" data-lang="ja">見積書上の好きな位置をクリック（タップ）すると、上で作成した印影が選択サイズ（mm比率）で即座に移動・押印されます。</p>
+      <p class="section-sub" data-lang="ko">아래 견적서의 원하는 위치를 클릭(탭)하면 위에서 만든 도장이 선택한 실제 비율(10.5 / 18 / 21mm)로 즉시 찍히고 이동합니다.</p>
+
+      <div class="pdf-toolbar" role="group" aria-label="押印サイズおよび位置プリセット">
+        <button class="pdf-pill" type="button" data-pdf-mm="10.5" onclick="setPdfStampMm(10.5)">10.5mm</button>
+        <button class="pdf-pill active" type="button" data-pdf-mm="18" onclick="setPdfStampMm(18)">18.0mm</button>
+        <button class="pdf-pill" type="button" data-pdf-mm="21" onclick="setPdfStampMm(21)">21.0mm</button>
+        <button class="pdf-pill" type="button" onclick="placeStampPreset('company')">
+          <span data-lang="ja">📍 社名横へ押印</span><span data-lang="ko">📍 발행처 옆 날인</span>
+        </button>
+        <button class="pdf-pill" type="button" onclick="placeStampPreset('approval')">
+          <span data-lang="ja">📍 承認枠へ押印</span><span data-lang="ko">📍 결재란 날인</span>
+        </button>
+        <button class="pdf-pill" type="button" onclick="clearPdfStamp()">
+          <span data-lang="ja">🧹 印影を消す</span><span data-lang="ko">🧹 도장 지우기</span>
+        </button>
+      </div>
+
+      <div class="pdf-stage">
+        <canvas id="quote-pdf-canvas" class="pdf-canvas" width="720" height="860" aria-label="仮想御見積書 押印キャンバス"></canvas>
+        <div id="pdf-status" class="pdf-status"></div>
+      </div>
+
+      <div class="app-note-strip">
+        <div data-lang="ja">
+          <strong>📄 実際の20ページ超・外部PDF契約書への無劣化直接押印はアプリ専用：</strong> アプリ版『電子印鑑スタジオ』なら、手元の請求書・契約書PDFを開いて文字データを一切劣化させず（ロスレス合成）複数ページ・複数印影をそのまま直接押印＆書き出しできます。
+        </div>
+        <div data-lang="ko">
+          <strong>📄 실제 20p+ 외부 계약서·청구서 PDF 무손실 직접 날인은 앱 전용:</strong> 앱 버전 『전자도장 스튜디오』에서는 외부 PDF 파일을 불러와 원본 텍스트 손상 없이(무손실 벡터 합성) 다중 날인 및 즉시 저장·공유가 가능합니다.
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Local Paper Stamp Background Removal Preview -->
+    <section class="card" aria-label="紙のハンコ写真 簡易白背景透過体験">
+      <span class="sec-tag" data-lang="ja">体験 3 / 3 ｜ 紙印影の簡易背景透過プレビュー</span>
+      <span class="sec-tag" data-lang="ko">체험 3 / 3 ｜ 종이 실물 도장 간이 배경 투명화 맛보기</span>
+      <h2 class="section-heading">
+        <span data-lang="ja">紙に押したハンコ写真の簡易白背景除去プレビュー（100%ローカル処理）</span>
+        <span data-lang="ko">로컬 이미지 / 내장 샘플 종이 도장 흰 배경 임계값 제거 미리보기</span>
+      </h2>
+      <p class="section-sub" data-lang="ja">お手元の印影写真を選ぶか、内蔵サンプルボタンで「白い紙の背景を透過する仕組み」をブラウザ内だけで試せます（外部送信ゼロ）。</p>
+      <p class="section-sub" data-lang="ko">로컬 이미지 파일을 선택하거나 내장 샘플 버튼을 눌러 브라우저 내부에서 흰 종이 배경을 투명하게 제거하는 과정을 체험해 보세요.</p>
+
+      <div class="scan-controls">
+        <label class="scan-file-lbl">
+          <span data-lang="ja">📂 ローカル画像を選択</span>
+          <span data-lang="ko">📂 로컬 이미지 파일 선택</span>
+          <input id="scan-file-input" type="file" accept="image/*">
+        </label>
+        <button class="scan-sample-btn" type="button" onclick="loadBuiltInPaperSample()">
+          <span data-lang="ja">🧪 内蔵サンプル（紙の朱肉印影）で試す</span>
+          <span data-lang="ko">🧪 내장 샘플(종이 도장 사진)으로 테스트</span>
+        </button>
+      </div>
+
+      <div class="scan-slider-row">
+        <label for="scan-threshold">
+          <span data-lang="ja">白い紙を消す強さ（しきい値）：</span>
+          <span data-lang="ko">흰 종이 배경 지우기 강도 (임계값):</span>
+        </label>
+        <input id="scan-threshold" type="range" min="130" max="245" value="205">
+        <span id="scan-threshold-val">205</span>
+      </div>
+
+      <div class="scan-grid">
+        <div class="scan-pane">
+          <div class="scan-pane-lbl">
+            <span data-lang="ja">元画像（紙の背景あり）</span>
+            <span data-lang="ko">원본 이미지 (종이 배경 포함)</span>
+          </div>
+          <canvas id="scan-src-canvas" width="320" height="320" aria-label="紙印影 元画像"></canvas>
+        </div>
+        <div class="scan-pane alpha-pane">
+          <div class="scan-pane-lbl">
+            <span data-lang="ja">簡易白背景透過プレビュー</span>
+            <span data-lang="ko">간이 흰 배경 제거 미리보기</span>
+          </div>
+          <canvas id="scan-out-canvas" width="320" height="320" aria-label="紙印影 簡易透過プレビュー"></canvas>
+        </div>
+      </div>
+
+      <div class="app-note-strip">
+        <div data-lang="ja">
+          <strong>📷 手動クロップ枠・紙の影除去・1024px抽出はアプリ内蔵スキャナーへ：</strong> Web版は単純なしきい値プレビューのみです。アプリ版なら斜め撮影の角度補正、手動クロップ、濃い紙の影除去、1024px実寸PNG抽出までワンストップで完了します。（※自治体登録の実印・銀行届出印のスキャンは禁止です）
+        </div>
+        <div data-lang="ko">
+          <strong>📷 수동 크롭·종이 그림자 제거·1024px 고해상도 추출은 앱 스캐너 전용:</strong> 웹 체험판은 단순 임계값 미리보기만 제공합니다. 앱 내장 스캐너는 수동 크롭, 기울기 보정, 그림자 제거 및 1024px 실측 추출을 지원합니다. (관공서 실인·은행 신고인 스캔 금지)
+        </div>
+      </div>
+    </section>
+
+    <div id="tool-conversion-mount"></div>
+
+    <section class="card" aria-label="よくある質問">
+      <h2 class="section-heading">
+        <span data-lang="ja">よくある質問（法人印・PDF押印・紙印影スキャン）</span>
+        <span data-lang="ko">자주 묻는 질문 (법인인 · PDF 날인 · 실물 스캔)</span>
+      </h2>
+      <div class="faq-list" data-lang="ja">
+        <div class="faq-item">
+          <h3>Q. 法人代表者印（18mm）と法人角印（21mm）はどう使い分けますか？</h3>
+          <p>二重丸の代表者印（18mm）は契約書・重要稟議書に、四角の法人角印（21mm）は見積書・請求書・領収書など日常の発行書類に押印するのが日本の商習慣です。</p>
+        </div>
+        <div class="faq-item">
+          <h3>Q. 自分の請求書・契約書PDFに直接押印して保存するには？</h3>
+          <p>アプリ版『電子印鑑スタジオ（iOS / Android）』では、外部PDF（20ページ超対応）へ元の文字を劣化させずに直接押印・保存できます。</p>
+        </div>
+        <div class="faq-item">
+          <h3>Q. ローカルで選んだ紙のハンコ画像は外部に送信されますか？</h3>
+          <p>いいえ。すべてブラウザ内（FileReader + Canvas）のみで処理され、外部サーバーへ送信されることは一切ありません。</p>
+        </div>
+      </div>
+      <div class="faq-list" data-lang="ko">
+        <div class="faq-item">
+          <h3>Q. 법인 대표자인(18mm)과 법인 각인(21mm)의 차이는 무엇인가요?</h3>
+          <p>이중원형 대표자인(18mm)은 계약서·주요 결재 서류에, 사각 법인 각인(21mm)은 견적서·청구서·영수증 등 일상 발행 서류에 사용합니다.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Q. 내 실제 계약서·청구서 PDF 파일에 직접 날인하려면 어떻게 하나요?</h3>
+          <p>앱 버전 『전자도장 스튜디오 (iOS / Android)』에서 20페이지 초과 외부 PDF도 원본 텍스트 손상 없이 무손실 직접 날인할 수 있습니다.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Q. 로컬에서 선택한 종이 도장 사진이 서버로 전송되나요?</h3>
+          <p>아니요. 브라우저 내부 메모리에서만 처리되며 외부 서버로 전송되는 데이터는 0바이트입니다.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div id="other-tools-mount"></div>
+    </section>
+
+    <div id="compliance-mount"></div>
+    <div id="footer-mount"></div>
+  </div>
+
+  <script src="../shared/hanko-web-core.js"></script>
+  <script>
+    var DIM = 1024;
+    var SYSTEM_MINCHO_FONT = '"Hiragino Mincho ProN", "Yu Mincho", "YuMincho", "Noto Serif JP", "MS PMincho", serif';
+    var corpMode = "rep"; // "rep" (18mm) or "kaku" (21mm)
+    var corpColor = "#D9381E";
+    var pdfStampMm = 18;
+    var pdfStampPos = { x: 585, y: 235, active: true };
+
+    function getCorpMm() {
+      return corpMode === "rep" ? 18 : 21;
+    }
+
+    function drawRepSeal(ctx, w, h, companyName, titleText, color) {
+      var cx = w / 2;
+      var cy = h / 2;
+      var outerR = w * 0.43;
+      var innerR = w * 0.255;
+
+      ctx.strokeStyle = color;
+      ctx.fillStyle = color;
+
+      // Outer & inner rings
+      ctx.lineWidth = w * 0.036;
+      ctx.beginPath();
+      ctx.arc(cx, cy, outerR, 0, Math.PI * 2);
+      ctx.stroke();
+
+      ctx.lineWidth = w * 0.022;
+      ctx.beginPath();
+      ctx.arc(cx, cy, innerR, 0, Math.PI * 2);
+      ctx.stroke();
+
+      // Start dot at top of ring (traditional Japanese corporate seal marker)
+      var ringMidR = (outerR + innerR) / 2;
+      ctx.beginPath();
+      ctx.arc(cx, cy - ringMidR, w * 0.015, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Outer arc company characters clockwise from top
+      var chars = Array.from((companyName || "株式会社知識工房").replace(/\s+/g, "")).slice(0, 20);
+      if (chars.length === 0) chars = Array.from("株式会社知識工房");
+
+      var startAngle = -Math.PI / 2 + 0.24;
+      var endAngle = Math.PI * 1.5 - 0.24;
+      var span = endAngle - startAngle;
+      var step = chars.length > 1 ? span / (chars.length - 1) : 0;
+      var arcFontSize = Math.round(Math.max(46, Math.min(82, (ringMidR * span / Math.max(chars.length, 6)) * 0.88)));
+
+      ctx.font = "700 " + arcFontSize + "px " + SYSTEM_MINCHO_FONT;
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+
+      for (var i = 0; i < chars.length; i++) {
+        var ang = chars.length === 1 ? -Math.PI / 2 : (startAngle + step * i);
+        ctx.save();
+        ctx.translate(cx + Math.cos(ang) * ringMidR, cy + Math.sin(ang) * ringMidR);
+        ctx.rotate(ang + Math.PI / 2);
+        ctx.fillText(chars[i], 0, 0);
+        ctx.restore();
+      }
+
+      // Inner center vertical title (2 columns for 6 chars, 1-2 columns otherwise)
+      var tChars = Array.from((titleText || "代表取締役印").replace(/\s+/g, "")).slice(0, 6);
+      if (tChars.length === 0) tChars = Array.from("代表取締役印");
+
+      if (tChars.length <= 4) {
+        var fSingle = Math.round(innerR * 0.44);
+        ctx.font = "700 " + fSingle + "px " + SYSTEM_MINCHO_FONT;
+        var spacing = (innerR * 1.45) / tChars.length;
+        var y0 = cy - spacing * (tChars.length - 1) / 2;
+        for (var j = 0; j < tChars.length; j++) {
+          ctx.fillText(tChars[j], cx, y0 + j * spacing);
+        }
+      } else {
+        // Traditional 2 vertical columns (right column first, then left column)
+        var rightLen = Math.ceil(tChars.length / 2);
+        var rightCol = tChars.slice(0, rightLen);
+        var leftCol = tChars.slice(rightLen);
+        var fDouble = Math.round(innerR * 0.42);
+        ctx.font = "700 " + fDouble + "px " + SYSTEM_MINCHO_FONT;
+        var colDx = innerR * 0.34;
+
+        var drawCol = function(colArr, xPos) {
+          var sp = (innerR * 1.38) / Math.max(colArr.length, 2);
+          var sy = cy - sp * (colArr.length - 1) / 2;
+          for (var k = 0; k < colArr.length; k++) {
+            ctx.fillText(colArr[k], xPos, sy + k * sp);
+          }
+        };
+        drawCol(rightCol, cx + colDx);
+        drawCol(leftCol, cx - colDx);
+      }
+    }
+
+    function drawRoundedRect(ctx, x, y, w, h, r) {
+      ctx.beginPath();
+      ctx.moveTo(x + r, y);
+      ctx.lineTo(x + w - r, y);
+      ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+      ctx.lineTo(x + w, y + h - r);
+      ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+      ctx.lineTo(x + r, y + h);
+      ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+      ctx.lineTo(x, y + r);
+      ctx.quadraticCurveTo(x, y, x + r, y);
+      ctx.closePath();
+    }
+
+    function drawKakuSeal(ctx, w, h, companyName, color) {
+      var pad = w * 0.085;
+      var boxSize = w - pad * 2;
+      var strokeW = w * 0.044;
+
+      ctx.strokeStyle = color;
+      ctx.fillStyle = color;
+      ctx.lineWidth = strokeW;
+      drawRoundedRect(ctx, pad, pad, boxSize, boxSize, w * 0.04);
+      ctx.stroke();
+
+      var chars = Array.from((companyName || "株式会社知識工房").replace(/\s+/g, "")).slice(0, 16);
+      if (chars.length === 0) chars = Array.from("株式会社知識工房");
+
+      // Determine 1..4 vertical columns (right-to-left traditional layout)
+      var cols = 1;
+      if (chars.length <= 3) cols = 1;
+      else if (chars.length <= 6) cols = 2;
+      else if (chars.length <= 12) cols = 3;
+      else cols = 4;
+
+      var perCol = Math.ceil(chars.length / cols);
+      var innerPad = pad + strokeW * 1.15;
+      var innerW = w - innerPad * 2;
+      var innerH = h - innerPad * 2;
+      var colW = innerW / cols;
+      var rowH = innerH / perCol;
+      var fontSize = Math.round(Math.min(colW * 0.86, rowH * 0.86));
+
+      ctx.font = "700 " + fontSize + "px " + SYSTEM_MINCHO_FONT;
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+
+      for (var c = 0; c < cols; c++) {
+        var slice = chars.slice(c * perCol, (c + 1) * perCol);
+        if (slice.length === 0) continue;
+        // Right-to-left column ordering
+        var x = innerPad + innerW - colW * (c + 0.5);
+        var localRowH = innerH / slice.length;
+        for (var r = 0; r < slice.length; r++) {
+          var y = innerPad + localRowH * (r + 0.5);
+          ctx.fillText(slice[r], x, y + 4);
+        }
+      }
+    }
+
+    function renderCorpSeal() {
+      var canvas = document.getElementById("corp-preview-canvas");
+      var ctx = canvas.getContext("2d");
+      ctx.clearRect(0, 0, canvas.width, canvas.height); // Strictly Alpha=0 transparent background
+
+      var nameVal = (document.getElementById("corp-name") || {}).value || "株式会社知識工房";
+      var titleVal = (document.getElementById("corp-title") || {}).value || "代表取締役印";
+
+      if (corpMode === "rep") {
+        drawRepSeal(ctx, canvas.width, canvas.height, nameVal, titleVal, corpColor);
+      } else {
+        drawKakuSeal(ctx, canvas.width, canvas.height, nameVal, corpColor);
+      }
+
+      var isKo = document.body.classList.contains("lang-ko");
+      var cap = document.getElementById("corp-preview-cap");
+      if (cap) {
+        if (corpMode === "rep") {
+          cap.textContent = isKo
+            ? "법인 대표자인 미리보기 (이중원형 · 18mm 기준 · 1024px Alpha=0)"
+            : "法人代表者印プレビュー（二重丸印・18mm目安・1024px透過）";
+        } else {
+          cap.textContent = isKo
+            ? "법인 각인 미리보기 (사각 1~4열 · 21mm 기준 · 1024px Alpha=0)"
+            : "法人角印プレビュー（社判1〜4列・21mm目安・1024px透過）";
+        }
+      }
+
+      renderQuotePdf();
+    }
+
+    function renderQuotePdf() {
+      var canvas = document.getElementById("quote-pdf-canvas");
+      var ctx = canvas.getContext("2d");
+      var w = canvas.width;
+      var h = canvas.height;
+      var corpName = ((document.getElementById("corp-name") || {}).value || "株式会社知識工房").replace(/\s+/g, "") || "株式会社知識工房";
+
+      // Crisp A4-like Japanese business quotation sheet
+      ctx.fillStyle = "#ffffff";
+      ctx.fillRect(0, 0, w, h);
+
+      // Outer subtle border
+      ctx.strokeStyle = "#cbd5e1";
+      ctx.lineWidth = 2;
+      ctx.strokeRect(18, 18, w - 36, h - 36);
+
+      // Header band
+      ctx.fillStyle = "#0f172a";
+      ctx.fillRect(40, 42, w - 80, 6);
+
+      ctx.fillStyle = "#0f172a";
+      ctx.font = "700 30px " + SYSTEM_MINCHO_FONT;
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText("御 見 積 書", w / 2, 82);
+
+      // Meta right (date / quote no)
+      ctx.font = "600 13px sans-serif";
+      ctx.textAlign = "right";
+      ctx.fillStyle = "#475569";
+      ctx.fillText("見積番号：EST-2026-1212", w - 48, 120);
+      ctx.fillText("発行日：2026年12月12日", w - 48, 140);
+
+      // Recipient left
+      ctx.textAlign = "left";
+      ctx.fillStyle = "#0f172a";
+      ctx.font = "700 19px " + SYSTEM_MINCHO_FONT;
+      ctx.fillText("株式会社サンプル商事 御中", 48, 165);
+      ctx.strokeStyle = "#0f172a";
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.moveTo(48, 180);
+      ctx.lineTo(350, 180);
+      ctx.stroke();
+
+      ctx.font = "500 13px sans-serif";
+      ctx.fillStyle = "#334155";
+      ctx.fillText("下記の通り御見積申し上げます。", 48, 206);
+
+      // Issuer block right (target area for corporate stamp)
+      ctx.fillStyle = "#0f172a";
+      ctx.font = "700 16px " + SYSTEM_MINCHO_FONT;
+      ctx.fillText(corpName, 420, 210);
+      ctx.font = "500 12px sans-serif";
+      ctx.fillStyle = "#475569";
+      ctx.fillText("〒100-0001 東京都千代田区サンプル1-2-3", 420, 232);
+      ctx.fillText("TEL: 03-0000-0000 / 登録番号 T0000000000000", 420, 250);
+
+      // Dotted guide box for issuer stamp
+      ctx.save();
+      ctx.setLineDash([4, 4]);
+      ctx.strokeStyle = "#94a3b8";
+      ctx.lineWidth = 1;
+      ctx.strokeRect(545, 195, 80, 80);
+      ctx.restore();
+      ctx.fillStyle = "#94a3b8";
+      ctx.font = "600 10px sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText("社印枠", 585, 286);
+
+      // Total amount box
+      ctx.fillStyle = "#f8fafc";
+      ctx.fillRect(48, 258, 340, 56);
+      ctx.strokeStyle = "#0f172a";
+      ctx.lineWidth = 1.5;
+      ctx.strokeRect(48, 258, 340, 56);
+      ctx.fillStyle = "#475569";
+      ctx.font = "700 13px sans-serif";
+      ctx.textAlign = "left";
+      ctx.fillText("御見積金額（税込）", 62, 286);
+      ctx.fillStyle = "#0f172a";
+      ctx.font = "800 22px sans-serif";
+      ctx.textAlign = "right";
+      ctx.fillText("¥242,000 -", 374, 287);
+
+      // Line items table
+      var tx = 48, ty = 342, tw = w - 96;
+      ctx.fillStyle = "#1e293b";
+      ctx.fillRect(tx, ty, tw, 34);
+      ctx.fillStyle = "#ffffff";
+      ctx.font = "700 13px sans-serif";
+      ctx.textAlign = "left";
+      ctx.fillText("品名・内容", tx + 14, ty + 18);
+      ctx.textAlign = "center";
+      ctx.fillText("数量", tx + 380, ty + 18);
+      ctx.textAlign = "right";
+      ctx.fillText("単価", tx + 495, ty + 18);
+      ctx.fillText("金額", tx + tw - 14, ty + 18);
+
+      var rows = [
+        ["業務システム導入支援（基本設計）", "1式", "¥150,000", "¥150,000"],
+        ["電子帳簿・PDF押印フロー構築", "1式", "¥70,000", "¥70,000"],
+        ["小計", "", "", "¥220,000"],
+        ["消費税（10%）", "", "", "¥22,000"],
+        ["合計金額", "", "", "¥242,000"]
+      ];
+      for (var i = 0; i < rows.length; i++) {
+        var ry = ty + 34 + i * 38;
+        ctx.fillStyle = i % 2 === 0 ? "#ffffff" : "#f8fafc";
+        ctx.fillRect(tx, ry, tw, 38);
+        ctx.strokeStyle = "#cbd5e1";
+        ctx.lineWidth = 1;
+        ctx.strokeRect(tx, ry, tw, 38);
+
+        ctx.fillStyle = i === rows.length - 1 ? "#0f172a" : "#334155";
+        ctx.font = (i >= 2 ? "700" : "500") + " 13px sans-serif";
+        ctx.textAlign = "left";
+        ctx.fillText(rows[i][0], tx + 14, ry + 20);
+        ctx.textAlign = "center";
+        ctx.fillText(rows[i][1], tx + 380, ry + 20);
+        ctx.textAlign = "right";
+        ctx.fillText(rows[i][2], tx + 495, ry + 20);
+        ctx.fillText(rows[i][3], tx + tw - 14, ry + 20);
+      }
+
+      // Remarks & 3-box approval grid at bottom
+      ctx.fillStyle = "#334155";
+      ctx.font = "700 13px sans-serif";
+      ctx.textAlign = "left";
+      ctx.fillText("備考：有効期限は発行日より30日間となります。", 48, 608);
+      ctx.font = "500 12px sans-serif";
+      ctx.fillStyle = "#64748b";
+      ctx.fillText("※ このシートはWeb体験用の仮想見積書です。任意の位置をクリックして押印サイズを確認できます。", 48, 632);
+
+      // Approval boxes (承認 / 確認 / 担当)
+      var labels = ["承認", "確認", "担当"];
+      var bx0 = w - 48 - 228;
+      var by0 = 678;
+      for (var b = 0; b < 3; b++) {
+        var bx = bx0 + b * 76;
+        ctx.strokeStyle = "#64748b";
+        ctx.lineWidth = 1.2;
+        ctx.strokeRect(bx, by0, 76, 26);
+        ctx.strokeRect(bx, by0 + 26, 76, 76);
+        ctx.fillStyle = "#334155";
+        ctx.font = "700 12px sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillText(labels[b], bx + 38, by0 + 14);
+      }
+
+      // Stamp overlay (A4 width 210mm -> canvas width 720px => ~3.43 px/mm)
+      if (pdfStampPos.active) {
+        var corpCanvas = document.getElementById("corp-preview-canvas");
+        var pxSize = Math.round(pdfStampMm * (w / 210));
+        ctx.save();
+        ctx.globalAlpha = 0.88;
+        ctx.globalCompositeOperation = "multiply";
+        ctx.drawImage(
+          corpCanvas,
+          pdfStampPos.x - pxSize / 2,
+          pdfStampPos.y - pxSize / 2,
+          pxSize,
+          pxSize
+        );
+        ctx.restore();
+      }
+
+      var isKo = document.body.classList.contains("lang-ko");
+      var st = document.getElementById("pdf-status");
+      if (st) {
+        if (!pdfStampPos.active) {
+          st.textContent = isKo
+            ? "도장이 지워졌습니다. 견적서 위 원하는 위치를 클릭해 다시 날인해 보세요."
+            : "印影をクリアしました。見積書上の任意の位置をクリックして試し押しできます。";
+        } else {
+          st.textContent = isKo
+            ? ("현재 날인 크기: " + pdfStampMm + "mm (A4 비율 환산) · 좌표 (" + Math.round(pdfStampPos.x) + ", " + Math.round(pdfStampPos.y) + ") — 다른 곳을 클릭하면 이동합니다")
+            : ("現在の押印サイズ：" + pdfStampMm + "mm（A4比率換算）・座標（" + Math.round(pdfStampPos.x) + ", " + Math.round(pdfStampPos.y) + "）— クリックで自由移動");
+        }
+      }
+    }
+
+    function setCorpMode(mode) {
+      corpMode = mode === "kaku" ? "kaku" : "rep";
+      document.getElementById("mode-rep").classList.toggle("active", corpMode === "rep");
+      document.getElementById("mode-kaku").classList.toggle("active", corpMode === "kaku");
+      var titleWrap = document.getElementById("rep-title-wrap");
+      if (titleWrap) titleWrap.style.display = corpMode === "rep" ? "block" : "none";
+      setPdfStampMm(corpMode === "rep" ? 18 : 21);
+      renderCorpSeal();
+    }
+
+    function setCorpColor(hex) {
+      corpColor = hex;
+      document.querySelectorAll(".color-chip").forEach(function(btn) {
+        btn.classList.toggle("active", btn.getAttribute("data-color") === hex);
+      });
+      renderCorpSeal();
+    }
+
+    function applyCorpPreset(name, title) {
+      var nEl = document.getElementById("corp-name");
+      var tEl = document.getElementById("corp-title");
+      if (nEl) nEl.value = name;
+      if (tEl && title) tEl.value = title;
+      renderCorpSeal();
+    }
+
+    function setPdfStampMm(mm) {
+      pdfStampMm = Number(mm);
+      document.querySelectorAll("[data-pdf-mm]").forEach(function(btn) {
+        btn.classList.toggle("active", Number(btn.getAttribute("data-pdf-mm")) === pdfStampMm);
+      });
+      renderQuotePdf();
+    }
+
+    function placeStampPreset(where) {
+      pdfStampPos.active = true;
+      if (where === "approval") {
+        pdfStampPos.x = 720 - 48 - 228 + 38;
+        pdfStampPos.y = 678 + 26 + 38;
+      } else {
+        pdfStampPos.x = 585;
+        pdfStampPos.y = 235;
+      }
+      renderQuotePdf();
+    }
+
+    function clearPdfStamp() {
+      pdfStampPos.active = false;
+      renderQuotePdf();
+    }
+
+    function scrollAndStampQuote() {
+      pdfStampPos.active = true;
+      renderQuotePdf();
+      var sec = document.getElementById("pdf-preview-section");
+      if (sec) sec.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    // Section 3: Paper Stamp Threshold Background Removal Preview
+    function applyThresholdFilter() {
+      var src = document.getElementById("scan-src-canvas");
+      var out = document.getElementById("scan-out-canvas");
+      var slider = document.getElementById("scan-threshold");
+      var valLbl = document.getElementById("scan-threshold-val");
+      var thr = slider ? Number(slider.value) : 205;
+      if (valLbl) valLbl.textContent = String(thr);
+
+      var sCtx = src.getContext("2d", { willReadFrequently: true });
+      var oCtx = out.getContext("2d");
+      var imgData = sCtx.getImageData(0, 0, src.width, src.height);
+      var d = imgData.data;
+
+      for (var i = 0; i < d.length; i += 4) {
+        var r = d[i], g = d[i + 1], b = d[i + 2];
+        var luma = 0.299 * r + 0.587 * g + 0.114 * b;
+        var chroma = Math.max(r, g, b) - Math.min(r, g, b);
+        // Simple white/neutral paper background removal
+        if (luma >= thr || (luma >= thr - 25 && chroma < 24)) {
+          d[i + 3] = 0;
+        }
+      }
+      oCtx.clearRect(0, 0, out.width, out.height);
+      oCtx.putImageData(imgData, 0, 0);
+    }
+
+    function loadBuiltInPaperSample() {
+      var src = document.getElementById("scan-src-canvas");
+      var ctx = src.getContext("2d");
+      var w = src.width, h = src.height;
+
+      // Synthetic warm paper background with subtle gradient shadow
+      var grad = ctx.createLinearGradient(0, 0, w, h);
+      grad.addColorStop(0, "#fbfaf5");
+      grad.addColorStop(0.7, "#f3efe6");
+      grad.addColorStop(1, "#e5dfd3");
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, w, h);
+
+      // Subtle paper ruling lines
+      ctx.strokeStyle = "rgba(148, 163, 184, 0.25)";
+      ctx.lineWidth = 1;
+      for (var y = 32; y < h; y += 36) {
+        ctx.beginPath();
+        ctx.moveTo(16, y);
+        ctx.lineTo(w - 16, y);
+        ctx.stroke();
+      }
+
+      // Draw a realistic vermilion stamp slightly rotated on paper
+      ctx.save();
+      ctx.translate(w / 2, h / 2);
+      ctx.rotate(-0.06);
+      ctx.strokeStyle = "#cf341c";
+      ctx.fillStyle = "#cf341c";
+      ctx.lineWidth = 11;
+      ctx.beginPath();
+      ctx.arc(0, 0, 102, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.font = "700 72px " + SYSTEM_MINCHO_FONT;
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText("佐", 0, -34);
+      ctx.fillText("藤", 0, 38);
+      ctx.restore();
+
+      applyThresholdFilter();
+    }
+
+    function handleLocalImageFile(file) {
+      if (!file) return;
+      var reader = new FileReader();
+      reader.onload = function(ev) {
+        var img = new Image();
+        img.onload = function() {
+          var src = document.getElementById("scan-src-canvas");
+          var ctx = src.getContext("2d");
+          ctx.fillStyle = "#ffffff";
+          ctx.fillRect(0, 0, src.width, src.height);
+          var scale = Math.min(src.width / img.width, src.height / img.height);
+          var dw = img.width * scale;
+          var dh = img.height * scale;
+          ctx.drawImage(img, (src.width - dw) / 2, (src.height - dh) / 2, dw, dh);
+          applyThresholdFilter();
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    // QA hook returning current corporate seal 1024x1024 Alpha=0 pHYs PNG info
+    window.__buildHankoPngInfo = function() {
+      var canvas = document.getElementById("corp-preview-canvas");
+      renderCorpSeal();
+      return window.HankoWebCore.buildPngInfoForQa(canvas, getCorpMm(), DIM);
+    };
+
+    function setLang(lang) {
+      window.HankoWebCore.applyLanguage(lang, function() {
+        renderCorpSeal();
+      });
+    }
+
+    (function initTool() {
+      window.HankoWebCore.mountTopBar("topbar-mount", { currentSlug: "corporate-pdf-preview" });
+      window.HankoWebCore.mountClusterNav("cluster-nav-mount", "corporate-pdf-preview");
+      window.HankoWebCore.mountConversionWidget("tool-conversion-mount", "corporate-pdf-preview");
+      window.HankoWebCore.mountToolClusterGrid("other-tools-mount", {
+        currentSlug: "corporate-pdf-preview",
+        excludeSlug: "corporate-pdf-preview"
+      });
+      window.HankoWebCore.mountComplianceNotice("compliance-mount");
+      window.HankoWebCore.mountFooter("footer-mount", { currentSlug: "corporate-pdf-preview" });
+
+      var corpNameEl = document.getElementById("corp-name");
+      if (corpNameEl) corpNameEl.addEventListener("input", renderCorpSeal);
+      var corpTitleEl = document.getElementById("corp-title");
+      if (corpTitleEl) corpTitleEl.addEventListener("change", renderCorpSeal);
+
+      var quoteCanvas = document.getElementById("quote-pdf-canvas");
+      if (quoteCanvas) {
+        quoteCanvas.addEventListener("click", function(ev) {
+          var rect = quoteCanvas.getBoundingClientRect();
+          pdfStampPos.x = ((ev.clientX - rect.left) / rect.width) * quoteCanvas.width;
+          pdfStampPos.y = ((ev.clientY - rect.top) / rect.height) * quoteCanvas.height;
+          pdfStampPos.active = true;
+          renderQuotePdf();
+        });
+      }
+
+      var fileInput = document.getElementById("scan-file-input");
+      if (fileInput) {
+        fileInput.addEventListener("change", function(ev) {
+          if (ev.target.files && ev.target.files[0]) {
+            handleLocalImageFile(ev.target.files[0]);
+          }
+        });
+      }
+
+      var thrSlider = document.getElementById("scan-threshold");
+      if (thrSlider) {
+        thrSlider.addEventListener("input", applyThresholdFilter);
+      }
+
+      loadBuiltInPaperSample();
+      var langState = window.HankoWebCore.initLanguageState();
+      setLang(langState.lang);
+    })();
+  </script>
+</body>
+</html>
