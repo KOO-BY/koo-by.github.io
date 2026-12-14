@@ -762,19 +762,23 @@
         overflow-y: visible;
       }
       .map-floating-summary { display: none; }
+      .brand-title { font-size: 13.5px; gap: 5px; }
       .mobile-map-toggle {
         display: inline-flex;
         align-items: center;
-        gap: 4px;
+        gap: 3px;
         border: 1px solid var(--border);
         background: #fff;
         font-size: 11px;
         font-weight: 700;
-        min-height: 32px;
+        min-height: 36px;
         padding: 4px 8px;
         border-radius: 6px;
         cursor: pointer;
+        white-space: nowrap;
+        flex-shrink: 0;
       }
+      .alert-pill { font-size: 10.5px; padding: 4px 7px; }
       .top-tab { font-size: 11.2px; padding: 7px 4px; }
       .ext-btn { font-size: 11px; }
     }
@@ -787,11 +791,11 @@
         <div class="brand-row">
           <div class="brand-title">
             <span class="brand-badge">조치원</span>
-            <span>1종 면허갱신 · 무차량 길찾기</span>
+            <span>1종 면허갱신</span>
           </div>
-          <div style="display:flex; gap:5px; align-items:center;">
+          <div style="display:flex; gap:5px; align-items:center; flex-shrink:0;">
             <button class="mobile-map-toggle" id="toggleMapBtn" type="button">🗺️ 지도 접기</button>
-            <button class="alert-pill" id="holidayJumpBtn" type="button">12월 휴진 확인</button>
+            <button class="alert-pill" id="holidayJumpBtn" type="button">12월 휴진</button>
           </div>
         </div>
 
@@ -1830,7 +1834,10 @@
           iconSize: null,
           iconAnchor: [35, 11]
         });
-        L.marker([pt.lat, pt.lng], { icon }).addTo(routeLayerGroup)
+        L.marker([pt.lat, pt.lng], {
+          icon,
+          zIndexOffset: (isFirst || isLast) ? 600 : 100
+        }).addTo(routeLayerGroup)
           .bindPopup(`<strong>${pt.name}</strong><br><span style="font-size:12px;color:#555">${pt.desc}</span>`);
       });
     }
@@ -1871,7 +1878,10 @@
           iconSize: null,
           iconAnchor: [42, 13]
         });
-        L.marker([pt.lat, pt.lng], { icon }).addTo(routeLayerGroup)
+        L.marker([pt.lat, pt.lng], {
+          icon,
+          zIndexOffset: (isFirst || isLast) ? 600 : 100
+        }).addTo(routeLayerGroup)
           .bindPopup(`<strong>${pt.name}</strong><br><span style="font-size:12px;color:#555">${pt.desc}</span>`);
       });
 
@@ -1911,7 +1921,10 @@
           iconSize: null,
           iconAnchor: [40, 13]
         });
-        L.marker([pt.lat, pt.lng], { icon }).addTo(routeLayerGroup)
+        L.marker([pt.lat, pt.lng], {
+          icon,
+          zIndexOffset: (isFirst || isLast) ? 600 : 100
+        }).addTo(routeLayerGroup)
           .bindPopup(`<strong>${idx + 1}. ${pt.name}</strong><br><span style="font-size:12px;color:#555">${pt.desc}</span>`);
       });
 
