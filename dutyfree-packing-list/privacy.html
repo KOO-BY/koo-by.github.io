@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>면세 한도 계산 · 쇼핑 리스트 - 개인정보처리방침</title>
+    <style>
+      :root {
+        color-scheme: light;
+      }
+      body {
+        margin: 0;
+        padding: 32px 20px 56px;
+        font-family: -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic',
+          system-ui, sans-serif;
+        line-height: 1.7;
+        background: #ffffff;
+        color: #191f28;
+      }
+      main {
+        max-width: 760px;
+        margin: 0 auto;
+        background: #f9fafb;
+        border: 1px solid #e5e8eb;
+        border-radius: 20px;
+        padding: 28px 24px;
+      }
+      h1 {
+        margin: 0 0 8px;
+        font-size: 24px;
+        color: #191f28;
+      }
+      h2 {
+        margin: 24px 0 8px;
+        font-size: 17px;
+        color: #3182f6;
+      }
+      p,
+      li {
+        font-size: 14px;
+        color: #4e5968;
+      }
+      ul {
+        padding-left: 20px;
+      }
+      .meta {
+        font-size: 13px;
+        color: #6b7684;
+        margin-bottom: 18px;
+      }
+      .badge {
+        display: inline-block;
+        padding: 4px 12px;
+        border-radius: 999px;
+        font-size: 12px;
+        font-weight: 700;
+        background: #e8f3ff;
+        color: #3182f6;
+        margin-bottom: 12px;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <div class="badge">로컬 저장 · 영수증 이미지 미저장</div>
+      <h1>면세 한도 계산 · 쇼핑 리스트 개인정보처리방침</h1>
+      <div class="meta">
+        앱 이름: 면세 한도 계산 · 쇼핑 리스트 (<code>dutyfree-packing-list</code>) · 제작자: 지식공방 (Jisik Gongbang) · 시행일: 2026-12-14
+      </div>
+
+      <p>
+        지식공방(이하 &quot;제작자&quot;)은 <strong>면세 한도 계산 · 쇼핑 리스트</strong>(이하 &quot;본 서비스&quot;)
+        이용자의 개인정보를 소중히 여기며, 「개인정보 보호법」 및 관련 법령을 준수해요.
+      </p>
+
+      <h2>1. 수집하는 개인정보 항목 및 로컬 저장 원칙</h2>
+      <ul>
+        <li>
+          <strong>개인정보 미수집:</strong> 본 서비스는 회원가입, 로그인, 여권번호·실명·이메일·전화번호·위치·연락처 등
+          어떠한 개인식별정보도 수집하거나 서버 데이터베이스에 저장하지 않아요.
+        </li>
+        <li>
+          <strong>로컬 기기 저장 데이터:</strong> 사용자가 입력한 여행 이름, 동행자 구분(별칭·성인 여부),
+          면세 쇼핑 품목(구매 날짜 포함), 출국 공항·시각, STEB 체크리스트 상태 및 수동 보정 환율은 이용자 기기 내부 저장소
+          (<code>Storage</code> 및 동일 오리진 <code>localStorage</code>)에만 저장돼요.
+        </li>
+        <li>
+          <strong>선택적 카메라·사진첩 접근 및 영수증 이미지 미보관 원칙:</strong> 사용자가 &apos;산 물건 담기&apos; 화면에서
+          &apos;영수증 찍기(카메라)&apos; 또는 &apos;앨범에서 올리기(사진첩)&apos; 기능을 직접 선택한 경우에 한해
+          기기 권한을 요청해요. 선택된 영수증 이미지는 상품명·물건 종류·금액·화폐·구매 날짜·구매처를 자동으로 채우기 위해
+          암호화된 HTTPS 구간으로 일시 전송·인식한 직후 서버 메모리에서 즉시 파기되며, 어떠한 서버·로그·스토리지에도 보관하거나
+          학습에 사용하지 않아요. 권한을 허용하지 않더라도 &apos;결제 문자 붙여넣기&apos;(오프라인 기기 내 처리) 또는 직접
+          입력으로 모든 핵심 기능을 이용할 수 있어요.
+        </li>
+        <li>
+          <strong>동행자 공유 링크 처리:</strong> 동행자 공유 기능은 별도 서버 데이터베이스를 거치지 않고
+          사용자가 선택한 여행 목록을 기기 내부에서 URL 파라미터(<code>?d=</code>)로 직렬화하여 토스 공유
+          시트를 통해 전달해요.
+        </li>
+      </ul>
+
+      <h2>2. 앱인토스(Apps in Toss) 비식별 키 및 선택형 인앱 광고 고지</h2>
+      <ul>
+        <li>
+          <strong>비식별 사용자 키:</strong> 토스 앱 내 미니앱 환경에서는 기기 내 여행 기록 구분 및 일일 영수증 자동 인식
+          어뷰징 방지 한도(일 15회) 확인을 위해 Apps in Toss SDK의 <code>User.getAnonymousKey()</code>가 반환하는 단방향
+          비식별 해시 문자열만 로컬 저장소 키(<code>dutyfree_packing_list_v1:*</code>) 및 요청 식별 헤더로 사용해요.
+          제작자는 이 값을 개인과 결합하지 않아요.
+        </li>
+        <li>
+          <strong>선택형 보상형 광고(단계적 적용):</strong> v1.0 초기 출시는 무광고로 제공되며, 누적 자연유입
+          500명 이후 심화 세액 리포트·추가 비교 등 이용자가 자발적으로 선택한 슬롯에 한해 앱인토스 통합 광고
+          SDK(Toss Ads / Google AdMob)가 적용될 수 있어요. 배너 광고와 강제 전면 광고는 사용하지 않아요.
+        </li>
+      </ul>
+
+      <h2>3. 보유·이용 기간 및 파기 방법</h2>
+      <p>
+        제작자는 서버에 개인정보와 영수증 이미지를 보관하지 않으며, 영수증 자동 인식에 사용된 이미지 데이터는
+        초안 추출 응답 직후 즉시 파기돼요. 기기에 저장된 여행·쇼핑 기록은 미니앱 데이터 삭제 또는 기기/브라우저
+        저장소 초기화 시 즉시 영구 삭제돼요.
+      </p>
+
+      <h2>4. 제작자 및 문의처</h2>
+      <ul>
+        <li>상호명: 지식공방 (Jisik Gongbang)</li>
+        <li>대표자: 구본엽 (Bonyeop Koo)</li>
+        <li>사업자등록번호: 874-15-02757 (통신판매업 신고번호: 제 2026-세종-0490 호)</li>
+        <li>이메일: ddumwork@gmail.com</li>
+      </ul>
+    </main>
+  </body>
+</html>
