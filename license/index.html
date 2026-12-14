@@ -4,29 +4,38 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="robots" content="noindex, nofollow" />
-  <title>내판역 ↔ 청주운전면허시험장 길찾기 · 1종 면허갱신 가이드</title>
+  <title>조치원 1종 면허갱신 길찾기 · 보건소·사진관·경찰서 무차량 코스</title>
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --naver-green: #03c75a;
-      --naver-blue: #1a73e8;
-      --bus-branch: #2eb84a;
-      --bus-trunk: #2b75ec;
-      --bus-express: #e54343;
-      --walk-gray: #8f96a0;
+      --naver-green: #028a3d;
+      --naver-blue: #1a5fc9;
+      --bus-village: #4d7c0f;
+      --bus-branch: #15803d;
+      --bus-trunk: #1d4ed8;
+      --bus-express: #c92a2a;
+      --walk-gray: #525866;
+      --taxi-amber: #b45309;
       --bg-panel: #ffffff;
-      --bg-subtle: #f5f7fa;
-      --border: #e5e8ec;
+      --bg-subtle: #f4f6f9;
+      --border: #dfe3eb;
       --text-main: #1b1e23;
-      --text-sub: #666c75;
-      --shadow-sm: 0 2px 8px rgba(0,0,0,0.08);
-      --shadow-md: 0 6px 20px rgba(0,0,0,0.12);
+      --text-sub: #4f5662;
+      --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.08);
+      --shadow-md: 0 6px 20px rgba(0, 0, 0, 0.12);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
+    button:focus-visible, a:focus-visible, input:focus-visible {
+      outline: 2.5px solid var(--naver-blue);
+      outline-offset: 2px;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition: none !important; animation: none !important; }
+    }
     html, body {
       height: 100%;
       font-family: 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
@@ -42,9 +51,9 @@
       overflow: hidden;
     }
 
-    /* Left Side Panel (Naver Map Style) */
+    /* Left Side Panel */
     .side-panel {
-      width: 430px;
+      width: 450px;
       min-width: 390px;
       height: 100%;
       background: var(--bg-panel);
@@ -52,11 +61,11 @@
       display: flex;
       flex-direction: column;
       z-index: 1000;
-      box-shadow: 2px 0 12px rgba(0,0,0,0.06);
+      box-shadow: 2px 0 12px rgba(0, 0, 0, 0.06);
     }
 
     .panel-header {
-      padding: 14px 16px 12px;
+      padding: 13px 15px 11px;
       border-bottom: 1px solid var(--border);
       background: #fff;
     }
@@ -65,59 +74,183 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 12px;
+      gap: 8px;
+      margin-bottom: 10px;
     }
     .brand-title {
       display: flex;
       align-items: center;
-      gap: 8px;
-      font-size: 16px;
+      gap: 7px;
+      font-size: 15.5px;
       font-weight: 800;
       letter-spacing: -0.3px;
     }
     .brand-badge {
       background: var(--naver-green);
       color: #fff;
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 800;
       padding: 3px 7px;
       border-radius: 6px;
+      flex-shrink: 0;
     }
-    .dday-pill {
+    .alert-pill {
       font-size: 11px;
       font-weight: 700;
-      background: #eef5ff;
-      color: #1967d2;
-      padding: 4px 9px;
+      background: #fef2f2;
+      color: #c92a2a;
+      border: 1px solid #fecaca;
+      padding: 4px 8px;
       border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
     }
+    .alert-pill:hover { background: #fee2e2; }
 
-    /* Mode Tabs */
+    /* Top Tabs */
     .top-tabs {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 6px;
-      margin-bottom: 12px;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 5px;
+      margin-bottom: 10px;
     }
     .top-tab {
       border: 1px solid var(--border);
       background: #f8f9fb;
       color: var(--text-sub);
-      padding: 9px 10px;
+      min-height: 40px;
+      padding: 8px 6px;
       border-radius: 8px;
-      font-size: 13px;
+      font-size: 12px;
       font-weight: 700;
       cursor: pointer;
       transition: all 0.15s;
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 5px;
+      gap: 4px;
+      white-space: nowrap;
     }
     .top-tab.active {
       background: var(--naver-blue);
       color: #fff;
       border-color: var(--naver-blue);
+    }
+
+    /* Controls inside Route Tab Header */
+    .origin-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+    .seg-toggle {
+      display: inline-flex;
+      background: #f1f3f6;
+      border-radius: 8px;
+      padding: 3px;
+      gap: 2px;
+      width: 100%;
+    }
+    .seg-toggle button {
+      flex: 1;
+      border: none;
+      background: transparent;
+      color: var(--text-sub);
+      min-height: 36px;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 6px 8px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.15s;
+      white-space: nowrap;
+    }
+    .seg-toggle button.active {
+      background: #fff;
+      color: var(--text-main);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    }
+
+    /* Flow selector pills */
+    .flow-pills {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 5px;
+      margin-bottom: 8px;
+    }
+    .flow-pill {
+      border: 1px solid var(--border);
+      background: #fff;
+      border-radius: 8px;
+      min-height: 44px;
+      padding: 6px 7px;
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .flow-pill:hover { border-color: #b4c8ea; }
+    .flow-pill.active {
+      background: #eef5ff;
+      border-color: var(--naver-blue);
+    }
+    .flow-pill .fp-kicker {
+      display: block;
+      font-size: 10px;
+      font-weight: 800;
+      color: var(--naver-blue);
+      margin-bottom: 1px;
+    }
+    .flow-pill.warn.active {
+      background: #fff8e6;
+      border-color: #d97706;
+    }
+    .flow-pill.warn .fp-kicker { color: #b45309; }
+    .flow-pill .fp-title {
+      display: block;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--text-main);
+      line-height: 1.25;
+    }
+
+    /* Leg Stepper */
+    .leg-stepper {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      margin-bottom: 9px;
+    }
+    .leg-btn {
+      border: 1px solid var(--border);
+      background: #f8f9fb;
+      border-radius: 8px;
+      min-height: 44px;
+      padding: 6px 4px;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.15s;
+    }
+    .leg-btn:hover { border-color: #b4c8ea; }
+    .leg-btn.active {
+      background: var(--text-main);
+      border-color: var(--text-main);
+      color: #fff;
+    }
+    .leg-btn .lb-num {
+      display: block;
+      font-size: 10px;
+      font-weight: 700;
+      opacity: 0.78;
+    }
+    .leg-btn .lb-name {
+      display: block;
+      font-size: 11px;
+      font-weight: 800;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     /* Route Input Card */
@@ -131,17 +264,15 @@
     .od-row {
       display: flex;
       align-items: center;
-      gap: 10px;
-      padding: 10px 48px 10px 12px;
-      font-size: 13.5px;
+      gap: 9px;
+      padding: 8px 46px 8px 11px;
+      font-size: 13px;
       font-weight: 600;
     }
-    .od-row + .od-row {
-      border-top: 1px solid var(--border);
-    }
+    .od-row + .od-row { border-top: 1px solid var(--border); }
     .od-dot {
-      width: 10px;
-      height: 10px;
+      width: 9px;
+      height: 9px;
       border-radius: 50%;
       flex-shrink: 0;
     }
@@ -153,55 +284,57 @@
       text-overflow: ellipsis;
     }
     .od-tag {
-      font-size: 11px;
+      font-size: 10.5px;
       color: var(--text-sub);
-      font-weight: 500;
+      font-weight: 600;
       margin-left: auto;
       flex-shrink: 0;
     }
     .swap-btn {
       position: absolute;
-      right: 8px;
+      right: 7px;
       top: 50%;
       transform: translateY(-50%);
-      width: 34px;
-      height: 34px;
+      width: 32px;
+      height: 32px;
       border-radius: 50%;
       border: 1px solid var(--border);
       background: #fff;
       color: var(--text-main);
-      font-size: 16px;
+      font-size: 15px;
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
       transition: transform 0.2s, background 0.15s;
     }
     .swap-btn:hover { background: #f3f6fa; }
-    .swap-btn:active { transform: translateY(-50%) rotate(180deg); }
 
     .ext-actions {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: 1.15fr 0.9fr 0.95fr;
       gap: 8px;
-      margin-top: 10px;
+      margin-top: 8px;
     }
     .ext-btn {
       text-decoration: none;
       text-align: center;
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 700;
-      padding: 8px 10px;
+      min-height: 42px;
+      padding: 8px 6px;
       border-radius: 8px;
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 5px;
+      gap: 4px;
       transition: opacity 0.15s;
+      white-space: nowrap;
     }
     .ext-btn:hover { opacity: 0.9; }
-    .ext-btn.naver { background: #03c75a; color: #fff; }
+    .ext-btn.naver { background: var(--naver-green); color: #fff; }
+    .ext-btn.walk { background: #3d4450; color: #fff; }
     .ext-btn.kakao { background: #fee500; color: #191919; }
 
     /* Scrollable Body */
@@ -220,17 +353,26 @@
       font-size: 12px;
       line-height: 1.5;
       color: #6b4e00;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
-    .info-banner strong { color: #473200; }
+    .info-banner.danger {
+      background: #fef2f2;
+      border-color: #fecaca;
+      color: #991b1b;
+    }
+    .info-banner.info {
+      background: #eef5ff;
+      border-color: #bfdbfe;
+      color: #1e40af;
+    }
 
     /* Route Card */
     .route-card {
       background: #fff;
       border: 1.5px solid var(--border);
       border-radius: 12px;
-      padding: 14px;
-      margin-bottom: 12px;
+      padding: 13px;
+      margin-bottom: 11px;
       cursor: pointer;
       transition: border-color 0.15s, box-shadow 0.15s;
     }
@@ -244,12 +386,14 @@
       display: flex;
       align-items: baseline;
       justify-content: space-between;
-      margin-bottom: 8px;
+      gap: 8px;
+      margin-bottom: 7px;
     }
     .route-badge-group {
       display: flex;
       align-items: center;
-      gap: 6px;
+      flex-wrap: wrap;
+      gap: 5px;
     }
     .rank-tag {
       font-size: 11px;
@@ -259,28 +403,31 @@
     }
     .rank-tag.best { background: #e8f1ff; color: #1a73e8; }
     .rank-tag.backup { background: #e9f7ef; color: #198754; }
-    .rank-tag.alt { background: #f2f4f7; color: #525866; }
+    .rank-tag.walk { background: #eef1f5; color: #3d4450; }
+    .rank-tag.taxi { background: #fef3c7; color: #b45309; }
 
     .route-duration {
-      font-size: 22px;
+      font-size: 20px;
       font-weight: 800;
       letter-spacing: -0.5px;
       color: var(--text-main);
+      white-space: nowrap;
+      flex-shrink: 0;
     }
     .route-meta {
-      font-size: 12px;
+      font-size: 11.5px;
       color: var(--text-sub);
     }
 
-    /* Naver-style Segment Progress Bar */
+    /* Segment Bar */
     .seg-bar {
       display: flex;
       align-items: center;
-      height: 16px;
+      height: 17px;
       border-radius: 8px;
       overflow: hidden;
       background: #eceff3;
-      margin: 10px 0 12px;
+      margin: 8px 0 11px;
       gap: 1.5px;
     }
     .seg-piece {
@@ -294,22 +441,25 @@
       white-space: nowrap;
       overflow: hidden;
       padding: 0 4px;
+      min-width: 18px;
     }
-    .seg-walk { background: var(--walk-gray); color: #fff; }
+    .seg-walk { background: var(--walk-gray); }
+    .seg-village { background: var(--bus-village); }
     .seg-branch { background: var(--bus-branch); }
     .seg-trunk { background: var(--bus-trunk); }
     .seg-express { background: var(--bus-express); }
+    .seg-taxi { background: var(--taxi-amber); }
 
     /* Step Timeline */
     .step-list {
       position: relative;
       padding-left: 18px;
-      margin-top: 6px;
+      margin-top: 4px;
     }
     .step-item {
       position: relative;
-      padding-bottom: 11px;
-      font-size: 13px;
+      padding-bottom: 10px;
+      font-size: 12.5px;
     }
     .step-item:last-child { padding-bottom: 0; }
     .step-item::before {
@@ -332,63 +482,69 @@
       background: #fff;
       border: 2.5px solid var(--bus-trunk);
     }
+    .step-dot.village { border-color: var(--bus-village); }
     .step-dot.branch { border-color: var(--bus-branch); }
     .step-dot.express { border-color: var(--bus-express); }
-    .step-dot.end { border-color: #333; background: #333; }
+    .step-dot.walk { border-color: var(--walk-gray); }
+    .step-dot.taxi { border-color: var(--taxi-amber); }
+    .step-dot.end { border-color: #222; background: #222; }
 
     .step-head {
       display: flex;
       align-items: center;
       flex-wrap: wrap;
-      gap: 6px;
+      gap: 5px;
       font-weight: 700;
-      margin-bottom: 3px;
+      margin-bottom: 2px;
     }
     .bus-pill {
       display: inline-flex;
       align-items: center;
-      gap: 3px;
-      font-size: 11.5px;
+      font-size: 11px;
       font-weight: 700;
-      padding: 2px 7px;
+      padding: 1.5px 6px;
       border-radius: 5px;
       color: #fff;
     }
+    .bus-pill.village { background: var(--bus-village); }
     .bus-pill.branch { background: var(--bus-branch); }
     .bus-pill.trunk { background: var(--bus-trunk); }
     .bus-pill.express { background: var(--bus-express); }
+    .bus-pill.walk { background: var(--walk-gray); }
+    .bus-pill.taxi { background: var(--taxi-amber); }
 
     .step-sub {
-      font-size: 12px;
+      font-size: 11.8px;
       color: var(--text-sub);
       line-height: 1.45;
     }
 
     .route-tip {
-      margin-top: 10px;
+      margin-top: 9px;
       padding: 8px 10px;
       background: #f5f8fd;
       border-radius: 8px;
-      font-size: 12px;
-      color: #274c87;
+      font-size: 11.8px;
+      color: #234780;
       line-height: 1.45;
     }
 
-    /* Checklist & Guide Tab */
+    /* Course Cards & Checklist */
     .guide-section {
       background: #fff;
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 14px;
-      margin-bottom: 12px;
+      padding: 13px;
+      margin-bottom: 11px;
     }
     .guide-title {
-      font-size: 14.5px;
+      font-size: 14px;
       font-weight: 800;
-      margin-bottom: 10px;
+      margin-bottom: 9px;
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 8px;
     }
     .progress-text {
       font-size: 12px;
@@ -396,11 +552,41 @@
       font-weight: 700;
     }
 
+    .course-card {
+      background: #fff;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 13px;
+      margin-bottom: 11px;
+      cursor: pointer;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+    .course-card.active {
+      border-color: var(--naver-blue);
+      box-shadow: 0 4px 14px rgba(26, 115, 232, 0.14);
+    }
+    .course-chain {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 5px;
+      margin: 8px 0;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .chain-node {
+      background: #f3f6fa;
+      border: 1px solid #dce2ec;
+      padding: 3px 8px;
+      border-radius: 6px;
+    }
+    .chain-arrow { color: #8c95a3; font-weight: 800; }
+
     .check-item {
       display: flex;
       align-items: flex-start;
-      gap: 10px;
-      padding: 9px 6px;
+      gap: 9px;
+      padding: 8px 4px;
       border-bottom: 1px solid #f0f2f5;
       cursor: pointer;
     }
@@ -412,17 +598,11 @@
       accent-color: var(--naver-blue);
       flex-shrink: 0;
     }
-    .check-label {
-      font-size: 13px;
-      line-height: 1.45;
-    }
-    .check-item.checked .check-label {
-      text-decoration: line-through;
-      color: #9aa0a6;
-    }
+    .check-label { font-size: 12.8px; line-height: 1.45; }
+    .check-item.checked .check-label { text-decoration: line-through; color: #9aa0a6; }
     .check-sub {
       display: block;
-      font-size: 11.5px;
+      font-size: 11.4px;
       color: var(--text-sub);
       margin-top: 2px;
       text-decoration: none !important;
@@ -437,10 +617,35 @@
       background: #f8f9fb;
       border: 1px solid var(--border);
       border-radius: 8px;
-      padding: 10px;
+      padding: 9px 10px;
     }
-    .fee-box .lbl { font-size: 11.5px; color: var(--text-sub); }
-    .fee-box .val { font-size: 15px; font-weight: 800; margin-top: 2px; }
+    .fee-box .lbl { font-size: 11px; color: var(--text-sub); }
+    .fee-box .val { font-size: 14.5px; font-weight: 800; margin-top: 2px; }
+
+    .place-table {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .place-row {
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 9px 10px;
+      background: #fafbfc;
+      font-size: 12px;
+      line-height: 1.5;
+    }
+    .place-row strong { font-size: 12.8px; color: var(--text-main); }
+    .place-tag {
+      display: inline-block;
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 4px;
+      margin-left: 5px;
+      background: #e8f1ff;
+      color: #1a73e8;
+    }
 
     /* Right Map Container */
     .map-wrap {
@@ -454,7 +659,6 @@
       background: #e9ecef;
     }
 
-    /* Map Type Controls (Naver Style) */
     .map-controls {
       position: absolute;
       top: 14px;
@@ -462,11 +666,11 @@
       z-index: 800;
       display: flex;
       gap: 4px;
-      background: rgba(255,255,255,0.96);
+      background: rgba(255, 255, 255, 0.96);
       padding: 4px;
       border-radius: 8px;
       box-shadow: var(--shadow-md);
-      border: 1px solid rgba(0,0,0,0.08);
+      border: 1px solid rgba(0, 0, 0, 0.08);
     }
     .map-type-btn {
       border: none;
@@ -478,28 +682,26 @@
       cursor: pointer;
       color: var(--text-sub);
     }
-    .map-type-btn.active {
-      background: var(--naver-blue);
-      color: #fff;
-    }
+    .map-type-btn.active { background: var(--naver-blue); color: #fff; }
 
     .map-floating-summary {
       position: absolute;
       bottom: 18px;
       left: 18px;
       z-index: 800;
-      background: rgba(255,255,255,0.95);
+      background: rgba(255, 255, 255, 0.95);
       backdrop-filter: blur(6px);
       padding: 10px 14px;
       border-radius: 10px;
       box-shadow: var(--shadow-md);
-      border: 1px solid rgba(0,0,0,0.08);
-      font-size: 12.5px;
-      max-width: 360px;
+      border: 1px solid rgba(0, 0, 0, 0.08);
+      font-size: 12.2px;
+      max-width: 390px;
+      line-height: 1.45;
     }
     .map-floating-summary strong { color: var(--naver-blue); }
 
-    /* Custom Leaflet POI Marker */
+    /* Custom Leaflet Markers */
     .poi-marker {
       display: inline-flex;
       align-items: center;
@@ -508,21 +710,24 @@
       border: 2px solid #2b75ec;
       color: #1b1e23;
       font-family: 'Noto Sans KR', sans-serif;
-      font-size: 11.5px;
+      font-size: 11px;
       font-weight: 800;
       padding: 3px 8px;
       border-radius: 999px;
       white-space: nowrap;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.22);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.22);
     }
     .poi-marker.start { background: #03c75a; border-color: #fff; color: #fff; }
     .poi-marker.end { background: #e54343; border-color: #fff; color: #fff; }
-    .poi-marker.branch { border-color: var(--bus-branch); }
-    .poi-marker.express { border-color: var(--bus-express); }
-
-    .mobile-map-toggle {
-      display: none;
+    .poi-marker.hub { background: #1e293b; border-color: #fff; color: #fff; }
+    .poi-marker.ghost {
+      opacity: 0.72;
+      border-color: #94a3b8;
+      font-size: 10px;
+      padding: 2px 6px;
     }
+
+    .mobile-map-toggle { display: none; }
 
     @media (max-width: 860px) {
       .app-shell {
@@ -531,8 +736,8 @@
       }
       .map-wrap {
         order: 1;
-        height: 36vh;
-        min-height: 220px;
+        height: 31vh;
+        min-height: 190px;
         flex: none;
         transition: height 0.25s ease;
       }
@@ -548,8 +753,13 @@
         flex: 1;
         height: auto;
         min-height: 0;
+        overflow-y: auto;
         border-right: none;
         border-top: 1px solid var(--border);
+      }
+      .panel-body {
+        flex: none;
+        overflow-y: visible;
       }
       .map-floating-summary { display: none; }
       .mobile-map-toggle {
@@ -558,12 +768,15 @@
         gap: 4px;
         border: 1px solid var(--border);
         background: #fff;
-        font-size: 11.5px;
+        font-size: 11px;
         font-weight: 700;
+        min-height: 32px;
         padding: 4px 8px;
         border-radius: 6px;
         cursor: pointer;
       }
+      .top-tab { font-size: 11.2px; padding: 7px 4px; }
+      .ext-btn { font-size: 11px; }
     }
   </style>
 </head>
@@ -573,38 +786,64 @@
       <div class="panel-header">
         <div class="brand-row">
           <div class="brand-title">
-            <span class="brand-badge">길찾기</span>
-            <span>1종 면허갱신 대중교통</span>
+            <span class="brand-badge">조치원</span>
+            <span>1종 면허갱신 · 무차량 길찾기</span>
           </div>
-          <div style="display:flex; gap:6px; align-items:center;">
+          <div style="display:flex; gap:5px; align-items:center;">
             <button class="mobile-map-toggle" id="toggleMapBtn" type="button">🗺️ 지도 접기</button>
-            <span class="dday-pill">11/24(화) 추천</span>
+            <button class="alert-pill" id="holidayJumpBtn" type="button">12월 휴진 확인</button>
           </div>
         </div>
 
         <div class="top-tabs">
-          <button class="top-tab active" data-tab="routes" type="button">🚌 대중교통 경로</button>
-          <button class="top-tab" data-tab="checklist" type="button">📋 준비물 · 시험장 팁</button>
+          <button class="top-tab active" data-tab="routes" type="button">🚌 구간 길찾기</button>
+          <button class="top-tab" data-tab="overview" type="button">🗺️ 전체 코스</button>
+          <button class="top-tab" data-tab="checklist" type="button">📋 준비물·휴진</button>
         </div>
 
-        <div id="odContainer">
+        <div id="routeControls">
+          <div class="origin-bar">
+            <div class="seg-toggle" role="group" aria-label="출발지 선택">
+              <button type="button" class="origin-btn active" data-origin="naepan">🚉 내판역 경부선 출발</button>
+              <button type="button" class="origin-btn" data-origin="jochiwon">🚆 조치원역 출발</button>
+            </div>
+          </div>
+
+          <div class="flow-pills" role="group" aria-label="방문 순서 선택">
+            <button type="button" class="flow-pill active" data-flow="flowA">
+              <span class="fp-kicker">추천 · 09시 오픈</span>
+              <span class="fp-title">줌이미지 → 보건소 → 경찰서</span>
+            </button>
+            <button type="button" class="flow-pill" data-flow="flowB">
+              <span class="fp-kicker">10시 이후 · 죽림리</span>
+              <span class="fp-title">드엘리/대산 → 보건소 → 경찰서</span>
+            </button>
+            <button type="button" class="flow-pill warn" data-flow="flowC">
+              <span class="fp-kicker">사진 보유 시</span>
+              <span class="fp-title">보건소 → 사진관 → 경찰서</span>
+            </button>
+          </div>
+
+          <div class="leg-stepper" id="legStepper"></div>
+
           <div class="od-box">
             <div class="od-row">
               <span class="od-dot start"></span>
-              <span class="od-label" id="startLabel">내판역 경부선 (버스정류장)</span>
+              <span class="od-label" id="startLabel">-</span>
               <span class="od-tag">출발</span>
             </div>
             <div class="od-row">
               <span class="od-dot end"></span>
-              <span class="od-label" id="endLabel">한국도로교통공단 청주운전면허시험장</span>
+              <span class="od-label" id="endLabel">-</span>
               <span class="od-tag">도착</span>
             </div>
-            <button class="swap-btn" id="swapBtn" title="출발/도착 방향 전환" type="button">⇅</button>
+            <button class="swap-btn" id="swapBtn" title="출발/도착 방향 뒤집기 (외부 지도 포함)" type="button">⇅</button>
           </div>
 
           <div class="ext-actions">
-            <a class="ext-btn naver" id="naverLink" href="#" target="_blank" rel="noopener">N 네이버지도 실시간 열기</a>
-            <a class="ext-btn kakao" id="kakaoLink" href="#" target="_blank" rel="noopener">K 카카오맵으로 열기</a>
+            <a class="ext-btn naver" id="naverLink" href="#" target="_blank" rel="noopener">N 실시간 버스</a>
+            <a class="ext-btn walk" id="naverWalkLink" href="#" target="_blank" rel="noopener">🚶 도보길</a>
+            <a class="ext-btn kakao" id="kakaoLink" href="#" target="_blank" rel="noopener">K 카카오맵</a>
           </div>
         </div>
       </div>
@@ -619,240 +858,891 @@
         <button class="map-type-btn" data-layer="sat" type="button">위성지도</button>
       </div>
       <div class="map-floating-summary" id="mapSummary">
-        지도에서 경로와 환승 정류장을 확인하세요.
+        지도에서 선택한 구간의 버스·도보 경로를 확인하세요.
       </div>
     </main>
   </div>
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
   <script>
-    // 주요 지점 실측 좌표 (OpenStreetMap Nominatim 기반)
+    // 실측 좌표 (OpenStreetMap Nominatim + 네이버지도 Place POI 기반)
     const PTS = {
-      naepan:   { name: "내판역 (경부선)", lat: 36.558097, lng: 127.324184, desc: "세종시 연동면 내판리 (현금없는버스 - 교통카드 필수)" },
-      bugangPS: { name: "부강파출소", lat: 36.531338, lng: 127.365165, desc: "도보 1분 환승 (412번 승차)" },
-      bugangSt: { name: "부강역", lat: 36.532056, lng: 127.364736, desc: "도보 2분 환승 (300/18번 ↔ 412번)" },
-      jochiwon: { name: "조치원역", lat: 36.601000, lng: 127.297159, desc: "509번(급행) / 502번 기·종점" },
-      seopyeong:{ name: "서평리.중봉리", lat: 36.591200, lng: 127.309500, desc: "340번 ↔ 502번 환승 정류장 (도보 1분)" },
-      osong:    { name: "오송역", lat: 36.619239, lng: 127.327692, desc: "502/509번 경유" },
-      seokgyo:  { name: "석교동", lat: 36.627342, lng: 127.491827, desc: "412번 ↔ 211번 환승 (도보 1분)" },
-      yukgeori: { name: "육거리시장", lat: 36.627609, lng: 127.489322, desc: "211번 ↔ 412/407번 환승 (도보 4분)" },
-      koreaHosp:{ name: "한국병원", lat: 36.620144, lng: 127.496103, desc: "502번 ↔ 211번 환승 (도보 0분)" },
-      yeongun:  { name: "영운동행정복지센터", lat: 36.617590, lng: 127.498591, desc: "509/502번 하차(1245) → 211·213번 승차(1246)" },
-      hyeondo:  { name: "현도면행정복지센터", lat: 36.486556, lng: 127.424194, desc: "407번 ↔ 300번 환승 (도보 2분)" },
-      namil:    { name: "남일면행정복지센터", lat: 36.586965, lng: 127.509673, desc: "가덕면·시험장 방면 경유" },
-      exam:     { name: "청주운전면허시험장", lat: 36.575621, lng: 127.566825, desc: "충북 청주시 상당구 가덕면 교육원로 131-20 (별관 1층 사진·신검)" }
+      naepan: {
+        name: "내판역 경부선",
+        short: "내판역",
+        lat: 36.558097, lng: 127.324184,
+        poi: "3zwdcw,2A5Ibw,%EB%82%B4%ED%8C%90%EC%97%AD%20%EA%B2%BD%EB%B6%80%EC%84%A0,20810519,PLACE_POI",
+        desc: "세종시 연동면 내판리 (18·300·340번 정차 / 현금없는버스 - 교통카드 필수)"
+      },
+      jochiwonSt: {
+        name: "조치원역 경부선",
+        short: "조치원역",
+        lat: 36.601000, lng: 127.297159,
+        poi: "3zv06l,2A7xni,%EC%A1%B0%EC%B9%98%EC%9B%90%EC%97%AD%20%EA%B2%BD%EB%B6%80%EC%84%A0,13479763,PLACE_POI",
+        desc: "조치원 대중교통 허브 (18·300·1005·1003·601·801 등 / 뒤편 정류장 991·1000)"
+      },
+      jochiwonMkt: {
+        name: "조치원전통시장",
+        short: "전통시장",
+        lat: 36.599088, lng: 127.298571,
+        desc: "300번 하차 후 1005·601·801번 환승 정류장"
+      },
+      jochiwonTerm: {
+        name: "조치원버스터미널",
+        short: "터미널",
+        lat: 36.602711, lng: 127.303684,
+        desc: "340번·1005번·601번 환승 정류장"
+      },
+      zoomImg: {
+        name: "줌이미지 (조치원 사진관)",
+        short: "줌이미지",
+        lat: 36.602386, lng: 127.297669,
+        poi: "3zv52s,2A7APL,%EC%A4%8C%EC%9D%B4%EB%AF%B8%EC%A7%80,1386852653,PLACE_POI",
+        desc: "조치원읍 새내로 117 (교리) · 09:00 오픈 · 15분 내 여권사진 인화 (044-868-5150)"
+      },
+      artCenter: {
+        name: "조치원1927아트센터",
+        short: "1927아트",
+        lat: 36.597176, lng: 127.298745,
+        desc: "스튜디오드엘리↔보건소·경찰서 1005·601·801 정차"
+      },
+      healthCenter: {
+        name: "세종시보건소 (조치원)",
+        short: "세종시보건소",
+        lat: 36.595812, lng: 127.292542,
+        poi: "3zuRH1,2A7k8R,%EC%84%B8%EC%A2%85%EC%8B%9C%EB%B3%B4%EA%B1%B4%EC%86%8C,1900581749,PLACE_POI",
+        desc: "조치원읍 대첩로 32 · 운전면허 신체검사 6,760원 즉시발급 (여권사진 1매·신분증 필수)"
+      },
+      daedongStop: {
+        name: "세종시보건소(대동초)",
+        short: "보건소(대동초)",
+        lat: 36.595756, lng: 127.295043,
+        desc: "보건소 도보 2분 정류장 (1005·991·76번 정차)"
+      },
+      samilApt: {
+        name: "삼일아파트 정류장",
+        short: "삼일아파트",
+        lat: 36.595372, lng: 127.297116,
+        desc: "마을버스 16·72·73·75·86번 정차"
+      },
+      shinheungInt: {
+        name: "신흥사거리 정류장",
+        short: "신흥사거리",
+        lat: 36.595271, lng: 127.291108,
+        desc: "보건소 서측 도보 5분 · 광역 1000·1003번 정차"
+      },
+      studioEllie: {
+        name: "스튜디오드엘리 (사진관)",
+        short: "스튜디오드엘리",
+        lat: 36.592730, lng: 127.298670,
+        poi: "3zv7oM,2A7bSu,%EC%8A%A4%ED%8A%9C%EB%94%94%EC%98%A4%EB%93%9C%EC%97%98%EB%A6%AC,1359111882,PLACE_POI",
+        desc: "조치원읍 충현로 40, 5층 (죽림리) · 화수금토 10~18시 / 월목 13~20시 · 네이버예약 가능"
+      },
+      daesanStudio: {
+        name: "대산스튜디오 (사진관)",
+        short: "대산스튜디오",
+        lat: 36.591580, lng: 127.299066,
+        poi: "3zv8cm,2A78C1,%EB%8C%80%EC%82%B0%EC%8A%A4%ED%8A%9C%EB%94%94%EC%98%A4,20233583,PLACE_POI",
+        desc: "조치원읍 충현로 28, 102호 (죽림리) · 10:00 오픈 · 스튜디오드엘리 바로 옆 블록 (044-863-1917)"
+      },
+      jukrimStop: {
+        name: "죽림리 정류장",
+        short: "죽림리",
+        lat: 36.591303, lng: 127.296868,
+        desc: "죽림리 사진관 도보 4분 · 801·601·12·16·75번 정차"
+      },
+      xiApt: {
+        name: "자이아파트 정류장",
+        short: "자이아파트",
+        lat: 36.589946, lng: 127.290092,
+        desc: "1005·991번 하차 후 경찰서 방면 도보 14분"
+      },
+      beonamApt: {
+        name: "번암아파트 정류장",
+        short: "번암아파트",
+        lat: 36.586601, lng: 127.293549,
+        desc: "경찰서 가장 가까운 주요 정류장(도보 6~7분) · 601(평일 73회)·801·16·17·86·500 정차"
+      },
+      police: {
+        name: "세종북부경찰서 (조치원)",
+        short: "세종북부경찰서",
+        lat: 36.588332, lng: 127.294709,
+        poi: "3zuXvV,2A706C,%EC%84%B8%EC%A2%85%EB%B6%81%EB%B6%80%EA%B2%BD%EC%B0%B0%EC%84%9C,11642566,PLACE_POI",
+        desc: "조치원읍 군청로 36 종합민원실 · 평일 09~18시 (점심 12~13시) · 면허 044-330-0325"
+      }
     };
 
-    const NAVER_URLS = {
-      go: "https://map.naver.com/p/directions/3zwdcw,2A5Ibw,%EB%82%B4%ED%8C%90%EC%97%AD%20%EA%B2%BD%EB%B6%80%EC%84%A0,20810519,PLACE_POI/3zGoAB,2A6wt2,%ED%95%9C%EA%B5%AD%EB%8F%84%EB%A1%9C%EA%B5%90%ED%86%B5%EA%B3%B5%EB%8B%A8%20%EC%B2%AD%EC%A3%BC%EC%9A%B4%EC%A0%84%EB%A9%B4%ED%97%88%EC%8B%9C%ED%97%98%EC%9E%A5,12145999,PLACE_POI/-/transit?c=11.00,0,0,2,dh",
-      back: "https://map.naver.com/p/directions/3zGoAB,2A6wt2,%ED%95%9C%EA%B5%AD%EB%8F%84%EB%A1%9C%EA%B5%90%ED%86%B5%EA%B3%B5%EB%8B%A8%20%EC%B2%AD%EC%A3%BC%EC%9A%B4%EC%A0%84%EB%A9%B4%ED%97%88%EC%8B%9C%ED%97%98%EC%9E%A5,12145999,PLACE_POI/3zwdcw,2A5Ibw,%EB%82%B4%ED%8C%90%EC%97%AD%20%EA%B2%BD%EB%B6%80%EC%84%A0,20810519,PLACE_POI/-/transit?c=11.00,0,0,2,dh"
+    // 단위 구간 데이터 (네이버지도 2026.12 주간·야간 실측 기반)
+    const LEGS = {
+      "naepan->zoomImg": {
+        from: "naepan",
+        to: "zoomImg",
+        shortName: "줌이미지",
+        banner: {
+          tone: "info",
+          html: "<strong>1구간: 집(내판역) → 줌이미지 사진관 (09:00 오픈)</strong><br>보건소 신체검사 접수 시 <strong>여권용 사진 1매가 필수</strong>이므로, 아침 일찍 출발한다면 조치원역 앞 줌이미지(09:00 오픈)부터 들르는 동선이 가장 매끄럽습니다."
+        },
+        options: [
+          {
+            id: "nz-best",
+            tag: "최적 · 18번/300번",
+            tagClass: "best",
+            duration: "17~20분",
+            meta: "환승 없음 · 도보 4분 · 1,400원",
+            segments: [
+              { type: "walk", label: "1분", flex: 8 },
+              { type: "branch", label: "300(12분) / 18(15분)", flex: 72 },
+              { type: "walk", label: "3분", flex: 20 }
+            ],
+            steps: [
+              { stop: "내판역 정류장", dot: "branch", badges: [{ cls: "branch", txt: "지선 18 (평일 40회)" }, { cls: "branch", txt: "지선 300 (평일 24회)" }], sub: "먼저 오는 버스 탑승 · 300번은 약 12분, 18번은 약 15분 이동 · 조치원역 하차" },
+              { stop: "조치원역 하차 → 도보 3분", dot: "walk", badges: [{ cls: "walk", txt: "도보 3분" }], sub: "역 광장 맞은편 새내로 진입 → 줌이미지(새내로 117)" },
+              { stop: "줌이미지 사진관 도착", dot: "end", badges: [], sub: "여권용(3.5×4.5cm) 2매 촬영 (보건소 1매 + 경찰서 1매, 약 15분 소요)" }
+            ],
+            tip: "18번(평일 40회)이 배차가 가장 잦고, 300번(평일 24회)이 3분 더 빠릅니다. 340번(평일 18회)을 탔다면 조치원버스터미널에서 내려 도보 8분(총 24분) 걸어가면 됩니다.",
+            mapLegs: [
+              { from: "naepan", to: "jochiwonSt", type: "branch", label: "18 / 300번" },
+              { from: "jochiwonSt", to: "zoomImg", type: "walk", label: "도보 3분" }
+            ],
+            markers: ["naepan", "jochiwonSt", "zoomImg"]
+          }
+        ]
+      },
+
+      "jochiwonSt->zoomImg": {
+        from: "jochiwonSt",
+        to: "zoomImg",
+        shortName: "줌이미지",
+        banner: {
+          tone: "info",
+          html: "<strong>1구간: 조치원역 → 줌이미지 사진관</strong><br>조치원역 바로 앞(도보 3분)에 있어 별도 버스 없이 걸어서 바로 촬영할 수 있습니다."
+        },
+        options: [
+          {
+            id: "jz-walk",
+            tag: "도보 바로 이동",
+            tagClass: "walk",
+            duration: "3분",
+            meta: "도보 약 200m · 09:00 오픈",
+            segments: [{ type: "walk", label: "도보 3분", flex: 100 }],
+            steps: [
+              { stop: "조치원역 광장 출발", dot: "walk", badges: [{ cls: "walk", txt: "도보 3분" }], sub: "역 앞 건널목 건너 새내로 117 방면 이동" },
+              { stop: "줌이미지 도착", dot: "end", badges: [], sub: "여권용 컬러사진 2매(3.5×4.5cm) 촬영 · 044-868-5150" }
+            ],
+            tip: "여권용 사진 2매를 촬영하세요. 최근 2년 내 국가건강검진 기록이 이미 있어 보건소를 안 간다면 1매(또는 예비 2매)만 있으면 됩니다.",
+            mapLegs: [{ from: "jochiwonSt", to: "zoomImg", type: "walk", label: "도보 3분" }],
+            markers: ["jochiwonSt", "zoomImg"]
+          }
+        ]
+      },
+
+      "zoomImg->healthCenter": {
+        from: "zoomImg",
+        to: "healthCenter",
+        shortName: "보건소",
+        banner: {
+          tone: "info",
+          html: "<strong>2구간: 줌이미지 사진관 → 세종시보건소</strong><br>조치원역에서 <strong>1005번(평일 55회)</strong> 또는 조치원역뒤편에서 <strong>991번(평일 36회)</strong>을 타면 보건소 앞까지 단 1~2분이면 도착합니다."
+        },
+        options: [
+          {
+            id: "zh-1005",
+            tag: "최적 · 광역 1005번",
+            tagClass: "best",
+            duration: "8분",
+            meta: "버스 2분 · 도보 5분 · 무료환승",
+            segments: [
+              { type: "walk", label: "3분", flex: 36 },
+              { type: "express", label: "1005 (2분)", flex: 38 },
+              { type: "walk", label: "2분", flex: 26 }
+            ],
+            steps: [
+              { stop: "줌이미지 → 조치원역 정류장", dot: "walk", badges: [{ cls: "walk", txt: "도보 3분" }], sub: "조치원역 정류장에서 방면 확인 후 승차" },
+              { stop: "조치원역 승차 → 세종시보건소(대동초) 하차", dot: "express", badges: [{ cls: "express", txt: "광역 1005 (평일 55회)" }], sub: "약 2분 이동 (마을 76번도 동일 정차)" },
+              { stop: "세종시보건소 도착", dot: "end", badges: [], sub: "도보 2분 진입 · 1층 진료실/민원실 (수수료 6,760원 · 신분증+사진 1매)" }
+            ],
+            tip: "조치원역 정류장에서 1005번이 곧 도착할 때 가장 빠릅니다. 내판역에서 온 버스 하차 후 1시간 이내면 무료환승!",
+            mapLegs: [
+              { from: "zoomImg", to: "jochiwonSt", type: "walk", label: "도보 3분" },
+              { from: "jochiwonSt", to: "daedongStop", type: "express", label: "1005번 (2분)" },
+              { from: "daedongStop", to: "healthCenter", type: "walk", label: "도보 2분" }
+            ],
+            markers: ["zoomImg", "jochiwonSt", "daedongStop", "healthCenter"]
+          },
+          {
+            id: "zh-991",
+            tag: "대안 · 간선 991번",
+            tagClass: "backup",
+            duration: "14분",
+            meta: "조치원역뒤편 승차 · 도보 11분",
+            segments: [
+              { type: "walk", label: "도보 9분", flex: 62 },
+              { type: "trunk", label: "991 (1분)", flex: 22 },
+              { type: "walk", label: "2분", flex: 16 }
+            ],
+            steps: [
+              { stop: "조치원역뒤편 정류장 이동", dot: "walk", badges: [{ cls: "walk", txt: "도보 9분" }], sub: "철도 지하보도/육교 건너 조치원역뒤편 정류장 이용" },
+              { stop: "조치원역뒤편 → 세종시보건소(대동초)", dot: "trunk", badges: [{ cls: "trunk", txt: "간선 991 (평일 36회)" }], sub: "약 1분 이동 · 1000번(평일 65회)은 신흥사거리 하차 후 도보 6분" },
+              { stop: "세종시보건소 도착", dot: "end", badges: [], sub: "도보 2분 · 평일 09:00~11:30 / 13:00~17:30 접수" }
+            ],
+            tip: "1005번 대기 시간이 12분 이상 남았다면 기다리지 말고 아래 '직접 도보(19분)'로 걸어가시는 편이 더 빠를 수 있습니다.",
+            mapLegs: [
+              { from: "zoomImg", to: "jochiwonSt", type: "walk", label: "도보" },
+              { from: "jochiwonSt", to: "daedongStop", type: "trunk", label: "991번" },
+              { from: "daedongStop", to: "healthCenter", type: "walk", label: "도보 2분" }
+            ],
+            markers: ["zoomImg", "jochiwonSt", "daedongStop", "healthCenter"]
+          },
+          {
+            id: "zh-walk",
+            tag: "직접 도보",
+            tagClass: "walk",
+            duration: "19분",
+            meta: "1.2km · 횡단보도 3회 · 대기시간 0",
+            segments: [{ type: "walk", label: "도보 19분 (1.2km · 약 1,926걸음)", flex: 100 }],
+            steps: [
+              { stop: "줌이미지 → 침산공원·대동초 방면 도보", dot: "walk", badges: [{ cls: "walk", txt: "도보 19분" }], sub: "횡단보도 3회 · 계단 회피 경로 선택 시 23분(1.4km)" },
+              { stop: "세종시보건소 도착", dot: "end", badges: [], sub: "버스 대기가 애매할 때 가장 확실한 정시 이동" }
+            ],
+            tip: "짐이 없다면 조치원 시내 평지 위주 1.2km 산책 거리입니다.",
+            mapLegs: [{ from: "zoomImg", to: "healthCenter", type: "walk", label: "도보 19분 (1.2km)" }],
+            markers: ["zoomImg", "healthCenter"]
+          }
+        ]
+      },
+
+      "naepan->studioEllie": {
+        from: "naepan",
+        to: "studioEllie",
+        shortName: "죽림리 사진관",
+        banner: {
+          tone: "info",
+          html: "<strong>1구간: 내판역 → 스튜디오드엘리 / 대산스튜디오 (10:00 이후)</strong><br>두 사진관은 죽림리 충현로 바로 옆 블록에 있으며, <strong>보건소(도보 14분)·경찰서(도보 15분)와 모두 가깝습니다.</strong> (스튜디오드엘리는 월·목 13시 오픈 주의!)"
+        },
+        options: [
+          {
+            id: "ne-best",
+            tag: "최적 · 18→801/601",
+            tagClass: "best",
+            duration: "28분",
+            meta: "환승 1회 · 도보 5분 · 무료환승",
+            segments: [
+              { type: "walk", label: "1분", flex: 6 },
+              { type: "branch", label: "18 (15분)", flex: 52 },
+              { type: "trunk", label: "801/601 (3분)", flex: 24 },
+              { type: "walk", label: "4분", flex: 18 }
+            ],
+            steps: [
+              { stop: "내판역 정류장", dot: "branch", badges: [{ cls: "branch", txt: "지선 18 (평일 40회)" }], sub: "약 15분 이동 · 조치원역 하차 (300번 이용 시 조치원전통시장 하차)" },
+              { stop: "조치원역 (도보 1분 환승)", dot: "trunk", badges: [{ cls: "trunk", txt: "간선 601 (평일 73회)" }, { cls: "trunk", txt: "간선 801" }], sub: "약 3분 이동 · 죽림리 정류장 하차 (300번 탔다면 전통시장에서 601/801 승차)" },
+              { stop: "스튜디오드엘리 / 대산스튜디오 도착", dot: "end", badges: [], sub: "죽림리 정류장 하차 후 도보 4분 · 충현로 40(드엘리) / 충현로 28(대산)" }
+            ],
+            tip: "601번(평일 73회)·801번 배차가 매우 잦아 조치원역에서 금방 갈아탑니다. 340번을 탔다면 조치원버스터미널에서 601번으로 환승하면 38분 소요됩니다.",
+            mapLegs: [
+              { from: "naepan", to: "jochiwonSt", type: "branch", label: "18번" },
+              { from: "jochiwonSt", to: "jukrimStop", type: "trunk", label: "601 / 801" },
+              { from: "jukrimStop", to: "studioEllie", type: "walk", label: "도보 4분" }
+            ],
+            markers: ["naepan", "jochiwonSt", "jukrimStop", "studioEllie", "daesanStudio"]
+          },
+          {
+            id: "ne-300",
+            tag: "300번 · 전통시장 환승",
+            tagClass: "backup",
+            duration: "35분",
+            meta: "환승 1회 · 도보 9분",
+            segments: [
+              { type: "walk", label: "1분", flex: 5 },
+              { type: "branch", label: "300 (12분)", flex: 44 },
+              { type: "walk", label: "4분", flex: 15 },
+              { type: "trunk", label: "601/801", flex: 20 },
+              { type: "walk", label: "4분", flex: 16 }
+            ],
+            steps: [
+              { stop: "내판역 → 조치원전통시장", dot: "branch", badges: [{ cls: "branch", txt: "지선 300 (평일 24회)" }], sub: "약 12분 이동 · 조치원전통시장 하차 후 도보 4분" },
+              { stop: "조치원전통시장 → 죽림리", dot: "trunk", badges: [{ cls: "trunk", txt: "601 / 801" }], sub: "약 1~3분 이동 · 죽림리 하차 후 도보 4분" }
+            ],
+            tip: "300번이 먼저 오면 조치원역에서 내려도 됩니다(조치원역에서 죽림리까지는 도보 17분이므로 601/801 환승 추천).",
+            mapLegs: [
+              { from: "naepan", to: "jochiwonMkt", type: "branch", label: "300번" },
+              { from: "jochiwonMkt", to: "jukrimStop", type: "trunk", label: "601 / 801" },
+              { from: "jukrimStop", to: "studioEllie", type: "walk", label: "도보 4분" }
+            ],
+            markers: ["naepan", "jochiwonMkt", "jukrimStop", "studioEllie"]
+          }
+        ]
+      },
+
+      "jochiwonSt->studioEllie": {
+        from: "jochiwonSt",
+        to: "studioEllie",
+        shortName: "죽림리 사진관",
+        banner: {
+          tone: "info",
+          html: "<strong>1구간: 조치원역 → 스튜디오드엘리 / 대산스튜디오</strong><br>조치원역 앞 정류장에서 <strong>601번(평일 73회) · 801번</strong>을 타면 단 3분 만에 죽림리 정류장에 내립니다."
+        },
+        options: [
+          {
+            id: "je-bus",
+            tag: "최적 · 601/801번",
+            tagClass: "best",
+            duration: "8분",
+            meta: "버스 3분 · 도보 4분",
+            segments: [
+              { type: "trunk", label: "601/801 (3분)", flex: 50 },
+              { type: "walk", label: "도보 4분", flex: 50 }
+            ],
+            steps: [
+              { stop: "조치원역 승차 → 죽림리 하차", dot: "trunk", badges: [{ cls: "trunk", txt: "601 (평일 73회)" }, { cls: "trunk", txt: "801" }], sub: "약 3분 이동 · 죽림리 정류장 하차" },
+              { stop: "스튜디오드엘리 / 대산스튜디오 도착", dot: "end", badges: [], sub: "도보 4분 이동 · 충현로 40(드엘리) / 충현로 28(대산)" }
+            ],
+            tip: "걷는다면 조치원역에서 약 17분(1.1km) 걸립니다.",
+            mapLegs: [
+              { from: "jochiwonSt", to: "jukrimStop", type: "trunk", label: "601 / 801" },
+              { from: "jukrimStop", to: "studioEllie", type: "walk", label: "도보 4분" }
+            ],
+            markers: ["jochiwonSt", "jukrimStop", "studioEllie", "daesanStudio"]
+          }
+        ]
+      },
+
+      "studioEllie->healthCenter": {
+        from: "studioEllie",
+        to: "healthCenter",
+        shortName: "보건소",
+        banner: {
+          tone: "info",
+          html: "<strong>2구간: 죽림리 사진관 → 세종시보건소 (도보 14분 · 874m)</strong><br>직선거리 약 650m·도보 874m라 <strong>버스 대기 없이 바로 걸어가는 게 가장 빠르고 확실</strong>합니다! 비가 온다면 1005번(1927아트센터) 또는 택시(4,000원)를 이용하세요."
+        },
+        options: [
+          {
+            id: "eh-walk",
+            tag: "최적 · 직접 도보",
+            tagClass: "walk",
+            duration: "14분",
+            meta: "874m · 평지 횡단보도 5회 · 대기 0분",
+            segments: [{ type: "walk", label: "도보 14분 (874m · 약 1,366걸음)", flex: 100 }],
+            steps: [
+              { stop: "스튜디오드엘리 / 대산스튜디오 출발", dot: "walk", badges: [{ cls: "walk", txt: "도보 14분" }], sub: "신흥주공·대동초 방면 서북쪽 도보 874m (큰길/횡단보도 5회)" },
+              { stop: "세종시보건소 도착", dot: "end", badges: [], sub: "대첩로 32 · 여권사진 1매 + 신분증 + 6,760원 제출 → 신체검사서 즉시 발급" }
+            ],
+            tip: "버스를 기다렸다 타도 총 14분(도보 11분+승차 1분) 걸리므로, 날씨가 좋다면 바로 걸으시는 게 훨씬 빠릅니다.",
+            mapLegs: [{ from: "studioEllie", to: "healthCenter", type: "walk", label: "도보 14분 (874m)" }],
+            markers: ["studioEllie", "daesanStudio", "healthCenter"]
+          },
+          {
+            id: "eh-bus",
+            tag: "버스 · 1005 / 마을16·75",
+            tagClass: "backup",
+            duration: "14분",
+            meta: "정류장 도보 9~12분 · 승차 1분",
+            segments: [
+              { type: "walk", label: "9분", flex: 60 },
+              { type: "express", label: "1005 (1분)", flex: 20 },
+              { type: "walk", label: "2분", flex: 20 }
+            ],
+            steps: [
+              { stop: "조치원1927아트센터 이동", dot: "walk", badges: [{ cls: "walk", txt: "도보 9분" }], sub: "또는 죽림리 정류장(도보 2분)에서 마을 16·75번 탑승 → 삼일아파트 하차 후 도보 10분" },
+              { stop: "1927아트센터 → 세종시보건소(대동초)", dot: "express", badges: [{ cls: "express", txt: "광역 1005 (평일 55회)" }], sub: "1정거장(1분) 이동 · 하차 후 도보 2분" }
+            ],
+            tip: "버스 이동 구간 자체가 매우 짧아, 비·눈이 온다면 도보 9분 걷기보다 바로 앞 충현로에서 카카오T 택시(기본요금 4,000원, 약 3분)가 낫습니다.",
+            mapLegs: [
+              { from: "studioEllie", to: "artCenter", type: "walk", label: "도보 9분" },
+              { from: "artCenter", to: "daedongStop", type: "express", label: "1005번 (1분)" },
+              { from: "daedongStop", to: "healthCenter", type: "walk", label: "도보 2분" }
+            ],
+            markers: ["studioEllie", "artCenter", "daedongStop", "healthCenter"]
+          }
+        ]
+      },
+
+      "naepan->healthCenter": {
+        from: "naepan",
+        to: "healthCenter",
+        shortName: "보건소",
+        banner: {
+          tone: "danger",
+          html: "<strong>⚠ 사진 1매 보유 여부 확인 필수!</strong><br>세종시보건소 운전면허 신체검사 구비서류에 <strong>여권용 사진 1매(3.5×4.5cm)</strong>가 포함됩니다. 사진이 아직 없다면 상단에서 <strong>'추천 코스(사진관 먼저)'</strong>를 선택하세요!"
+        },
+        options: [
+          {
+            id: "nh-best",
+            tag: "최적 · 300/18→1005",
+            tagClass: "best",
+            duration: "28분",
+            meta: "환승 1회 · 도보 7분 · 무료환승",
+            segments: [
+              { type: "walk", label: "1분", flex: 6 },
+              { type: "branch", label: "300/18 (15분)", flex: 54 },
+              { type: "walk", label: "4분", flex: 15 },
+              { type: "express", label: "1005 (2분)", flex: 17 },
+              { type: "walk", label: "2분", flex: 8 }
+            ],
+            steps: [
+              { stop: "내판역 정류장", dot: "branch", badges: [{ cls: "branch", txt: "지선 300 (평일 24회)" }, { cls: "branch", txt: "지선 18 (평일 40회)" }], sub: "약 15분 이동 · 조치원전통시장 또는 조치원역 하차" },
+              { stop: "조치원전통시장 / 조치원역 → 보건소", dot: "express", badges: [{ cls: "express", txt: "광역 1005 (평일 55회)" }], sub: "약 2분 이동 · 세종시보건소(대동초) 하차 후 도보 2분" },
+              { stop: "세종시보건소 도착", dot: "end", badges: [], sub: "1층 접수 · 수수료 6,760원 · 신분증 + 사진 1매 지참" }
+            ],
+            tip: "18번(평일 40회)으로 조치원역에서 내렸다면 조치원역 정류장에서 바로 1005번을 타거나, 조치원역뒤편 정류장에서 991번(평일 36회)을 타셔도 됩니다.",
+            mapLegs: [
+              { from: "naepan", to: "jochiwonMkt", type: "branch", label: "300 / 18번" },
+              { from: "jochiwonMkt", to: "daedongStop", type: "express", label: "1005번" },
+              { from: "daedongStop", to: "healthCenter", type: "walk", label: "도보 2분" }
+            ],
+            markers: ["naepan", "jochiwonMkt", "daedongStop", "healthCenter"]
+          },
+          {
+            id: "nh-minwalk",
+            tag: "최소도보 · 340→1005",
+            tagClass: "backup",
+            duration: "35분",
+            meta: "환승 1회 · 도보 3분 · 무료환승",
+            segments: [
+              { type: "walk", label: "1분", flex: 5 },
+              { type: "trunk", label: "340 (13분)", flex: 44 },
+              { type: "express", label: "1005 (9분)", flex: 38 },
+              { type: "walk", label: "2분", flex: 13 }
+            ],
+            steps: [
+              { stop: "내판역 정류장", dot: "trunk", badges: [{ cls: "trunk", txt: "간선 340 (평일 18회)" }], sub: "약 13분 이동 · 조치원버스터미널 하차" },
+              { stop: "조치원버스터미널 → 보건소", dot: "express", badges: [{ cls: "express", txt: "광역 1005 (평일 55회)" }], sub: "약 9분 이동 · 세종시보건소(대동초) 하차 후 도보 2분" }
+            ],
+            tip: "340번 배차(평일 18회) 시간만 맞으면 환승 도보가 거의 없어 가장 편합니다.",
+            mapLegs: [
+              { from: "naepan", to: "jochiwonTerm", type: "trunk", label: "340번" },
+              { from: "jochiwonTerm", to: "daedongStop", type: "express", label: "1005번" },
+              { from: "daedongStop", to: "healthCenter", type: "walk", label: "도보 2분" }
+            ],
+            markers: ["naepan", "jochiwonTerm", "daedongStop", "healthCenter"]
+          }
+        ]
+      },
+
+      "jochiwonSt->healthCenter": {
+        from: "jochiwonSt",
+        to: "healthCenter",
+        shortName: "보건소",
+        banner: {
+          tone: "danger",
+          html: "<strong>⚠ 사진 1매 보유 여부 확인!</strong><br>보건소 접수 시 여권용 사진 1매가 필수입니다. 사진이 없다면 역 바로 앞 줌이미지부터 들르세요."
+        },
+        options: [
+          {
+            id: "jh-bus",
+            tag: "최적 · 1005 / 991번",
+            tagClass: "best",
+            duration: "6~12분",
+            meta: "버스 1~2분 · 무료환승",
+            segments: [
+              { type: "express", label: "1005 / 991 (2분)", flex: 60 },
+              { type: "walk", label: "도보 2분", flex: 40 }
+            ],
+            steps: [
+              { stop: "조치원역 (1005) 또는 조치원역뒤편 (991)", dot: "express", badges: [{ cls: "express", txt: "1005 (평일 55회)" }, { cls: "trunk", txt: "991 (평일 36회)" }], sub: "1~2분 이동 · 세종시보건소(대동초) 하차" },
+              { stop: "세종시보건소 도착", dot: "end", badges: [], sub: "하차 후 도보 2분" }
+            ],
+            tip: "조치원역에서 보건소까지 직선 도보는 약 17분(1.1km)입니다.",
+            mapLegs: [
+              { from: "jochiwonSt", to: "daedongStop", type: "express", label: "1005 / 991번" },
+              { from: "daedongStop", to: "healthCenter", type: "walk", label: "도보 2분" }
+            ],
+            markers: ["jochiwonSt", "daedongStop", "healthCenter"]
+          }
+        ]
+      },
+
+      "healthCenter->studioEllie": {
+        from: "healthCenter",
+        to: "studioEllie",
+        shortName: "근처 사진관",
+        banner: {
+          tone: "info",
+          html: "<strong>2구간: 세종시보건소 → 근처 사진관 (스튜디오드엘리 / 대산스튜디오)</strong><br>보건소에서 동남쪽 죽림리 충현로까지 <strong>도보 14분(874m)</strong> 거리입니다. (※ 대산스튜디오·드엘리 화~토 10:00 오픈, 월·목 드엘리 13:00 오픈)"
+        },
+        options: [
+          {
+            id: "he-walk",
+            tag: "최적 · 직접 도보",
+            tagClass: "walk",
+            duration: "14분",
+            meta: "874m · 평지 횡단보도 5회 · 대기 0분",
+            segments: [{ type: "walk", label: "도보 14분 (874m)", flex: 100 }],
+            steps: [
+              { stop: "세종시보건소 출발", dot: "walk", badges: [{ cls: "walk", txt: "도보 14분" }], sub: "대동초·삼일아파트 남측 골목길/충현로 방면 874m" },
+              { stop: "스튜디오드엘리(충현로 40) / 대산스튜디오(충현로 28)", dot: "end", badges: [], sub: "두 곳이 같은 도로변 옆 블록이라 영업 중인 곳 선택 가능" }
+            ],
+            tip: "스튜디오드엘리는 네이버 예약 가능(월·목 13시 오픈 유의), 바로 옆 대산스튜디오는 전화(044-863-1917)로 당일 오픈 확인 후 방문하세요.",
+            mapLegs: [{ from: "healthCenter", to: "studioEllie", type: "walk", label: "도보 14분 (874m)" }],
+            markers: ["healthCenter", "studioEllie", "daesanStudio"]
+          }
+        ]
+      },
+
+      "healthCenter->police": {
+        from: "healthCenter",
+        to: "police",
+        shortName: "경찰서",
+        banner: {
+          tone: "info",
+          html: "<strong>3구간: 세종시보건소 → 세종북부경찰서</strong><br>실제 버스로 갈아타도 환승·하차 후 9~14분을 걸어야 해 총 18~25분이 걸립니다. <strong>직접 도보(19분 · 1.2km)</strong> 또는 <strong>카카오T 택시(4,000원 · 3분)</strong>와 시간 차이가 거의 없습니다!"
+        },
+        options: [
+          {
+            id: "hp-walk",
+            tag: "추천 · 직접 도보",
+            tagClass: "walk",
+            duration: "19분",
+            meta: "1.2km · 횡단보도 5회 · 대기시간 0",
+            segments: [{ type: "walk", label: "도보 19분 (1.2km · 약 1,899걸음)", flex: 100 }],
+            steps: [
+              { stop: "세종시보건소 출발", dot: "walk", badges: [{ cls: "walk", txt: "도보 19분" }], sub: "남쪽 군청로 방면 직진 · 1.2km (1,899걸음)" },
+              { stop: "세종북부경찰서 민원실 도착", dot: "end", badges: [], sub: "조치원읍 군청로 36 · '분실+1종 적성검사 동시 신청 + 임시운전증명서'" }
+            ],
+            tip: "보건소 앞에서 버스를 기다리다 시간 보내는 것보다 천천히 걸어서 19분 만에 도착하는 편이 예측 가능하고 빠릅니다.",
+            mapLegs: [{ from: "healthCenter", to: "police", type: "walk", label: "도보 19분 (1.2km)" }],
+            markers: ["healthCenter", "police"]
+          },
+          {
+            id: "hp-1005-991",
+            tag: "무환승 · 1005 / 991번",
+            tagClass: "best",
+            duration: "19분",
+            meta: "승차 2분 · 자이아파트 하차 후 도보 14분",
+            segments: [
+              { type: "walk", label: "2분", flex: 12 },
+              { type: "express", label: "1005 / 991 (2분)", flex: 20 },
+              { type: "walk", label: "도보 14분", flex: 68 }
+            ],
+            steps: [
+              { stop: "세종시보건소(대동초) 승차", dot: "express", badges: [{ cls: "express", txt: "1005 (평일 55회)" }, { cls: "trunk", txt: "991 (평일 36회)" }], sub: "약 2분 이동 · 자이아파트 정류장 하차" },
+              { stop: "자이아파트 하차 → 경찰서 도보", dot: "walk", badges: [{ cls: "walk", txt: "도보 14분" }], sub: "동남쪽 군청로 방면 도보 14분 이동" },
+              { stop: "세종북부경찰서 민원실 도착", dot: "end", badges: [], sub: "점심시간(12:00~13:00) 피해서 방문 권장" }
+            ],
+            tip: "1005번과 991번 합산 평일 91회로 배차가 매우 잦습니다. 다만 하차 후에도 14분은 걸어야 합니다.",
+            mapLegs: [
+              { from: "healthCenter", to: "daedongStop", type: "walk", label: "도보 2분" },
+              { from: "daedongStop", to: "xiApt", type: "express", label: "1005 / 991" },
+              { from: "xiApt", to: "police", type: "walk", label: "도보 14분" }
+            ],
+            markers: ["healthCenter", "daedongStop", "xiApt", "police"]
+          },
+          {
+            id: "hp-minwalk",
+            tag: "최소도보 · 1005→801/601",
+            tagClass: "backup",
+            duration: "23분",
+            meta: "환승 1회 · 도보 11분 · 번암아파트 하차",
+            segments: [
+              { type: "walk", label: "4분", flex: 22 },
+              { type: "express", label: "1005", flex: 14 },
+              { type: "trunk", label: "801/601 (3분)", flex: 30 },
+              { type: "walk", label: "6분", flex: 34 }
+            ],
+            steps: [
+              { stop: "세종시보건소(대동초) → 1927아트센터", dot: "express", badges: [{ cls: "express", txt: "광역 1005 (평일 55회)" }], sub: "1정거장(1분) 이동 후 조치원1927아트센터 하차" },
+              { stop: "1927아트센터 → 번암아파트", dot: "trunk", badges: [{ cls: "trunk", txt: "601 (평일 73회)" }, { cls: "trunk", txt: "801" }], sub: "약 3분 이동 · 번암아파트 하차 후 도보 6분(신흥3리 11번 이용도 가능)" }
+            ],
+            tip: "걷는 거리를 10분 안쪽으로 줄이고 싶을 때 선택하세요.",
+            mapLegs: [
+              { from: "healthCenter", to: "daedongStop", type: "walk", label: "도보 4분" },
+              { from: "daedongStop", to: "artCenter", type: "express", label: "1005번" },
+              { from: "artCenter", to: "beonamApt", type: "trunk", label: "601 / 801" },
+              { from: "beonamApt", to: "police", type: "walk", label: "도보 6분" }
+            ],
+            markers: ["healthCenter", "daedongStop", "artCenter", "beonamApt", "police"]
+          },
+          {
+            id: "hp-taxi",
+            tag: "택시 백업",
+            tagClass: "taxi",
+            duration: "3~4분",
+            meta: "약 1.2km · 기본요금 4,000원 수준",
+            segments: [{ type: "taxi", label: "택시 약 3~4분 (기본요금 4,000원선)", flex: 100 }],
+            steps: [
+              { stop: "세종시보건소 정문 호출", dot: "taxi", badges: [{ cls: "taxi", txt: "카카오T / 일반택시" }], sub: "세종시 중형택시 기본요금 4,000원 (심야 외)" },
+              { stop: "세종북부경찰서 정문 하차", dot: "end", badges: [], sub: "11:40 전후 점심시간 직전에 서두를 때 강력 추천" }
+            ],
+            tip: "오전 11시 40분쯤 보건소가 끝나 점심시간(12:00~13:00) 전에 경찰서 접수를 마치고 싶다면 택시가 15분을 아껴줍니다.",
+            mapLegs: [{ from: "healthCenter", to: "police", type: "taxi", label: "택시 3~4분" }],
+            markers: ["healthCenter", "police"]
+          }
+        ]
+      },
+
+      "studioEllie->police": {
+        from: "studioEllie",
+        to: "police",
+        shortName: "경찰서",
+        banner: {
+          tone: "info",
+          html: "<strong>3구간: 죽림리 사진관 → 세종북부경찰서</strong><br>죽림리 정류장(도보 4분)에서 <strong>601번(평일 73회)·801번</strong>이 매우 자주 다닙니다. 걸어가도 <strong>15분(885m)</strong>입니다!"
+        },
+        options: [
+          {
+            id: "ep-bus",
+            tag: "최적 · 601 / 801번",
+            tagClass: "best",
+            duration: "12분",
+            meta: "승차 1~2분 · 도보 10분 · 번암아파트 하차",
+            segments: [
+              { type: "walk", label: "4분", flex: 33 },
+              { type: "trunk", label: "601/801 (2분)", flex: 20 },
+              { type: "walk", label: "6분", flex: 47 }
+            ],
+            steps: [
+              { stop: "죽림리 정류장 (사진관서 도보 4분)", dot: "trunk", badges: [{ cls: "trunk", txt: "601 (평일 73회)" }, { cls: "trunk", txt: "801" }, { cls: "branch", txt: "12" }], sub: "1~2분 이동 · 번암아파트 하차 (삼일아파트 마을 16·73·75·86도 가능)" },
+              { stop: "번암아파트 하차 → 도보 6분", dot: "walk", badges: [{ cls: "walk", txt: "도보 6분" }], sub: "군청로 방면 도보 6분 진입" },
+              { stop: "세종북부경찰서 민원실 도착", dot: "end", badges: [], sub: "조치원읍 군청로 36 · 신분증+사진 1매+신체검사서+실물카드 제출" }
+            ],
+            tip: "601번 배차(평일 73회)가 아주 촘촘합니다. 도보로 걸어도 15분(885m)밖에 안 걸립니다.",
+            mapLegs: [
+              { from: "studioEllie", to: "jukrimStop", type: "walk", label: "도보 4분" },
+              { from: "jukrimStop", to: "beonamApt", type: "trunk", label: "601 / 801" },
+              { from: "beonamApt", to: "police", type: "walk", label: "도보 6분" }
+            ],
+            markers: ["studioEllie", "jukrimStop", "beonamApt", "police"]
+          },
+          {
+            id: "ep-walk",
+            tag: "직접 도보",
+            tagClass: "walk",
+            duration: "15분",
+            meta: "885m · 횡단보도 4회 · 대기시간 0",
+            segments: [{ type: "walk", label: "도보 15분 (885m · 약 1,383걸음)", flex: 100 }],
+            steps: [
+              { stop: "충현로 사진관 출발 → 군청로 직진", dot: "walk", badges: [{ cls: "walk", txt: "도보 15분" }], sub: "885m · 횡단보도 4회" },
+              { stop: "세종북부경찰서 도착", dot: "end", badges: [], sub: "조치원읍 군청로 36" }
+            ],
+            tip: "버스 타나 걸어가나 3분 차이! 햇살 좋은 날엔 바로 걷는 게 속 편합니다.",
+            mapLegs: [{ from: "studioEllie", to: "police", type: "walk", label: "도보 15분 (885m)" }],
+            markers: ["studioEllie", "police"]
+          }
+        ]
+      },
+
+      "police->naepan": {
+        from: "police",
+        to: "naepan",
+        shortName: "내판역 귀가",
+        banner: {
+          tone: "info",
+          html: "<strong>4구간(귀갓길): 세종북부경찰서 → 내판역 경부선</strong><br>도보 7분 거리의 <strong>번암아파트 정류장</strong>으로 나오면 <strong>601번(평일 73회)</strong>과 마을버스들이 조치원버스터미널·조치원역으로 바로 데려다줍니다."
+        },
+        options: [
+          {
+            id: "pn-best",
+            tag: "최적 · 601→340번",
+            tagClass: "best",
+            duration: "31분",
+            meta: "환승 1회 · 도보 9분 · 무료환승",
+            segments: [
+              { type: "walk", label: "7분", flex: 25 },
+              { type: "trunk", label: "601 (7분)", flex: 28 },
+              { type: "trunk", label: "340 (12분)", flex: 40 },
+              { type: "walk", label: "1분", flex: 7 }
+            ],
+            steps: [
+              { stop: "세종북부경찰서 → 번암아파트 정류장", dot: "walk", badges: [{ cls: "walk", txt: "도보 7분" }], sub: "번암주공아파트 앞 큰길 정류장으로 이동" },
+              { stop: "번암아파트 → 조치원버스터미널", dot: "trunk", badges: [{ cls: "trunk", txt: "간선 601 (평일 73회)" }], sub: "약 7분 이동 · 조치원버스터미널 하차 (도보 1분 환승)" },
+              { stop: "조치원버스터미널 → 내판역", dot: "trunk", badges: [{ cls: "trunk", txt: "간선 340 (평일 18회)" }], sub: "약 12분 이동 · 내판역 하차 (300/18번도 터미널/역 경유)" }
+            ],
+            tip: "601번으로 조치원역에 내렸거나 340번 배차까지 오래 남았다면, 조치원역에서 18번(평일 40회)·300번(평일 24회)으로 갈아타세요!",
+            mapLegs: [
+              { from: "police", to: "beonamApt", type: "walk", label: "도보 7분" },
+              { from: "beonamApt", to: "jochiwonTerm", type: "trunk", label: "601번" },
+              { from: "jochiwonTerm", to: "naepan", type: "trunk", label: "340번" }
+            ],
+            markers: ["police", "beonamApt", "jochiwonTerm", "naepan"]
+          },
+          {
+            id: "pn-fast",
+            tag: "최소시간 · 마을→300/18",
+            tagClass: "backup",
+            duration: "28분",
+            meta: "번암아파트→조치원역→내판역",
+            segments: [
+              { type: "walk", label: "7분", flex: 26 },
+              { type: "village", label: "16·17·86 (5분)", flex: 22 },
+              { type: "branch", label: "300/18 (14분)", flex: 46 },
+              { type: "walk", label: "1분", flex: 6 }
+            ],
+            steps: [
+              { stop: "번암아파트 → 조치원역", dot: "village", badges: [{ cls: "village", txt: "마을 16·17·86·75" }], sub: "약 5분 이동 · 조치원역 하차 (시간 맞으면 최단)" },
+              { stop: "조치원역 → 내판역", dot: "branch", badges: [{ cls: "branch", txt: "지선 18 (평일 40회)" }, { cls: "branch", txt: "지선 300 (평일 24회)" }], sub: "약 14~15분 이동 · 내판역 정류장 도착" }
+            ],
+            tip: "18번(40회)·300번(24회) 합산 배차가 340번보다 잦아 조치원역 쪽 연결이 수월합니다.",
+            mapLegs: [
+              { from: "police", to: "beonamApt", type: "walk", label: "도보 7분" },
+              { from: "beonamApt", to: "jochiwonSt", type: "village", label: "16·17·86" },
+              { from: "jochiwonSt", to: "naepan", type: "branch", label: "300 / 18" }
+            ],
+            markers: ["police", "beonamApt", "jochiwonSt", "naepan"]
+          },
+          {
+            id: "pn-late",
+            tag: "야간 막차 주의",
+            tagClass: "walk",
+            duration: "45~49분",
+            meta: "밤 22시 이후 시내버스 종료 시",
+            segments: [
+              { type: "walk", label: "조치원역 도보 31분", flex: 68 },
+              { type: "branch", label: "300/18 (14분)", flex: 32 }
+            ],
+            steps: [
+              { stop: "조치원역까지 도보 (또는 택시 4,000원)", dot: "walk", badges: [{ cls: "walk", txt: "도보 31분" }], sub: "평일 일과시간(18시 이전)에는 601번·마을버스가 정상 운행합니다" },
+              { stop: "조치원역 → 내판역", dot: "branch", badges: [{ cls: "branch", txt: "300 / 18" }], sub: "막차 시간 확인 필수" }
+            ],
+            tip: "낮 시간대 경찰서 마감(18:00) 전에는 위 1·2번 버스 노선을 정상 이용할 수 있습니다.",
+            mapLegs: [
+              { from: "police", to: "jochiwonSt", type: "walk", label: "도보 31분 / 택시" },
+              { from: "jochiwonSt", to: "naepan", type: "branch", label: "300 / 18" }
+            ],
+            markers: ["police", "jochiwonSt", "naepan"]
+          }
+        ]
+      },
+
+      "police->jochiwonSt": {
+        from: "police",
+        to: "jochiwonSt",
+        shortName: "조치원역 복귀",
+        banner: {
+          tone: "info",
+          html: "<strong>4구간: 세종북부경찰서 → 조치원역 귀가</strong><br>번암아파트 정류장(도보 7분)에서 <strong>601번(평일 73회) · 801번 · 16·17·86번</strong>을 타면 5~7분 만에 조치원역에 도착합니다."
+        },
+        options: [
+          {
+            id: "pj-bus",
+            tag: "최적 · 601/801/마을",
+            tagClass: "best",
+            duration: "13분",
+            meta: "도보 7분 · 버스 5~7분",
+            segments: [
+              { type: "walk", label: "도보 7분", flex: 52 },
+              { type: "trunk", label: "601/801/16 (5분)", flex: 48 }
+            ],
+            steps: [
+              { stop: "세종북부경찰서 → 번암아파트 정류장", dot: "walk", badges: [{ cls: "walk", txt: "도보 7분" }], sub: "큰길 번암아파트 정류장 이동" },
+              { stop: "번암아파트 → 조치원역", dot: "trunk", badges: [{ cls: "trunk", txt: "601 (평일 73회)" }, { cls: "trunk", txt: "801" }, { cls: "village", txt: "16·17·86" }], sub: "5~7분 이동 · 조치원역 하차" }
+            ],
+            tip: "면허증은 1~2주 뒤 경찰서 재방문 수령 또는 접수 시 등기우편 신청(우편요금 별도)이 가능합니다.",
+            mapLegs: [
+              { from: "police", to: "beonamApt", type: "walk", label: "도보 7분" },
+              { from: "beonamApt", to: "jochiwonSt", type: "trunk", label: "601 / 801" }
+            ],
+            markers: ["police", "beonamApt", "jochiwonSt"]
+          }
+        ]
+      }
     };
 
-    const KAKAO_URLS = {
-      go: "https://map.kakao.com/?sName=" + encodeURIComponent("내판역") + "&eName=" + encodeURIComponent("청주운전면허시험장"),
-      back: "https://map.kakao.com/?sName=" + encodeURIComponent("청주운전면허시험장") + "&eName=" + encodeURIComponent("내판역")
+    // 플로우 정의 (출발지 x 순서)
+    const FLOW_DEFS = {
+      naepan: {
+        flowA: ["naepan->zoomImg", "zoomImg->healthCenter", "healthCenter->police", "police->naepan"],
+        flowB: ["naepan->studioEllie", "studioEllie->healthCenter", "healthCenter->police", "police->naepan"],
+        flowC: ["naepan->healthCenter", "healthCenter->studioEllie", "studioEllie->police", "police->naepan"]
+      },
+      jochiwon: {
+        flowA: ["jochiwonSt->zoomImg", "zoomImg->healthCenter", "healthCenter->police", "police->jochiwonSt"],
+        flowB: ["jochiwonSt->studioEllie", "studioEllie->healthCenter", "healthCenter->police", "police->jochiwonSt"],
+        flowC: ["jochiwonSt->healthCenter", "healthCenter->studioEllie", "studioEllie->police", "police->jochiwonSt"]
+      }
     };
 
-    const ROUTES = {
-      go: [
-        {
-          id: "go-best",
-          tag: "최적 추천",
-          tagClass: "best",
-          duration: "1시간 28분",
-          meta: "환승 2회 · 도보 6분 · 통합환승 적용",
-          segments: [
-            { type: "walk", label: "1분", flex: 4 },
-            { type: "branch", label: "300/18 (7분)", flex: 18 },
-            { type: "walk", label: "1분", flex: 4 },
-            { type: "trunk", label: "412 (34분)", flex: 40 },
-            { type: "walk", label: "1분", flex: 4 },
-            { type: "trunk", label: "211 (22분)", flex: 28 },
-            { type: "walk", label: "3분", flex: 6 }
-          ],
-          steps: [
-            { stop: "내판역 정류장", dot: "branch", badges: [{ cls: "branch", txt: "지선 300" }, { cls: "branch", txt: "지선 18" }], sub: "약 7분 이동 (18번 배차 20~35분 / 300번 40~60분) · 부강파출소 하차" },
-            { stop: "부강파출소 (도보 1분 환승)", dot: "trunk", badges: [{ cls: "trunk", txt: "간선 412" }], sub: "약 34분 이동 (평일 배차 ~49분) · 남이면 거쳐 청주 석교동 하차" },
-            { stop: "석교동 (도보 1분 환승)", dot: "trunk", badges: [{ cls: "trunk", txt: "간선 211" }], sub: "약 22분 이동 (배차 35~49분) · 청주운전면허시험장 정류장 하차" },
-            { stop: "청주운전면허시험장 도착", dot: "end", badges: [], sub: "하차 후 도보 3분 · 별관 1층(사진·신검) → 본관 민원실" }
-          ],
-          tip: "오송·조치원을 돌지 않고 부강으로 바로 넘어가 가장 빠릅니다! 단, 412번 배차가 약 49분이므로 출발 전 네이버지도에서 412번 도착시간을 먼저 확인하세요.",
-          mapLegs: [
-            { from: "naepan", to: "bugangPS", type: "branch", label: "300 / 18" },
-            { from: "bugangPS", to: "seokgyo", type: "trunk", label: "412" },
-            { from: "seokgyo", to: "namil", type: "trunk", label: "211" },
-            { from: "namil", to: "exam", type: "trunk", label: "211" }
-          ],
-          markers: ["naepan", "bugangPS", "seokgyo", "exam"]
-        },
-        {
-          id: "go-stable",
-          tag: "조치원·오송 경유",
-          tagClass: "backup",
-          duration: "1시간 55분",
-          meta: "환승 2회 · 도보 5분 · 412번 놓쳤을 때 추천",
-          segments: [
-            { type: "walk", label: "1분", flex: 4 },
-            { type: "branch", label: "300/18 (12분)", flex: 18 },
-            { type: "walk", label: "1분", flex: 4 },
-            { type: "express", label: "509급행 (50분)", flex: 48 },
-            { type: "trunk", label: "211/213 (19분)", flex: 24 },
-            { type: "walk", label: "3분", flex: 6 }
-          ],
-          steps: [
-            { stop: "내판역 정류장", dot: "branch", badges: [{ cls: "branch", txt: "지선 300" }, { cls: "branch", txt: "지선 18" }], sub: "조치원역 방향 약 12분 이동 (또는 340번)" },
-            { stop: "조치원역 (도보 1분 환승)", dot: "express", badges: [{ cls: "express", txt: "급행 509" }, { cls: "trunk", txt: "간선 502" }], sub: "오송역·청주도청 경유 약 50분 이동 (509번 배차 ~27분 / 502번 ~40분)" },
-            { stop: "영운동행정복지센터 (1245→1246)", dot: "trunk", badges: [{ cls: "trunk", txt: "간선 211" }, { cls: "branch", txt: "지선 213" }], sub: "시험장 정문 앞 정차는 211번(메인)·213번(일 5~6회)뿐입니다! (212·214·216은 미경유, 215는 도보 17분 주의)" },
-            { stop: "청주운전면허시험장 도착", dot: "end", badges: [], sub: "도보 3분 · 시험장 정문 진입" }
-          ],
-          tip: "412번을 놓쳤을 때 최고의 백업 경로입니다. 영운동에서 반드시 211번(또는 시간 맞으면 213번)을 타세요. 대기가 길면 여기서 택시로 갈아타는 것도 좋습니다.",
-          mapLegs: [
-            { from: "naepan", to: "jochiwon", type: "branch", label: "300 / 18" },
-            { from: "jochiwon", to: "osong", type: "express", label: "509" },
-            { from: "osong", to: "yeongun", type: "express", label: "509" },
-            { from: "yeongun", to: "namil", type: "trunk", label: "211 / 213" },
-            { from: "namil", to: "exam", type: "trunk", label: "211 / 213" }
-          ],
-          markers: ["naepan", "jochiwon", "osong", "yeongun", "exam"]
-        },
-        {
-          id: "go-minwalk",
-          tag: "최소 도보",
-          tagClass: "alt",
-          duration: "1시간 48분",
-          meta: "환승 2회 · 도보 5분 · 한국병원 정류장 동일승차",
-          segments: [
-            { type: "walk", label: "1분", flex: 4 },
-            { type: "trunk", label: "340 (11분)", flex: 15 },
-            { type: "walk", label: "1분", flex: 4 },
-            { type: "trunk", label: "502 (61분)", flex: 54 },
-            { type: "trunk", label: "211 (19분)", flex: 21 },
-            { type: "walk", label: "3분", flex: 6 }
-          ],
-          steps: [
-            { stop: "내판역 정류장", dot: "trunk", badges: [{ cls: "trunk", txt: "간선 340" }], sub: "약 11분 이동 (매시 30분대 배차, 약 60분 간격) · 서평리.중봉리 하차" },
-            { stop: "서평리.중봉리 (도보 1분)", dot: "trunk", badges: [{ cls: "trunk", txt: "간선 502" }], sub: "오송·청주도청 경유 약 61분 이동 · 한국병원 하차" },
-            { stop: "한국병원 (같은 정류장 환승)", dot: "trunk", badges: [{ cls: "trunk", txt: "간선 211" }], sub: "약 19분 이동 · 청주운전면허시험장 하차" },
-            { stop: "청주운전면허시험장 도착", dot: "end", badges: [], sub: "하차 후 도보 3분" }
-          ],
-          tip: "340번 시간이 딱 맞을 때 이용하면 한국병원에서 걸어 이동할 필요 없이 바로 211번으로 갈아탈 수 있어 편합니다.",
-          mapLegs: [
-            { from: "naepan", to: "seopyeong", type: "trunk", label: "340" },
-            { from: "seopyeong", to: "osong", type: "trunk", label: "502" },
-            { from: "osong", to: "koreaHosp", type: "trunk", label: "502" },
-            { from: "koreaHosp", to: "namil", type: "trunk", label: "211" },
-            { from: "namil", to: "exam", type: "trunk", label: "211" }
-          ],
-          markers: ["naepan", "seopyeong", "osong", "koreaHosp", "exam"]
-        }
-      ],
-      back: [
-        {
-          id: "back-best",
-          tag: "최적 귀가 (링크 기준)",
-          tagClass: "best",
-          duration: "1시간 29분",
-          meta: "환승 2회 · 도보 10분 · 통합환승 적용",
-          segments: [
-            { type: "walk", label: "3분", flex: 6 },
-            { type: "trunk", label: "211 (25분)", flex: 32 },
-            { type: "walk", label: "4분", flex: 8 },
-            { type: "trunk", label: "412 (37분)", flex: 44 },
-            { type: "walk", label: "2분", flex: 5 },
-            { type: "branch", label: "300/18 (6분)", flex: 12 }
-          ],
-          steps: [
-            { stop: "청주운전면허시험장 정류장", dot: "trunk", badges: [{ cls: "trunk", txt: "간선 211" }], sub: "도보 3분 이동 후 승차 · 약 25분 이동 · 육거리시장 하차" },
-            { stop: "육거리시장 (도보 4분 환승)", dot: "trunk", badges: [{ cls: "trunk", txt: "간선 412" }], sub: "약 37분 이동 · 부강역 하차" },
-            { stop: "부강역 (도보 2분 환승)", dot: "branch", badges: [{ cls: "branch", txt: "지선 300" }, { cls: "branch", txt: "지선 18" }], sub: "약 6분 이동 · 내판역 하차" },
-            { stop: "내판역 경부선 도착", dot: "end", badges: [], sub: "하차 후 도보 1분" }
-          ],
-          tip: "첨부하신 네이버 지도 링크의 1순위 최적 경로입니다. 시험장 앞 211번을 타고 육거리시장에서 412번으로 갈아타면 부강역을 거쳐 금방 도착합니다.",
-          mapLegs: [
-            { from: "exam", to: "namil", type: "trunk", label: "211" },
-            { from: "namil", to: "yukgeori", type: "trunk", label: "211" },
-            { from: "yukgeori", to: "bugangSt", type: "trunk", label: "412" },
-            { from: "bugangSt", to: "naepan", type: "branch", label: "300 / 18" }
-          ],
-          markers: ["exam", "yukgeori", "bugangSt", "naepan"]
-        },
-        {
-          id: "back-hyeondo",
-          tag: "현도면 우회 대안",
-          tagClass: "backup",
-          duration: "1시간 51분",
-          meta: "환승 2회 · 도보 10분 · 407번 + 300번",
-          segments: [
-            { type: "walk", label: "3분", flex: 6 },
-            { type: "trunk", label: "211 (23분)", flex: 28 },
-            { type: "walk", label: "4분", flex: 8 },
-            { type: "trunk", label: "407 (28분)", flex: 32 },
-            { type: "branch", label: "300 (23분)", flex: 26 }
-          ],
-          steps: [
-            { stop: "청주운전면허시험장", dot: "trunk", badges: [{ cls: "trunk", txt: "간선 211" }], sub: "약 23분 이동 · 육거리시장 하차" },
-            { stop: "육거리시장 (도보 4분 환승)", dot: "trunk", badges: [{ cls: "trunk", txt: "간선 407" }], sub: "약 28분 이동 · 현도면행정복지센터.선동리 하차" },
-            { stop: "현도면행정복지센터 (도보 2분)", dot: "branch", badges: [{ cls: "branch", txt: "지선 300" }], sub: "약 23분 이동 · 내판역 하차" },
-            { stop: "내판역 경부선 도착", dot: "end", badges: [], sub: "412번 배차가 멀 때 좋은 대체 노선" }
-          ],
-          tip: "육거리시장에서 412번이 막 떠났다면 407번(신탄진행)을 타고 현도면에서 300번으로 갈아타는 경로도 유효합니다.",
-          mapLegs: [
-            { from: "exam", to: "namil", type: "trunk", label: "211" },
-            { from: "namil", to: "yukgeori", type: "trunk", label: "211" },
-            { from: "yukgeori", to: "hyeondo", type: "trunk", label: "407" },
-            { from: "hyeondo", to: "naepan", type: "branch", label: "300" }
-          ],
-          markers: ["exam", "yukgeori", "hyeondo", "naepan"]
-        },
-        {
-          id: "back-jochiwon",
-          tag: "최소도보 · 조치원 경유",
-          tagClass: "alt",
-          duration: "1시간 44분",
-          meta: "환승 2회 · 영운동 + 509급행 경유",
-          segments: [
-            { type: "walk", label: "3분", flex: 6 },
-            { type: "trunk", label: "211/213 (20분)", flex: 26 },
-            { type: "express", label: "509급행 (48분)", flex: 48 },
-            { type: "trunk", label: "340/18 (15분)", flex: 20 }
-          ],
-          steps: [
-            { stop: "청주운전면허시험장", dot: "trunk", badges: [{ cls: "trunk", txt: "211" }, { cls: "branch", txt: "213" }], sub: "시험장 앞 정류장 정차 노선은 211번·213번뿐! 약 20분 이동" },
-            { stop: "영운동행정복지센터", dot: "express", badges: [{ cls: "express", txt: "급행 509" }, { cls: "trunk", txt: "간선 502" }], sub: "오송역 경유 약 48분 이동 · 조치원버스터미널 또는 조치원역 하차" },
-            { stop: "조치원역 / 버스터미널", dot: "branch", badges: [{ cls: "trunk", txt: "340" }, { cls: "branch", txt: "18" }], sub: "340번(터미널) 13분 또는 18번(역, 도보 1분) 17분 · 내판역 하차" },
-            { stop: "내판역 경부선 도착", dot: "end", badges: [], sub: "18번 이용 시 도보 환승 최소" }
-          ],
-          tip: "면허시험장 앞에서 211번 또는 213번을 타고 영운동행정복지센터까지 나와서 509/502번을 타는 조치원 경유 경로입니다.",
-          mapLegs: [
-            { from: "exam", to: "namil", type: "trunk", label: "211 / 213" },
-            { from: "namil", to: "yeongun", type: "trunk", label: "211 / 213" },
-            { from: "yeongun", to: "osong", type: "express", label: "509" },
-            { from: "osong", to: "jochiwon", type: "express", label: "509" },
-            { from: "jochiwon", to: "naepan", type: "branch", label: "18 / 340" }
-          ],
-          markers: ["exam", "yeongun", "osong", "jochiwon", "naepan"]
-        }
-      ]
-    };
+    // 전체 추천 코스 비교 카드
+    const FULL_COURSES = [
+      {
+        id: "course-a",
+        tag: "추천 · 오전 9시 빠른 루트",
+        tagClass: "best",
+        title: "플랜 A: 줌이미지(09:00) → 보건소 → 경찰서",
+        summary: "대기 최소화 · 오전 11시 30분 전 당일 접수 완료",
+        nodes: ["내판역", "줌이미지 (09:00)", "세종시보건소", "세종북부경찰서", "귀가"],
+        detail: "① 내판역 300/18번(15분) → ② 조치원역 앞 줌이미지 여권사진 2매(15분 인화) → ③ 1005/991번(2분) 보건소 신체검사(6,760원) → ④ 도보 19분(또는 1005/991번) 세종북부경찰서 접수+임시운전증명서 → ⑤ 번암아파트 601→340/300 귀가.",
+        points: ["naepan", "zoomImg", "healthCenter", "police"],
+        legs: [
+          { from: "naepan", to: "jochiwonSt", type: "branch", label: "300 / 18번" },
+          { from: "jochiwonSt", to: "zoomImg", type: "walk", label: "도보 3분" },
+          { from: "zoomImg", to: "healthCenter", type: "express", label: "1005 / 991번" },
+          { from: "healthCenter", to: "police", type: "walk", label: "도보 19분 / 1005" },
+          { from: "police", to: "naepan", type: "trunk", label: "601→340/300 귀가" }
+        ]
+      },
+      {
+        id: "course-b",
+        tag: "10시 이후 · 죽림리 생활권",
+        tagClass: "backup",
+        title: "플랜 B: 스튜디오드엘리/대산(10:00) → 보건소 → 경찰서",
+        summary: "보건소·경찰서 중간 위치 · 사진관 네이버예약 선호 시",
+        nodes: ["내판역", "드엘리/대산 (10:00)", "세종시보건소", "세종북부경찰서", "귀가"],
+        detail: "① 내판역 18→601/801번 죽림리 하차(28분) → ② 스튜디오드엘리(월·목 13시 오픈 주의) 또는 대산스튜디오 촬영 → ③ 도보 14분(874m) 보건소 신체검사 → ④ 도보 19분(또는 1005/991번) 경찰서 접수 → ⑤ 번암아파트 귀가.",
+        points: ["naepan", "studioEllie", "healthCenter", "police"],
+        legs: [
+          { from: "naepan", to: "jochiwonSt", type: "branch", label: "18번" },
+          { from: "jochiwonSt", to: "studioEllie", type: "trunk", label: "601 / 801번" },
+          { from: "studioEllie", to: "healthCenter", type: "walk", label: "도보 14분" },
+          { from: "healthCenter", to: "police", type: "walk", label: "도보 19분" },
+          { from: "police", to: "naepan", type: "trunk", label: "601→340/300 귀가" }
+        ]
+      },
+      {
+        id: "course-c",
+        tag: "요청 순서 · 사진 소지자",
+        tagClass: "taxi",
+        title: "플랜 C: 보건소 → 근처 사진관 → 경찰서",
+        summary: "사진 1매 미리 있을 때만 가능 (미소지 시 보건소 접수 불가)",
+        nodes: ["내판역", "세종시보건소", "드엘리/대산", "세종북부경찰서", "귀가"],
+        detail: "※ 보건소가 여권사진 1매를 요구합니다! 기존 여권사진이 1장뿐이어서 보건소에 먼저 내고 경찰서용을 찍어야 할 때 쓰세요. ① 내판역 300/18→1005(28분) 보건소 → ② 도보 14분 죽림리 사진관 → ③ 601/801번(12분) 또는 도보 15분 경찰서 → ④ 귀가.",
+        points: ["naepan", "healthCenter", "studioEllie", "police"],
+        legs: [
+          { from: "naepan", to: "daedongStop", type: "branch", label: "300/18→1005" },
+          { from: "daedongStop", to: "healthCenter", type: "walk", label: "도보 2분" },
+          { from: "healthCenter", to: "studioEllie", type: "walk", label: "도보 14분" },
+          { from: "studioEllie", to: "police", type: "trunk", label: "601/801 또는 도보 15분" },
+          { from: "police", to: "naepan", type: "trunk", label: "601→340/300 귀가" }
+        ]
+      },
+      {
+        id: "course-d",
+        tag: "초단축 · 건강검진 보유 시",
+        tagClass: "walk",
+        title: "플랜 D: 보건소 생략! 사진관(1매) → 경찰서 직행",
+        summary: "최근 2년 내 국가건강검진(시력 포함) 이력 보유자",
+        nodes: ["내판역", "사진관 (1매만)", "세종북부경찰서", "귀가"],
+        detail: "The건강보험 앱·건강iN에 최근 2년 내 공단 일반건강검진(양안 0.8/각 0.5 이상) 기록이 있다면 보건소에 갈 필요가 없습니다! 사진관에서 여권사진 1매만 찍고 바로 세종북부경찰서 민원실에서 '행정정보공동이용 동의'로 접수하세요.",
+        points: ["naepan", "studioEllie", "police"],
+        legs: [
+          { from: "naepan", to: "jochiwonSt", type: "branch", label: "18 / 300" },
+          { from: "jochiwonSt", to: "studioEllie", type: "trunk", label: "601 / 801" },
+          { from: "studioEllie", to: "police", type: "trunk", label: "601/801 (12분) or 도보 15분" },
+          { from: "police", to: "naepan", type: "trunk", label: "601→340/300 귀가" }
+        ]
+      }
+    ];
 
     const CHECKLIST_ITEMS = [
-      { id: "c1", title: "주민등록증 (필수)", sub: "면허증 분실 상태이므로 유효한 여권 또는 주민등록증 필수 지참" },
-      { id: "c2", title: "안경 또는 콘택트렌즈 착용·지참", sub: "1종 보통 시력기준: 교정시력 포함 양안 동시 0.8 이상, 각 눈 0.5 이상" },
-      { id: "c3", title: "교통카드 (하차 태그 필수)", sub: "세종 버스는 현금 불가 · 하차 후 1시간 내 세종↔청주 통합 무료환승 적용" },
-      { id: "c4", title: "신용·체크카드 + 예비 현금 2만 원", sub: "발급 수수료 카드 결제 가능 / 별관 즉석사진기·신체검사장 대비 현금 2만원 권장" },
-      { id: "c5", title: "11/24(화) 오전 08:30~09:00 내판역 출발", sub: "별관 신체검사·사진은 평일 12:00~13:00 점심 중단 → 오전 도착 추천" },
-      { id: "c6", title: "청주 별관 1층: 사진 → 신체검사(7,000원)", sub: "최근 2년 내 국가건강검진 기록이 있으면 신검 생략(본관 행정정보공동이용 동의)" },
-      { id: "c7", title: "청주 본관 민원실: '분실 + 1종 적성검사' 접수", sub: "수수료 1회만 납부 (일반 16,000원 / 모바일IC 21,000원) · 당일 새 면허증 즉시 수령" }
+      { id: "j1", title: "주민등록증 (또는 유효한 여권) 지참", sub: "면허증 분실 상태이므로 보건소·경찰서 모두 신분증 원본 필수 (모바일 건강보험증 불가)" },
+      { id: "j2", title: "안경 또는 콘택트렌즈 착용·지참", sub: "1종 보통 시력기준: 교정시력 포함 두 눈 동시 0.8 이상, 각 눈 0.5 이상" },
+      { id: "j3", title: "실물 신용·체크카드 + 교통카드 (하차 태그 필수)", sub: "세종 버스는 현금 불가(교통카드 1,400원, 하차 후 1시간 내 3회 무료환승) / 민원실 삼성페이 인식 오류 대비 실물카드 지참" },
+      { id: "j4", title: "최근 2년 내 국가건강검진 이력 먼저 조회", sub: "The건강보험 앱에 검진(시력) 기록 있으면 보건소 방문·6,760원 생략하고 사진 1매로 바로 경찰서!" },
+      { id: "j5", title: "사진관: 여권용 컬러사진(3.5×4.5cm) 2매 촬영", sub: "보건소 신체검사서 1매 + 경찰서 적성검사 신청서 1매 (총 2매 필요, 보건소 전 먼저 촬영)" },
+      { id: "j6", title: "세종시보건소: 운전면허 신체검사서 발급 (6,760원)", sub: "평일 09:00~11:30 / 13:00~17:30 · ※ 12.22 오후3시~, 12.23~24, 12.29~31 휴진 주의!" },
+      { id: "j7", title: "세종북부경찰서 민원실 접수 + 임시운전증명서 요청", sub: "'분실 + 1종 적성검사' 동시 신청(수수료 1회) · 1~2주 소요되므로 반드시 임시운전증명서 발급 요청" }
     ];
 
     // State
-    let currentDir = "go";
     let currentTab = "routes";
-    let selectedRouteId = ROUTES.go[0].id;
+    let currentOrigin = "naepan";   // 'naepan' | 'jochiwon'
+    let currentFlow = "flowA";      // 'flowA' | 'flowB' | 'flowC'
+    let currentLegIdx = 0;          // 0..3
+    let isReversed = false;
+    let selectedOptionId = null;
+    let selectedCourseId = "course-a";
     let mapLayerMode = "osm";
 
     // Initialize Leaflet Map
-    const map = L.map("map", { zoomControl: true }).setView([36.58, 127.44], 12);
+    const map = L.map("map", { zoomControl: true }).setView([36.594, 127.298], 14);
     const osmLayer = L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
       maxZoom: 19,
       attribution: "&copy; OpenStreetMap"
@@ -866,95 +1756,198 @@
     const routeLayerGroup = L.layerGroup().addTo(map);
 
     function colorForType(type) {
-      if (type === "branch") return "#2eb84a";
-      if (type === "express") return "#e54343";
-      return "#2b75ec";
+      if (type === "village") return "#4d7c0f";
+      if (type === "branch") return "#15803d";
+      if (type === "express") return "#c92a2a";
+      if (type === "walk") return "#525866";
+      if (type === "taxi") return "#b45309";
+      return "#1d4ed8";
     }
 
-    function drawRouteOnMap(route) {
+    function getActiveLeg() {
+      const key = FLOW_DEFS[currentOrigin][currentFlow][currentLegIdx];
+      return LEGS[key];
+    }
+
+    function buildNaverUrl(fromKey, toKey, mode) {
+      const f = PTS[fromKey];
+      const t = PTS[toKey];
+      if (!f?.poi || !t?.poi) return "#";
+      return `https://map.naver.com/p/directions/${f.poi}/${t.poi}/-/${mode}`;
+    }
+
+    function buildKakaoUrl(fromKey, toKey) {
+      const f = PTS[fromKey];
+      const t = PTS[toKey];
+      const q1 = f.name.replace(/ \(.*\)/, "");
+      const q2 = t.name.replace(/ \(.*\)/, "");
+      return `https://map.kakao.com/?sName=${encodeURIComponent(q1)}&eName=${encodeURIComponent(q2)}`;
+    }
+
+    function renderLegStepper() {
+      const keys = FLOW_DEFS[currentOrigin][currentFlow];
+      const stepper = document.getElementById("legStepper");
+      stepper.innerHTML = keys.map((k, idx) => {
+        const leg = LEGS[k];
+        const activeCls = idx === currentLegIdx ? "active" : "";
+        return `
+          <button type="button" class="leg-btn ${activeCls}" data-leg-idx="${idx}">
+            <span class="lb-num">${idx + 1}구간</span>
+            <span class="lb-name">${leg.shortName}</span>
+          </button>
+        `;
+      }).join("");
+
+      stepper.querySelectorAll(".leg-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          currentLegIdx = Number(btn.getAttribute("data-leg-idx"));
+          isReversed = false;
+          selectedOptionId = null;
+          renderRoutesTab();
+        });
+      });
+    }
+
+    function updateODBox() {
+      const leg = getActiveLeg();
+      const fromKey = isReversed ? leg.to : leg.from;
+      const toKey = isReversed ? leg.from : leg.to;
+      document.getElementById("startLabel").textContent = PTS[fromKey].name;
+      document.getElementById("endLabel").textContent = PTS[toKey].name;
+      document.getElementById("naverLink").href = buildNaverUrl(fromKey, toKey, "transit");
+      document.getElementById("naverWalkLink").href = buildNaverUrl(fromKey, toKey, "walk");
+      document.getElementById("kakaoLink").href = buildKakaoUrl(fromKey, toKey);
+    }
+
+    function drawContextPins(activeKeys) {
+      const coreHubs = ["healthCenter", "studioEllie", "zoomImg", "police"];
+      coreHubs.forEach((k) => {
+        if (activeKeys.includes(k)) return;
+        const pt = PTS[k];
+        const icon = L.divIcon({
+          className: "",
+          html: `<div class="poi-marker ghost">${pt.short}</div>`,
+          iconSize: null,
+          iconAnchor: [35, 11]
+        });
+        L.marker([pt.lat, pt.lng], { icon }).addTo(routeLayerGroup)
+          .bindPopup(`<strong>${pt.name}</strong><br><span style="font-size:12px;color:#555">${pt.desc}</span>`);
+      });
+    }
+
+    function drawLegOnMap(opt, leg) {
       routeLayerGroup.clearLayers();
       const bounds = [];
 
-      route.mapLegs.forEach((leg) => {
-        const p1 = PTS[leg.from];
-        const p2 = PTS[leg.to];
+      drawContextPins(opt.markers);
+
+      opt.mapLegs.forEach((seg) => {
+        const p1 = PTS[seg.from];
+        const p2 = PTS[seg.to];
         const latlngs = [[p1.lat, p1.lng], [p2.lat, p2.lng]];
         bounds.push([p1.lat, p1.lng], [p2.lat, p2.lng]);
 
-        // White casing for visibility on satellite & map
         L.polyline(latlngs, { color: "#ffffff", weight: 8, opacity: 0.9 }).addTo(routeLayerGroup);
-        const line = L.polyline(latlngs, {
-          color: colorForType(leg.type),
+        L.polyline(latlngs, {
+          color: colorForType(seg.type),
           weight: 5,
+          dashArray: seg.type === "walk" ? "6, 7" : null,
           opacity: 0.95
-        }).addTo(routeLayerGroup);
-        line.bindPopup(`<strong>${leg.label}</strong><br>${p1.name} → ${p2.name}`);
+        }).addTo(routeLayerGroup).bindPopup(`<strong>${seg.label}</strong><br>${p1.short} → ${p2.short}`);
       });
 
-      route.markers.forEach((key, idx) => {
+      opt.markers.forEach((key, idx) => {
         const pt = PTS[key];
         const isFirst = idx === 0;
-        const isLast = idx === route.markers.length - 1;
+        const isLast = idx === opt.markers.length - 1;
         let cls = "poi-marker";
-        let prefix = "환승";
+        let prefix = "경유";
         if (isFirst) { cls += " start"; prefix = "출발"; }
         else if (isLast) { cls += " end"; prefix = "도착"; }
 
         const icon = L.divIcon({
           className: "",
-          html: `<div class="${cls}"><span>${prefix}</span><span>${pt.name}</span></div>`,
+          html: `<div class="${cls}"><span>${prefix}</span><span>${pt.short}</span></div>`,
           iconSize: null,
-          iconAnchor: [45, 14]
+          iconAnchor: [42, 13]
         });
-
-        const marker = L.marker([pt.lat, pt.lng], { icon }).addTo(routeLayerGroup);
-        marker.bindPopup(`<strong>${pt.name}</strong><br><span style="font-size:12px;color:#555">${pt.desc}</span>`);
+        L.marker([pt.lat, pt.lng], { icon }).addTo(routeLayerGroup)
+          .bindPopup(`<strong>${pt.name}</strong><br><span style="font-size:12px;color:#555">${pt.desc}</span>`);
       });
 
       if (bounds.length) {
-        map.fitBounds(bounds, { padding: [45, 45] });
+        map.fitBounds(bounds, { padding: [55, 55], maxZoom: 16 });
       }
 
       document.getElementById("mapSummary").innerHTML =
-        `<strong>${route.tag} (${route.duration})</strong><br>${route.meta}`;
+        `<strong>${PTS[leg.from].short} → ${PTS[leg.to].short} (${opt.duration})</strong><br>${opt.tag} · ${opt.meta}`;
     }
 
-    function updateODBox() {
-      const startEl = document.getElementById("startLabel");
-      const endEl = document.getElementById("endLabel");
-      const naverEl = document.getElementById("naverLink");
-      const kakaoEl = document.getElementById("kakaoLink");
+    function drawCourseOnMap(course) {
+      routeLayerGroup.clearLayers();
+      const bounds = [];
 
-      if (currentDir === "go") {
-        startEl.textContent = "내판역 경부선 (세종시 연동면)";
-        endEl.textContent = "한국도로교통공단 청주운전면허시험장";
-      } else {
-        startEl.textContent = "한국도로교통공단 청주운전면허시험장";
-        endEl.textContent = "내판역 경부선 (세종시 연동면)";
+      course.legs.forEach((seg) => {
+        const p1 = PTS[seg.from];
+        const p2 = PTS[seg.to];
+        const latlngs = [[p1.lat, p1.lng], [p2.lat, p2.lng]];
+        bounds.push([p1.lat, p1.lng], [p2.lat, p2.lng]);
+
+        L.polyline(latlngs, { color: "#ffffff", weight: 7, opacity: 0.9 }).addTo(routeLayerGroup);
+        L.polyline(latlngs, {
+          color: colorForType(seg.type),
+          weight: 4.5,
+          dashArray: seg.type === "walk" ? "6, 7" : null,
+          opacity: 0.95
+        }).addTo(routeLayerGroup).bindPopup(`<strong>${seg.label}</strong><br>${p1.short} → ${p2.short}`);
+      });
+
+      course.points.forEach((key, idx) => {
+        const pt = PTS[key];
+        const cls = idx === 0 ? "poi-marker start" : (idx === course.points.length - 1 ? "poi-marker end" : "poi-marker hub");
+        const icon = L.divIcon({
+          className: "",
+          html: `<div class="${cls}"><span>${idx + 1}</span><span>${pt.short}</span></div>`,
+          iconSize: null,
+          iconAnchor: [40, 13]
+        });
+        L.marker([pt.lat, pt.lng], { icon }).addTo(routeLayerGroup)
+          .bindPopup(`<strong>${idx + 1}. ${pt.name}</strong><br><span style="font-size:12px;color:#555">${pt.desc}</span>`);
+      });
+
+      if (bounds.length) {
+        map.fitBounds(bounds, { padding: [50, 50], maxZoom: 15 });
       }
-      naverEl.href = NAVER_URLS[currentDir];
-      kakaoEl.href = KAKAO_URLS[currentDir];
+
+      document.getElementById("mapSummary").innerHTML =
+        `<strong>${course.title}</strong><br>${course.summary}`;
     }
 
     function renderRoutesTab() {
-      const list = ROUTES[currentDir];
-      if (!list.some((r) => r.id === selectedRouteId)) {
-        selectedRouteId = list[0].id;
+      renderLegStepper();
+      updateODBox();
+
+      const leg = getActiveLeg();
+      const opts = leg.options;
+      if (!opts.some((o) => o.id === selectedOptionId)) {
+        selectedOptionId = opts[0].id;
       }
-      const activeRoute = list.find((r) => r.id === selectedRouteId) || list[0];
-      drawRouteOnMap(activeRoute);
+      const activeOpt = opts.find((o) => o.id === selectedOptionId) || opts[0];
+      drawLegOnMap(activeOpt, leg);
 
-      const bannerHtml = currentDir === "go"
-        ? `<div class="info-banner"><strong>화요일(11/24) 오전 08:30~09:00 출발 추천!</strong><br>별관 <strong>신체검사·사진은 12:00~13:00 점심 중단</strong>입니다. 출발 전 네이버지도 버튼으로 <strong>412번(배차 ~49분)</strong> 실시간 도착을 먼저 확인하세요.</div>`
-        : `<div class="info-banner"><strong>귀갓길 (첨부 링크 기준)</strong><br>면허시험장 앞 정류장에서 <strong>211번</strong>(또는 213번)을 타고 시내로 나온 뒤 부강·조치원 방면으로 환승합니다.</div>`;
+      const reverseNotice = isReversed
+        ? `<div class="info-banner info"><strong>방향 뒤집힘(역방향 조회 중):</strong> 상단 네이버/카카오 지도 버튼을 누르면 <strong>${PTS[leg.to].short} → ${PTS[leg.from].short}</strong> 실시간 경로가 열립니다. 아래 카드는 정방향 기준 안내입니다.</div>`
+        : "";
 
-      const cardsHtml = list.map((r) => {
-        const isActive = r.id === selectedRouteId;
-        const barHtml = r.segments.map((s) =>
+      const bannerHtml = `<div class="info-banner ${leg.banner.tone}">${leg.banner.html}</div>`;
+
+      const cardsHtml = opts.map((o) => {
+        const isActive = o.id === selectedOptionId;
+        const barHtml = o.segments.map((s) =>
           `<div class="seg-piece seg-${s.type}" style="flex:${s.flex}" title="${s.label}">${s.label}</div>`
         ).join("");
 
-        const stepsHtml = r.steps.map((st) => {
+        const stepsHtml = o.steps.map((st) => {
           const badges = st.badges.map((b) => `<span class="bus-pill ${b.cls}">${b.txt}</span>`).join("");
           return `
             <div class="step-item">
@@ -966,37 +1959,79 @@
         }).join("");
 
         return `
-          <div class="route-card ${isActive ? "active" : ""}" data-route-id="${r.id}">
+          <div class="route-card ${isActive ? "active" : ""}" data-opt-id="${o.id}">
             <div class="route-top">
-              <div>
-                <div class="route-badge-group">
-                  <span class="rank-tag ${r.tagClass}">${r.tag}</span>
-                  <span class="route-meta">${r.meta}</span>
-                </div>
+              <div class="route-badge-group">
+                <span class="rank-tag ${o.tagClass}">${o.tag}</span>
+                <span class="route-meta">${o.meta}</span>
               </div>
-              <div class="route-duration">${r.duration}</div>
+              <div class="route-duration">${o.duration}</div>
             </div>
             <div class="seg-bar">${barHtml}</div>
             <div class="step-list">${stepsHtml}</div>
-            <div class="route-tip">💡 ${r.tip}</div>
+            <div class="route-tip">💡 ${o.tip}</div>
           </div>
         `;
       }).join("");
 
       const body = document.getElementById("panelBody");
-      body.innerHTML = bannerHtml + cardsHtml;
+      body.innerHTML = reverseNotice + bannerHtml + cardsHtml;
 
       body.querySelectorAll(".route-card").forEach((el) => {
         el.addEventListener("click", () => {
-          selectedRouteId = el.getAttribute("data-route-id");
+          selectedOptionId = el.getAttribute("data-opt-id");
           renderRoutesTab();
+        });
+      });
+    }
+
+    function renderOverviewTab() {
+      const activeCourse = FULL_COURSES.find((c) => c.id === selectedCourseId) || FULL_COURSES[0];
+      drawCourseOnMap(activeCourse);
+
+      const cardsHtml = FULL_COURSES.map((c) => {
+        const activeCls = c.id === selectedCourseId ? "active" : "";
+        const chainHtml = c.nodes.map((n, i) =>
+          `<span class="chain-node">${n}</span>` + (i < c.nodes.length - 1 ? `<span class="chain-arrow">→</span>` : "")
+        ).join("");
+        return `
+          <div class="course-card ${activeCls}" data-course-id="${c.id}">
+            <div class="route-badge-group" style="margin-bottom:6px;">
+              <span class="rank-tag ${c.tagClass}">${c.tag}</span>
+            </div>
+            <div style="font-size:14px;font-weight:800;margin-bottom:4px;">${c.title}</div>
+            <div style="font-size:12px;color:var(--naver-blue);font-weight:700;">${c.summary}</div>
+            <div class="course-chain">${chainHtml}</div>
+            <div style="font-size:12px;color:var(--text-sub);line-height:1.55;">${c.detail}</div>
+          </div>
+        `;
+      }).join("");
+
+      const compareHtml = `
+        <div class="guide-section">
+          <div class="guide-title"><span>⚖️ 조치원 코스 vs 기존 청주시험장 차이</span></div>
+          <div style="font-size:12px;line-height:1.6;color:#333;">
+            <div>• <strong>이동 피로도:</strong> 조치원은 편도 20~30분대로 청주(1시간 30분~2시간)보다 압도적으로 가깝습니다.</div>
+            <div>• <strong>신체검사 비용:</strong> 조치원 세종시보건소 <strong>6,760원</strong> (청주 별관 7,000원보다 저렴!).</div>
+            <div>• <strong>수령 방식 주의:</strong> 청주는 당일 새 면허증 즉시 발급이지만, <strong>세종북부경찰서는 약 1~2주 소요</strong>되므로 접수 창구에서 <strong>'임시운전증명서'</strong>를 꼭 받으셔야 당일 운전이 가능합니다.</div>
+          </div>
+        </div>
+      `;
+
+      const body = document.getElementById("panelBody");
+      body.innerHTML = cardsHtml + compareHtml;
+
+      body.querySelectorAll(".course-card").forEach((el) => {
+        el.addEventListener("click", () => {
+          selectedCourseId = el.getAttribute("data-course-id");
+          renderOverviewTab();
         });
       });
     }
 
     function loadCheckedMap() {
       try {
-        return JSON.parse(localStorage.getItem("cheongju_license_checks_v1") || "{}");
+        return JSON.parse(localStorage.getItem("jochiwon_license_checks_v1") || "{}");
       } catch {
         return {};
       }
@@ -1004,7 +2039,7 @@
 
     function saveCheckedMap(mapObj) {
       try {
-        localStorage.setItem("cheongju_license_checks_v1", JSON.stringify(mapObj));
+        localStorage.setItem("jochiwon_license_checks_v1", JSON.stringify(mapObj));
       } catch {}
     }
 
@@ -1027,6 +2062,15 @@
 
       const body = document.getElementById("panelBody");
       body.innerHTML = `
+        <div class="info-banner danger">
+          <strong>🚨 2026년 12월 세종시보건소(조치원읍) 제증명 중단 공지</strong><br>
+          진료의사 부재로 아래 일시에는 <strong>운전면허 신체·적성검사가 중단</strong>됩니다.<br>
+          • <strong>12.22(화) 오후 3시~6시</strong> (오전 9시~오후 3시는 가능)<br>
+          • <strong>12.23(수) ~ 12.24(목)</strong> 종일 중단<br>
+          • <strong>12.29(화) ~ 12.31(목)</strong> 종일 중단<br>
+          <span style="font-size:11px;">(※ 12.15~22 오후 3시 전 또는 12.28(월)은 정상 · 방문 전 044-301-2833 확인 권장)</span>
+        </div>
+
         <div class="guide-section">
           <div class="guide-title">
             <span>✅ 출발 전 · 현장 체크리스트</span>
@@ -1036,37 +2080,60 @@
         </div>
 
         <div class="guide-section">
-          <div class="guide-title"><span>💳 1종 보통 적성검사(분실 동시) 비용</span></div>
+          <div class="guide-title"><span>💳 수수료 · 교통비 총정리 (카드 가능)</span></div>
           <div class="fee-grid">
             <div class="fee-box">
-              <div class="lbl">일반 면허증 (국문/영문)</div>
+              <div class="lbl">보건소 신체검사 (즉시)</div>
+              <div class="val">6,760원 <span style="font-size:10.5px;font-weight:500;color:#666">(26.1.1~)</span></div>
+            </div>
+            <div class="fee-box">
+              <div class="lbl">경찰서 일반 (국/영문)</div>
               <div class="val">16,000원</div>
             </div>
             <div class="fee-box">
-              <div class="lbl">모바일 IC (국문/영문)</div>
+              <div class="lbl">경찰서 모바일 IC</div>
               <div class="val">21,000원</div>
             </div>
             <div class="fee-box">
-              <div class="lbl">별관 신체검사장</div>
-              <div class="val">7,000원 <span style="font-size:11px;font-weight:500;color:#666">(2년내 검진시 0원)</span></div>
-            </div>
-            <div class="fee-box">
-              <div class="lbl">별관 즉석사진</div>
-              <div class="val">약 10,000원</div>
+              <div class="lbl">세종 버스 / 택시 기본</div>
+              <div class="val">1,400원 / 4,000원</div>
             </div>
           </div>
-          <div class="route-tip" style="margin-top:10px;">
-            분실 상태에서도 <strong>재발급 수수료를 이중으로 내지 않고</strong> 적성검사 수수료 1회만 납부하면 당일 바로 새 면허증이 발급됩니다. (카드 결제 가능 / 예비 현금 2만 원 지참 권장)
+          <div class="route-tip" style="margin-top:9px;">
+            • <strong>분실+적성검사 동시 신청:</strong> 경찰서 수수료를 이중 부과하지 않고 1회만 납부합니다.<br>
+            • <strong>결제 팁:</strong> 보건소·경찰서 모두 신용·체크카드 가능하나 모바일페이 인식 오류 대비 <strong>실물 카드</strong> 지참 권장(등기우편 수령 시 우편료 별도 확인).<br>
+            • <strong>버스 주의:</strong> 세종시 모든 버스는 <strong>현금 불가</strong>이며, 승·하차 모두 태그해야 1시간 내 3회 무료환승이 적용됩니다.
           </div>
         </div>
 
         <div class="guide-section">
-          <div class="guide-title"><span>🏛️ 청주운전면허시험장 핵심 정보</span></div>
-          <div style="font-size:12.5px; line-height:1.65; color:#333;">
-            <div><strong>주소:</strong> 충북 청주시 상당구 가덕면 교육원로 131-20</div>
-            <div><strong>운영:</strong> 평일 09:00 ~ 18:00 (토·일·공휴일 휴무)</div>
-            <div><strong>주의:</strong> <span style="color:#d93025;font-weight:700;">별관 신체검사·사진은 12:00~13:00 점심 중단</span></div>
-            <div><strong>문의:</strong> 1577-1120 (도로교통공단 고객센터)</div>
+          <div class="guide-title"><span>📍 조치원 방문처별 시간 · 연락처</span></div>
+          <div class="place-table">
+            <div class="place-row">
+              <strong>줌이미지 사진관</strong><span class="place-tag">09:00 오픈 · 역 앞</span><br>
+              조치원읍 새내로 117 · ☎ 044-868-5150<br>
+              여권규격 15분 내 즉시 인화 · 휠체어 출입 가능
+            </div>
+            <div class="place-row">
+              <strong>스튜디오드엘리</strong><span class="place-tag">죽림리 · 네이버예약</span><br>
+              조치원읍 충현로 40, 5층 · ☎ 0507-1407-0630<br>
+              화수금토 10:00~18:00 / 월목 13:00~20:00 / 일 휴무
+            </div>
+            <div class="place-row">
+              <strong>대산스튜디오</strong><span class="place-tag">죽림리 · 1층</span><br>
+              조치원읍 충현로 28 대산빌딩 102호 · ☎ 044-863-1917<br>
+              10:00 오픈 (방문 전 당일 영업 여부 전화 확인 권장)
+            </div>
+            <div class="place-row">
+              <strong>세종특별자치시보건소</strong><span class="place-tag">6,760원 · 즉시발급</span><br>
+              조치원읍 대첩로 32 · 진료팀 ☎ 044-301-2833, 2836<br>
+              평일 09:00~11:30 / 13:00~17:30 (점심 12~13시 · 17:30 전 방문)
+            </div>
+            <div class="place-row">
+              <strong>세종북부경찰서 민원실</strong><span class="place-tag">조치원 경찰서</span><br>
+              조치원읍 군청로 36 · 면허담당 ☎ 044-330-0325<br>
+              평일 09:00~18:00 (점심 12~13시 제외 · 조치원지구대 아님!)
+            </div>
           </div>
         </div>
       `;
@@ -1081,20 +2148,51 @@
       });
     }
 
+    function switchTab(tabName) {
+      currentTab = tabName;
+      document.querySelectorAll(".top-tab").forEach((b) => {
+        b.classList.toggle("active", b.getAttribute("data-tab") === tabName);
+      });
+      document.getElementById("routeControls").style.display = tabName === "routes" ? "block" : "none";
+      if (tabName === "routes") renderRoutesTab();
+      else if (tabName === "overview") renderOverviewTab();
+      else renderChecklistTab();
+    }
+
     // Event bindings
     document.querySelectorAll(".top-tab").forEach((btn) => {
+      btn.addEventListener("click", () => switchTab(btn.getAttribute("data-tab")));
+    });
+
+    document.getElementById("holidayJumpBtn").addEventListener("click", () => {
+      switchTab("checklist");
+    });
+
+    document.querySelectorAll(".origin-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
-        document.querySelectorAll(".top-tab").forEach((b) => b.classList.remove("active"));
+        document.querySelectorAll(".origin-btn").forEach((b) => b.classList.remove("active"));
         btn.classList.add("active");
-        currentTab = btn.getAttribute("data-tab");
-        document.getElementById("odContainer").style.display = currentTab === "routes" ? "block" : "none";
-        if (currentTab === "routes") renderRoutesTab();
-        else renderChecklistTab();
+        currentOrigin = btn.getAttribute("data-origin");
+        isReversed = false;
+        selectedOptionId = null;
+        renderRoutesTab();
+      });
+    });
+
+    document.querySelectorAll(".flow-pill").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".flow-pill").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentFlow = btn.getAttribute("data-flow");
+        currentLegIdx = 0;
+        isReversed = false;
+        selectedOptionId = null;
+        renderRoutesTab();
       });
     });
 
     document.getElementById("swapBtn").addEventListener("click", () => {
-      currentDir = currentDir === "go" ? "back" : "go";
+      isReversed = !isReversed;
       updateODBox();
       renderRoutesTab();
     });
@@ -1126,7 +2224,6 @@
     });
 
     // Init
-    updateODBox();
     renderRoutesTab();
   </script>
 </body>
