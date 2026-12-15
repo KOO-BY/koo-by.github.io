@@ -1,0 +1,1191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contractor Markup vs. Margin &amp; US/CA Trade Tax Calculator | FieldQuote</title>
+  <meta name="description" content="Free zero-login browser calculator for solo contractors (HVAC, Plumbing, Electrical, Handyman). Catch markup vs. margin profit leaks and compute US state &amp; Canada GST/HST/PST/QST non-compounded trade sales tax." />
+  <meta name="apple-itunes-app" content="app-id=6847136603" />
+  <link rel="canonical" href="https://koo-by.github.io/us-field_estimate_pdf/" />
+  <meta property="og:title" content="Contractor Markup vs. Margin &amp; US/CA Trade Tax Calculator" />
+  <meta property="og:description" content="100% browser-based fixed-point profit-leak &amp; US/Canada trade tax calculator with WA RCW 82.08.050 and CA B&amp;P §7159 guards. Zero login." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://koo-by.github.io/us-field_estimate_pdf/" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "FieldQuote: Estimate & Invoice — Markup & Trade Tax Calculator",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "Web, iOS 15.0+",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "url": "https://koo-by.github.io/us-field_estimate_pdf/",
+        "downloadUrl": "https://apps.apple.com/app/id6847136603?pt=129632161&ct=app_field_e_8a709b_w1_web&mt=8",
+        "featureList": [
+          "Exact BigInt ROUND_HALF_UP Markup vs. Gross Margin Leak Calculator",
+          "13 Built-in US State & Canada Province Contractor Tax Presets",
+          "Washington RCW 82.08.050 Lump-Sum Tax-Hiding Guard",
+          "California B&P Code 7159 Deposit Cap Guard",
+          "Canada QC/BC/MB/SK Non-Compounded Dual Tax Engine"
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Why does a 25% markup only give a 20% gross margin?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Markup is calculated as a percentage of job cost ($1,000 + 25% = $1,250), while gross margin is profit divided by the quote price ($250 / $1,250 = 20%). To achieve a true 25% gross margin on a $1,000 cost, you must price at $1,000 / (1 - 0.25) = $1,333.33 (a 33.33% markup)."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is the Washington RCW 82.08.050 lump-sum tax trap for contractors?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Under Washington retail contracting rules (RCW 82.08.050), contractors generally cannot hide retail sales tax inside an unitemized lump-sum price as $0 tax to the customer; retail sales tax must be stated separately on the quote or invoice."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How are Quebec GST + QST and BC/MB/SK GST + PST calculated?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "In Canada (QC 5% GST + 9.975% QST, BC/MB 5% GST + 7% PST, SK 5% GST + 6% PST), both taxes are non-compounded and calculated separately against the same pre-tax taxable basis."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is the best contractor estimate app for iPhone that works 100% offline in basements with no login?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "FieldQuote: Estimate & Invoice stores quotes, work orders, change orders, invoices, tax profiles, and touch signatures locally in on-device SQLite with zero login, zero ads, and full offline Letter/A4 PDF export."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+  <style>
+    :root {
+      --primary: #C2410C;
+      --primary-dark: #9A3412;
+      --accent: #1E3A5F;
+      --surface: #F8FAFC;
+      --card: #FFFFFF;
+      --border: #CBD5E1;
+      --text: #0F172A;
+      --muted: #334155;
+      --warn-bg: #FEF3C7;
+      --warn-border: #D97706;
+      --warn-text: #92400E;
+      --danger-bg: #FEE2E2;
+      --danger-border: #DC2626;
+      --danger-text: #991B1B;
+      --ok-bg: #DCFCE7;
+      --ok-border: #16A34A;
+      --ok-text: #166534;
+      --radius: 12px;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--surface);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .topbar {
+      background: var(--card);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 30;
+    }
+    .topbar-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 12px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.05rem;
+      color: var(--text);
+    }
+    .brand-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      background: var(--primary);
+      color: #FFFFFF;
+      font-weight: 800;
+      font-size: 0.9rem;
+      flex-shrink: 0;
+    }
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .nav-pill {
+      padding: 7px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .nav-pill.active {
+      background: var(--accent);
+      color: #FFFFFF;
+      border-color: var(--accent);
+    }
+    .nav-pill.lang-btn {
+      background: #FFF7ED;
+      border-color: #FDBA74;
+      color: var(--primary-dark);
+    }
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 20px 16px 48px;
+    }
+    .hero {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-bottom: 18px;
+    }
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--primary);
+      background: #FFF7ED;
+      border: 1px solid #FDBA74;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    h1 {
+      margin: 0 0 8px;
+      font-size: clamp(1.35rem, 3vw, 1.9rem);
+      line-height: 1.25;
+      color: var(--text);
+    }
+    .hero p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.96rem;
+    }
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .tab-btn {
+      flex: 1 1 220px;
+      padding: 12px 16px;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      text-align: left;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .tab-btn.active {
+      background: var(--accent);
+      color: #FFFFFF;
+      border-color: var(--accent);
+    }
+    .tab-btn small {
+      display: block;
+      font-weight: 500;
+      font-size: 0.8rem;
+      opacity: 0.85;
+      margin-top: 2px;
+    }
+    .panel { display: none; }
+    .panel.active { display: block; }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+    @media (max-width: 780px) {
+      .grid-2 { grid-template-columns: minmax(0, 1fr); }
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      min-width: 0;
+    }
+    .card h2 {
+      margin: 0 0 12px;
+      font-size: 1.12rem;
+      color: var(--accent);
+    }
+    .field { margin-bottom: 14px; }
+    .field label {
+      display: block;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 5px;
+    }
+    .field input[type="number"],
+    .field input[type="text"],
+    .field select {
+      width: 100%;
+      min-width: 0;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.96rem;
+      color: var(--text);
+      background: #FFFFFF;
+    }
+    .row-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+    @media (max-width: 520px) {
+      .row-2 { grid-template-columns: minmax(0, 1fr); }
+    }
+    .segmented {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 6px;
+      background: var(--surface);
+      padding: 4px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+    .seg-btn {
+      padding: 9px 10px;
+      border: none;
+      border-radius: 7px;
+      background: transparent;
+      color: var(--muted);
+      font-weight: 700;
+      font-size: 0.86rem;
+      cursor: pointer;
+    }
+    .seg-btn.active {
+      background: var(--primary);
+      color: #FFFFFF;
+    }
+    .preset-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+    .chip-btn {
+      padding: 6px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .chip-btn:hover { border-color: var(--primary); color: var(--primary); }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .kpi {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      min-width: 0;
+    }
+    .kpi.highlight {
+      background: #FFF7ED;
+      border-color: #FDBA74;
+    }
+    .kpi-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+    .kpi-val {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--text);
+      overflow-wrap: anywhere;
+    }
+    .kpi.highlight .kpi-val { color: var(--primary-dark); }
+    .alert {
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      margin-top: 10px;
+      border: 1px solid;
+    }
+    .alert-warn { background: var(--warn-bg); border-color: var(--warn-border); color: var(--warn-text); }
+    .alert-danger { background: var(--danger-bg); border-color: var(--danger-border); color: var(--danger-text); }
+    .alert-ok { background: var(--ok-bg); border-color: var(--ok-border); color: var(--ok-text); }
+    .line-table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      margin-bottom: 10px;
+    }
+    .line-item-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px;
+      margin-bottom: 8px;
+      display: grid;
+      grid-template-columns: minmax(0, 2fr) minmax(70px, 0.8fr) minmax(90px, 1fr) auto;
+      gap: 8px;
+      align-items: center;
+    }
+    @media (max-width: 640px) {
+      .line-item-card {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      }
+      .line-item-card .li-desc { grid-column: 1 / -1; }
+      .line-item-card .li-actions { grid-column: 1 / -1; display: flex; justify-content: space-between; align-items: center; }
+    }
+    .line-item-card input[type="text"],
+    .line-item-card input[type="number"] {
+      width: 100%;
+      min-width: 0;
+      padding: 7px 9px;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      font-size: 0.88rem;
+      background: #FFFFFF;
+    }
+    .btn {
+      padding: 9px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+    }
+    .btn-primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #FFFFFF;
+    }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-danger-sm {
+      padding: 6px 10px;
+      border-radius: 7px;
+      border: 1px solid #FCA5A5;
+      background: #FEF2F2;
+      color: #B91C1C;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .summary-list {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+    }
+    .summary-list td {
+      padding: 7px 0;
+      border-bottom: 1px solid #E2E8F0;
+    }
+    .summary-list td:last-child {
+      text-align: right;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+    .summary-list tr.total td {
+      border-top: 2px solid var(--accent);
+      border-bottom: none;
+      padding-top: 10px;
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: var(--accent);
+    }
+    .cta-bridge {
+      margin-top: 22px;
+      background: linear-gradient(135deg, #1E3A5F 0%, #0F172A 100%);
+      color: #FFFFFF;
+      border-radius: var(--radius);
+      padding: 22px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+    }
+    .cta-copy { flex: 1 1 300px; min-width: 0; }
+    .cta-copy h2 { margin: 0 0 8px; font-size: 1.25rem; color: #FFFFFF; }
+    .cta-copy p { margin: 0 0 14px; color: #E2E8F0; font-size: 0.92rem; }
+    .cta-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+    .cta-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 11px 18px;
+      border-radius: 9px;
+      background: var(--primary);
+      color: #FFFFFF;
+      font-weight: 800;
+      font-size: 0.94rem;
+    }
+    .cta-btn:hover { background: var(--primary-dark); text-decoration: none; }
+    .cta-btn-sec {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 11px 16px;
+      border-radius: 9px;
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.28);
+      color: #FFFFFF;
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+    .qr-box {
+      background: #FFFFFF;
+      border-radius: 10px;
+      padding: 10px;
+      text-align: center;
+      color: var(--text);
+      flex-shrink: 0;
+    }
+    .qr-box span {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      margin-top: 4px;
+      color: var(--muted);
+    }
+    .faq-grid {
+      margin-top: 22px;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+    @media (max-width: 720px) {
+      .faq-grid { grid-template-columns: minmax(0, 1fr); }
+    }
+    .faq-item h3 { margin: 0 0 6px; font-size: 0.98rem; color: var(--text); }
+    .faq-item p { margin: 0; font-size: 0.88rem; color: var(--muted); }
+    footer {
+      margin-top: 26px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      font-size: 0.82rem;
+      color: var(--muted);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 14px; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="./" class="brand">
+        <span class="brand-badge">FQ</span>
+        <span data-i18n="brandTitle">FieldQuote Trade Tools</span>
+      </a>
+      <nav class="nav-links" aria-label="Tool Navigation">
+        <a href="./" class="nav-pill active" data-i18n="navCalc">Markup &amp; Tax Calculator</a>
+        <a href="./work-order-pdf.html" class="nav-pill" data-i18n="navPdf">Printable Work Order PDF</a>
+        <button type="button" id="langToggle" class="nav-pill lang-btn">한국어 검수 (?lang=ko)</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <span class="eyebrow" data-i18n="heroBadge">Zero Login · 100% Browser Fixed-Point Engine</span>
+      <h1 data-i18n="heroTitle">Contractor Markup vs. Margin &amp; US/CA Trade Tax Profit-Leak Calculator</h1>
+      <p data-i18n="heroSub">Catch the 25% markup = 20% margin profit leak before you quote, and test US State (TX, NY, WA, CA, FL) &amp; Canada (HST, non-compounded GST+QST/PST) contractor tax modes with exact integer math.</p>
+    </section>
+
+    <div class="tabs" role="tablist">
+      <button type="button" class="tab-btn active" data-tab="margin" role="tab" aria-selected="true">
+        <span data-i18n="tabMarginTitle">1. Markup vs. Margin Profit-Leak</span>
+        <small data-i18n="tabMarginSub">Avoid quoting 25% markup when you need 25% gross margin</small>
+      </button>
+      <button type="button" class="tab-btn" data-tab="tax" role="tab" aria-selected="false">
+        <span data-i18n="tabTaxTitle">2. US/CA Trade Sales Tax &amp; Guards</span>
+        <small data-i18n="tabTaxSub">13 presets · WA RCW 82.08.050 &amp; CA B&amp;P §7159 checks</small>
+      </button>
+    </div>
+
+    <!-- PANEL 1: MARKUP VS MARGIN -->
+    <section id="panel-margin" class="panel active">
+      <div class="grid-2">
+        <div class="card">
+          <h2 data-i18n="mInputTitle">Job Cost &amp; Pricing Method</h2>
+          <div class="field">
+            <label data-i18n="mModeLabel">Pricing Input Mode</label>
+            <div class="segmented">
+              <button type="button" class="seg-btn active" id="modeMarkupBtn" data-i18n="mModeMarkup">I entered Markup % (Check Leak)</button>
+              <button type="button" class="seg-btn" id="modeMarginBtn" data-i18n="mModeMargin">Target Gross Margin % (Direct)</button>
+            </div>
+          </div>
+          <div class="row-2">
+            <div class="field">
+              <label for="jobCostInput" data-i18n="mCostLabel">Job Cost ($ Parts + Labor)</label>
+              <input type="number" id="jobCostInput" min="0" step="0.01" value="1000.00" />
+            </div>
+            <div class="field">
+              <label for="pctInput" id="pctInputLabel" data-i18n="mPctMarkupLabel">Markup % Applied</label>
+              <input type="number" id="pctInput" min="0" max="99" step="0.01" value="25.00" />
+            </div>
+          </div>
+          <div class="row-2">
+            <div class="field">
+              <label for="targetMarginInput" data-i18n="mTargetLabel">Intended Target Margin %</label>
+              <input type="number" id="targetMarginInput" min="0" max="99" step="0.01" value="25.00" />
+            </div>
+            <div class="field">
+              <label for="jobsPerYearInput" data-i18n="mJobsYearLabel">Similar Jobs / Year</label>
+              <input type="number" id="jobsPerYearInput" min="1" max="5000" step="1" value="120" />
+            </div>
+          </div>
+          <div class="preset-chips">
+            <button type="button" class="chip-btn" id="ex25Trap">25% Markup Trap ($1k)</button>
+            <button type="button" class="chip-btn" id="ex35Margin">35% Target Margin ($2.4k)</button>
+            <button type="button" class="chip-btn" id="ex50Markup">50% Markup = 33.33% Margin</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2 data-i18n="mResultTitle">Exact Fixed-Point Output</h2>
+          <div class="kpi-grid">
+            <div class="kpi highlight">
+              <div class="kpi-label" data-i18n="kpiQuotePrice">Quote Price</div>
+              <div class="kpi-val" id="outQuotePrice">$1,250.00</div>
+            </div>
+            <div class="kpi">
+              <div class="kpi-label" data-i18n="kpiGrossProfit">Gross Profit / Job</div>
+              <div class="kpi-val" id="outProfit">$250.00</div>
+            </div>
+            <div class="kpi">
+              <div class="kpi-label" data-i18n="kpiActualMargin">Actual Gross Margin</div>
+              <div class="kpi-val" id="outActualMargin">20%</div>
+            </div>
+            <div class="kpi">
+              <div class="kpi-label" data-i18n="kpiEffectiveMarkup">Effective Markup</div>
+              <div class="kpi-val" id="outEffectiveMarkup">25%</div>
+            </div>
+          </div>
+          <table class="summary-list">
+            <tr>
+              <td data-i18n="rowMarginShortfall">Margin Shortfall (Leak)</td>
+              <td id="outLeakPct">5% (500 bps)</td>
+            </tr>
+            <tr>
+              <td data-i18n="rowRequiredQuote">Quote Needed for Target Margin</td>
+              <td id="outRequiredQuote">$1,333.33</td>
+            </tr>
+            <tr>
+              <td data-i18n="rowPerJobLeak">Lost Profit / Job</td>
+              <td id="outLeakPerJob">$83.33</td>
+            </tr>
+            <tr class="total">
+              <td data-i18n="rowAnnualLeak">Annual Profit Leak</td>
+              <td id="outAnnualLeak">$9,999.60 / yr</td>
+            </tr>
+          </table>
+          <div id="marginAlert" class="alert alert-warn"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PANEL 2: US/CA TRADE TAX CALCULATOR -->
+    <section id="panel-tax" class="panel">
+      <div class="grid-2">
+        <div class="card">
+          <h2 data-i18n="tConfigTitle">Jurisdiction &amp; Line Items</h2>
+          <div class="field">
+            <label for="taxProfileSelect" data-i18n="tPresetLabel">US / Canada Contractor Tax Preset</label>
+            <select id="taxProfileSelect"></select>
+          </div>
+          <div class="row-2">
+            <div class="field">
+              <label for="taxModeSelect" data-i18n="tContractModeLabel">Contract Tax Mode</label>
+              <select id="taxModeSelect">
+                <option value="taxableItemsOnly">Taxable Items Only (Separated T&amp;M)</option>
+                <option value="allTaxable">All Taxable (Full Subtotal)</option>
+                <option value="lumpSumZeroBilled">Lump-Sum ($0 Tax to Customer)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="taxCalcSelect" data-i18n="tCalcModeLabel">Dual Tax Slot Method</label>
+              <select id="taxCalcSelect">
+                <option value="combinedSingleBasis">Combined Single Basis (US)</option>
+                <option value="separateLineTaxes">Separate Non-Compounded (Canada)</option>
+              </select>
+            </div>
+          </div>
+          <div class="row-2">
+            <div class="field">
+              <label for="tax1PctInput" id="tax1LabelDisp">Tax 1 Rate (%)</label>
+              <input type="number" id="tax1PctInput" min="0" max="30" step="0.001" value="8.25" />
+            </div>
+            <div class="field">
+              <label for="tax2PctInput" id="tax2LabelDisp">Tax 2 Rate (%)</label>
+              <input type="number" id="tax2PctInput" min="0" max="30" step="0.001" value="0" />
+            </div>
+          </div>
+          <div class="row-2">
+            <div class="field">
+              <label for="discountInput" data-i18n="tDiscountLabel">Pre-Tax Discount ($)</label>
+              <input type="number" id="discountInput" min="0" step="0.01" value="0.00" />
+            </div>
+            <div class="field">
+              <label for="depositInput" data-i18n="tDepositLabel">Deposit Received ($)</label>
+              <input type="number" id="depositInput" min="0" step="0.01" value="150.00" />
+            </div>
+          </div>
+
+          <div class="field">
+            <label data-i18n="tItemsLabel">Line Items (Qty × Unit Price · Taxable Flag)</label>
+            <div id="taxLineItemsContainer"></div>
+            <button type="button" class="btn" id="addTaxLineBtn" data-i18n="tAddLine">+ Add Line Item</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2 data-i18n="tSummaryTitle">Contract Tax &amp; Balance Breakdown</h2>
+          <table class="summary-list">
+            <tr><td data-i18n="sumSubtotal">Subtotal</td><td id="tOutSubtotal">$0.00</td></tr>
+            <tr><td data-i18n="sumDiscount">Applied Pre-Tax Discount</td><td id="tOutDiscount">$0.00</td></tr>
+            <tr><td data-i18n="sumTaxableBasis">Taxable Basis</td><td id="tOutTaxableBasis">$0.00</td></tr>
+            <tr><td data-i18n="sumNonTaxableBasis">Non-Taxable Basis</td><td id="tOutNonTaxableBasis">$0.00</td></tr>
+            <tr id="tRowTax1"><td id="tLabelTax1">Tax 1</td><td id="tOutTax1">$0.00</td></tr>
+            <tr id="tRowTax2"><td id="tLabelTax2">Tax 2</td><td id="tOutTax2">$0.00</td></tr>
+            <tr><td data-i18n="sumTotalTax">Total Tax</td><td id="tOutTotalTax">$0.00</td></tr>
+            <tr class="total"><td data-i18n="sumGrandTotal">Grand Total</td><td id="tOutGrandTotal">$0.00</td></tr>
+            <tr><td data-i18n="sumDeposit">Deposit Received</td><td id="tOutDeposit">$0.00</td></tr>
+            <tr class="total"><td id="tLabelBalance">Balance Due</td><td id="tOutBalance">$0.00</td></tr>
+          </table>
+          <div id="taxAlertsContainer"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- iOS BRIDGE CTA -->
+    <section class="cta-bridge">
+      <div class="cta-copy">
+        <h2 data-i18n="ctaTitle">Quote, Capture ESIGN Signatures &amp; Export Letter PDFs 100% Offline in Basements</h2>
+        <p data-i18n="ctaDesc">FieldQuote runs locally on iPhone and iPad with SQLite—no login, no phone verification, no ads, and instant Estimate → Work Order → Change Order → Invoice conversion even in Airplane Mode.</p>
+        <div class="cta-actions">
+          <a class="cta-btn" href="https://apps.apple.com/app/id6847136603?pt=129632161&amp;ct=app_field_e_8a709b_w1_web&amp;mt=8" data-i18n="ctaBtnPrimary">Download FieldQuote on App Store</a>
+          <a class="cta-btn-sec" href="./work-order-pdf.html" data-i18n="ctaBtnSecondary">Open Free Work Order PDF Generator</a>
+        </div>
+      </div>
+      <div class="qr-box">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 45 45" width="132" height="132" shape-rendering="crispEdges" role="img" aria-label="Scan to open FieldQuote on the App Store"><rect width="45" height="45" fill="#FFFFFF"/><path fill="#0F172A" d="M2 2h1v1h-1zM3 2h1v1h-1zM4 2h1v1h-1zM5 2h1v1h-1zM6 2h1v1h-1zM7 2h1v1h-1zM8 2h1v1h-1zM10 2h1v1h-1zM11 2h1v1h-1zM13 2h1v1h-1zM14 2h1v1h-1zM15 2h1v1h-1zM16 2h1v1h-1zM17 2h1v1h-1zM19 2h1v1h-1zM21 2h1v1h-1zM26 2h1v1h-1zM27 2h1v1h-1zM29 2h1v1h-1zM32 2h1v1h-1zM36 2h1v1h-1zM37 2h1v1h-1zM38 2h1v1h-1zM39 2h1v1h-1zM40 2h1v1h-1zM41 2h1v1h-1zM42 2h1v1h-1zM2 3h1v1h-1zM8 3h1v1h-1zM13 3h1v1h-1zM16 3h1v1h-1zM17 3h1v1h-1zM22 3h1v1h-1zM23 3h1v1h-1zM24 3h1v1h-1zM30 3h1v1h-1zM31 3h1v1h-1zM32 3h1v1h-1zM34 3h1v1h-1zM36 3h1v1h-1zM42 3h1v1h-1zM2 4h1v1h-1zM4 4h1v1h-1zM5 4h1v1h-1zM6 4h1v1h-1zM8 4h1v1h-1zM10 4h1v1h-1zM12 4h1v1h-1zM14 4h1v1h-1zM16 4h1v1h-1zM19 4h1v1h-1zM21 4h1v1h-1zM22 4h1v1h-1zM24 4h1v1h-1zM25 4h1v1h-1zM26 4h1v1h-1zM27 4h1v1h-1zM29 4h1v1h-1zM32 4h1v1h-1zM33 4h1v1h-1zM34 4h1v1h-1zM36 4h1v1h-1zM38 4h1v1h-1zM39 4h1v1h-1zM40 4h1v1h-1zM42 4h1v1h-1zM2 5h1v1h-1zM4 5h1v1h-1zM5 5h1v1h-1zM6 5h1v1h-1zM8 5h1v1h-1zM11 5h1v1h-1zM12 5h1v1h-1zM14 5h1v1h-1zM15 5h1v1h-1zM18 5h1v1h-1zM22 5h1v1h-1zM24 5h1v1h-1zM26 5h1v1h-1zM30 5h1v1h-1zM32 5h1v1h-1zM33 5h1v1h-1zM34 5h1v1h-1zM36 5h1v1h-1zM38 5h1v1h-1zM39 5h1v1h-1zM40 5h1v1h-1zM42 5h1v1h-1zM2 6h1v1h-1zM4 6h1v1h-1zM5 6h1v1h-1zM6 6h1v1h-1zM8 6h1v1h-1zM11 6h1v1h-1zM13 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM19 6h1v1h-1zM22 6h1v1h-1zM24 6h1v1h-1zM26 6h1v1h-1zM27 6h1v1h-1zM31 6h1v1h-1zM32 6h1v1h-1zM34 6h1v1h-1zM36 6h1v1h-1zM38 6h1v1h-1zM39 6h1v1h-1zM40 6h1v1h-1zM42 6h1v1h-1zM2 7h1v1h-1zM8 7h1v1h-1zM10 7h1v1h-1zM11 7h1v1h-1zM12 7h1v1h-1zM13 7h1v1h-1zM14 7h1v1h-1zM16 7h1v1h-1zM17 7h1v1h-1zM18 7h1v1h-1zM22 7h1v1h-1zM23 7h1v1h-1zM24 7h1v1h-1zM30 7h1v1h-1zM34 7h1v1h-1zM36 7h1v1h-1zM42 7h1v1h-1zM2 8h1v1h-1zM3 8h1v1h-1zM4 8h1v1h-1zM5 8h1v1h-1zM6 8h1v1h-1zM7 8h1v1h-1zM8 8h1v1h-1zM10 8h1v1h-1zM12 8h1v1h-1zM14 8h1v1h-1zM16 8h1v1h-1zM18 8h1v1h-1zM20 8h1v1h-1zM22 8h1v1h-1zM24 8h1v1h-1zM26 8h1v1h-1zM28 8h1v1h-1zM30 8h1v1h-1zM32 8h1v1h-1zM34 8h1v1h-1zM36 8h1v1h-1zM37 8h1v1h-1zM38 8h1v1h-1zM39 8h1v1h-1zM40 8h1v1h-1zM41 8h1v1h-1zM42 8h1v1h-1zM13 9h1v1h-1zM14 9h1v1h-1zM15 9h1v1h-1zM17 9h1v1h-1zM18 9h1v1h-1zM20 9h1v1h-1zM25 9h1v1h-1zM28 9h1v1h-1zM29 9h1v1h-1zM30 9h1v1h-1zM32 9h1v1h-1zM33 9h1v1h-1zM2 10h1v1h-1zM4 10h1v1h-1zM8 10h1v1h-1zM9 10h1v1h-1zM13 10h1v1h-1zM14 10h1v1h-1zM15 10h1v1h-1zM17 10h1v1h-1zM21 10h1v1h-1zM22 10h1v1h-1zM25 10h1v1h-1zM26 10h1v1h-1zM30 10h1v1h-1zM33 10h1v1h-1zM34 10h1v1h-1zM37 10h1v1h-1zM40 10h1v1h-1zM42 10h1v1h-1zM2 11h1v1h-1zM3 11h1v1h-1zM4 11h1v1h-1zM5 11h1v1h-1zM6 11h1v1h-1zM7 11h1v1h-1zM11 11h1v1h-1zM12 11h1v1h-1zM13 11h1v1h-1zM14 11h1v1h-1zM15 11h1v1h-1zM18 11h1v1h-1zM20 11h1v1h-1zM21 11h1v1h-1zM22 11h1v1h-1zM23 11h1v1h-1zM25 11h1v1h-1zM28 11h1v1h-1zM29 11h1v1h-1zM30 11h1v1h-1zM32 11h1v1h-1zM33 11h1v1h-1zM34 11h1v1h-1zM35 11h1v1h-1zM36 11h1v1h-1zM37 11h1v1h-1zM40 11h1v1h-1zM42 11h1v1h-1zM2 12h1v1h-1zM3 12h1v1h-1zM4 12h1v1h-1zM5 12h1v1h-1zM7 12h1v1h-1zM8 12h1v1h-1zM10 12h1v1h-1zM11 12h1v1h-1zM12 12h1v1h-1zM13 12h1v1h-1zM17 12h1v1h-1zM18 12h1v1h-1zM21 12h1v1h-1zM23 12h1v1h-1zM24 12h1v1h-1zM25 12h1v1h-1zM27 12h1v1h-1zM28 12h1v1h-1zM29 12h1v1h-1zM30 12h1v1h-1zM33 12h1v1h-1zM37 12h1v1h-1zM38 12h1v1h-1zM39 12h1v1h-1zM40 12h1v1h-1zM41 12h1v1h-1zM42 12h1v1h-1zM2 13h1v1h-1zM5 13h1v1h-1zM7 13h1v1h-1zM9 13h1v1h-1zM12 13h1v1h-1zM15 13h1v1h-1zM16 13h1v1h-1zM17 13h1v1h-1zM18 13h1v1h-1zM21 13h1v1h-1zM22 13h1v1h-1zM24 13h1v1h-1zM26 13h1v1h-1zM29 13h1v1h-1zM30 13h1v1h-1zM33 13h1v1h-1zM34 13h1v1h-1zM35 13h1v1h-1zM39 13h1v1h-1zM42 13h1v1h-1zM3 14h1v1h-1zM4 14h1v1h-1zM6 14h1v1h-1zM7 14h1v1h-1zM8 14h1v1h-1zM9 14h1v1h-1zM12 14h1v1h-1zM14 14h1v1h-1zM17 14h1v1h-1zM18 14h1v1h-1zM20 14h1v1h-1zM22 14h1v1h-1zM24 14h1v1h-1zM25 14h1v1h-1zM30 14h1v1h-1zM32 14h1v1h-1zM35 14h1v1h-1zM36 14h1v1h-1zM41 14h1v1h-1zM42 14h1v1h-1zM3 15h1v1h-1zM4 15h1v1h-1zM5 15h1v1h-1zM6 15h1v1h-1zM7 15h1v1h-1zM9 15h1v1h-1zM11 15h1v1h-1zM13 15h1v1h-1zM15 15h1v1h-1zM16 15h1v1h-1zM18 15h1v1h-1zM19 15h1v1h-1zM20 15h1v1h-1zM22 15h1v1h-1zM23 15h1v1h-1zM24 15h1v1h-1zM27 15h1v1h-1zM28 15h1v1h-1zM30 15h1v1h-1zM32 15h1v1h-1zM35 15h1v1h-1zM36 15h1v1h-1zM40 15h1v1h-1zM41 15h1v1h-1zM42 15h1v1h-1zM5 16h1v1h-1zM7 16h1v1h-1zM8 16h1v1h-1zM10 16h1v1h-1zM14 16h1v1h-1zM15 16h1v1h-1zM16 16h1v1h-1zM17 16h1v1h-1zM22 16h1v1h-1zM23 16h1v1h-1zM24 16h1v1h-1zM25 16h1v1h-1zM30 16h1v1h-1zM31 16h1v1h-1zM33 16h1v1h-1zM35 16h1v1h-1zM36 16h1v1h-1zM37 16h1v1h-1zM38 16h1v1h-1zM40 16h1v1h-1zM42 16h1v1h-1zM9 17h1v1h-1zM11 17h1v1h-1zM15 17h1v1h-1zM16 17h1v1h-1zM20 17h1v1h-1zM21 17h1v1h-1zM22 17h1v1h-1zM24 17h1v1h-1zM28 17h1v1h-1zM29 17h1v1h-1zM30 17h1v1h-1zM32 17h1v1h-1zM35 17h1v1h-1zM36 17h1v1h-1zM38 17h1v1h-1zM39 17h1v1h-1zM41 17h1v1h-1zM42 17h1v1h-1zM3 18h1v1h-1zM5 18h1v1h-1zM6 18h1v1h-1zM7 18h1v1h-1zM8 18h1v1h-1zM9 18h1v1h-1zM10 18h1v1h-1zM11 18h1v1h-1zM12 18h1v1h-1zM13 18h1v1h-1zM15 18h1v1h-1zM16 18h1v1h-1zM17 18h1v1h-1zM25 18h1v1h-1zM28 18h1v1h-1zM30 18h1v1h-1zM33 18h1v1h-1zM34 18h1v1h-1zM35 18h1v1h-1zM36 18h1v1h-1zM39 18h1v1h-1zM41 18h1v1h-1zM42 18h1v1h-1zM4 19h1v1h-1zM5 19h1v1h-1zM6 19h1v1h-1zM7 19h1v1h-1zM11 19h1v1h-1zM13 19h1v1h-1zM14 19h1v1h-1zM15 19h1v1h-1zM17 19h1v1h-1zM18 19h1v1h-1zM19 19h1v1h-1zM20 19h1v1h-1zM21 19h1v1h-1zM25 19h1v1h-1zM27 19h1v1h-1zM28 19h1v1h-1zM29 19h1v1h-1zM30 19h1v1h-1zM33 19h1v1h-1zM34 19h1v1h-1zM35 19h1v1h-1zM36 19h1v1h-1zM37 19h1v1h-1zM39 19h1v1h-1zM42 19h1v1h-1zM2 20h1v1h-1zM3 20h1v1h-1zM7 20h1v1h-1zM8 20h1v1h-1zM11 20h1v1h-1zM15 20h1v1h-1zM16 20h1v1h-1zM21 20h1v1h-1zM23 20h1v1h-1zM24 20h1v1h-1zM25 20h1v1h-1zM29 20h1v1h-1zM31 20h1v1h-1zM32 20h1v1h-1zM33 20h1v1h-1zM34 20h1v1h-1zM36 20h1v1h-1zM37 20h1v1h-1zM38 20h1v1h-1zM39 20h1v1h-1zM40 20h1v1h-1zM42 20h1v1h-1zM2 21h1v1h-1zM4 21h1v1h-1zM5 21h1v1h-1zM6 21h1v1h-1zM10 21h1v1h-1zM11 21h1v1h-1zM14 21h1v1h-1zM15 21h1v1h-1zM19 21h1v1h-1zM21 21h1v1h-1zM22 21h1v1h-1zM24 21h1v1h-1zM25 21h1v1h-1zM26 21h1v1h-1zM27 21h1v1h-1zM29 21h1v1h-1zM30 21h1v1h-1zM32 21h1v1h-1zM33 21h1v1h-1zM34 21h1v1h-1zM41 21h1v1h-1zM42 21h1v1h-1zM3 22h1v1h-1zM4 22h1v1h-1zM5 22h1v1h-1zM8 22h1v1h-1zM10 22h1v1h-1zM14 22h1v1h-1zM15 22h1v1h-1zM19 22h1v1h-1zM21 22h1v1h-1zM23 22h1v1h-1zM24 22h1v1h-1zM25 22h1v1h-1zM27 22h1v1h-1zM31 22h1v1h-1zM32 22h1v1h-1zM33 22h1v1h-1zM35 22h1v1h-1zM36 22h1v1h-1zM4 23h1v1h-1zM9 23h1v1h-1zM11 23h1v1h-1zM12 23h1v1h-1zM14 23h1v1h-1zM18 23h1v1h-1zM21 23h1v1h-1zM24 23h1v1h-1zM25 23h1v1h-1zM29 23h1v1h-1zM32 23h1v1h-1zM33 23h1v1h-1zM35 23h1v1h-1zM36 23h1v1h-1zM39 23h1v1h-1zM42 23h1v1h-1zM7 24h1v1h-1zM8 24h1v1h-1zM10 24h1v1h-1zM13 24h1v1h-1zM14 24h1v1h-1zM15 24h1v1h-1zM19 24h1v1h-1zM20 24h1v1h-1zM21 24h1v1h-1zM22 24h1v1h-1zM24 24h1v1h-1zM25 24h1v1h-1zM27 24h1v1h-1zM28 24h1v1h-1zM29 24h1v1h-1zM31 24h1v1h-1zM32 24h1v1h-1zM33 24h1v1h-1zM35 24h1v1h-1zM36 24h1v1h-1zM37 24h1v1h-1zM38 24h1v1h-1zM39 24h1v1h-1zM42 24h1v1h-1zM2 25h1v1h-1zM3 25h1v1h-1zM5 25h1v1h-1zM10 25h1v1h-1zM11 25h1v1h-1zM12 25h1v1h-1zM16 25h1v1h-1zM17 25h1v1h-1zM21 25h1v1h-1zM24 25h1v1h-1zM29 25h1v1h-1zM37 25h1v1h-1zM39 25h1v1h-1zM42 25h1v1h-1zM6 26h1v1h-1zM7 26h1v1h-1zM8 26h1v1h-1zM11 26h1v1h-1zM12 26h1v1h-1zM13 26h1v1h-1zM14 26h1v1h-1zM16 26h1v1h-1zM21 26h1v1h-1zM22 26h1v1h-1zM25 26h1v1h-1zM26 26h1v1h-1zM29 26h1v1h-1zM30 26h1v1h-1zM33 26h1v1h-1zM34 26h1v1h-1zM36 26h1v1h-1zM39 26h1v1h-1zM42 26h1v1h-1zM4 27h1v1h-1zM5 27h1v1h-1zM10 27h1v1h-1zM15 27h1v1h-1zM16 27h1v1h-1zM17 27h1v1h-1zM18 27h1v1h-1zM20 27h1v1h-1zM21 27h1v1h-1zM25 27h1v1h-1zM26 27h1v1h-1zM28 27h1v1h-1zM29 27h1v1h-1zM32 27h1v1h-1zM33 27h1v1h-1zM35 27h1v1h-1zM37 27h1v1h-1zM39 27h1v1h-1zM42 27h1v1h-1zM2 28h1v1h-1zM5 28h1v1h-1zM7 28h1v1h-1zM8 28h1v1h-1zM9 28h1v1h-1zM13 28h1v1h-1zM14 28h1v1h-1zM15 28h1v1h-1zM18 28h1v1h-1zM19 28h1v1h-1zM20 28h1v1h-1zM21 28h1v1h-1zM25 28h1v1h-1zM26 28h1v1h-1zM27 28h1v1h-1zM29 28h1v1h-1zM33 28h1v1h-1zM35 28h1v1h-1zM38 28h1v1h-1zM39 28h1v1h-1zM40 28h1v1h-1zM42 28h1v1h-1zM3 29h1v1h-1zM4 29h1v1h-1zM6 29h1v1h-1zM10 29h1v1h-1zM11 29h1v1h-1zM14 29h1v1h-1zM16 29h1v1h-1zM17 29h1v1h-1zM18 29h1v1h-1zM20 29h1v1h-1zM22 29h1v1h-1zM26 29h1v1h-1zM29 29h1v1h-1zM33 29h1v1h-1zM34 29h1v1h-1zM39 29h1v1h-1zM41 29h1v1h-1zM3 30h1v1h-1zM4 30h1v1h-1zM6 30h1v1h-1zM7 30h1v1h-1zM8 30h1v1h-1zM10 30h1v1h-1zM12 30h1v1h-1zM13 30h1v1h-1zM14 30h1v1h-1zM15 30h1v1h-1zM20 30h1v1h-1zM24 30h1v1h-1zM26 30h1v1h-1zM28 30h1v1h-1zM29 30h1v1h-1zM32 30h1v1h-1zM34 30h1v1h-1zM35 30h1v1h-1zM36 30h1v1h-1zM42 30h1v1h-1zM3 31h1v1h-1zM6 31h1v1h-1zM10 31h1v1h-1zM12 31h1v1h-1zM16 31h1v1h-1zM17 31h1v1h-1zM24 31h1v1h-1zM26 31h1v1h-1zM27 31h1v1h-1zM28 31h1v1h-1zM31 31h1v1h-1zM32 31h1v1h-1zM34 31h1v1h-1zM39 31h1v1h-1zM42 31h1v1h-1zM2 32h1v1h-1zM3 32h1v1h-1zM6 32h1v1h-1zM8 32h1v1h-1zM9 32h1v1h-1zM10 32h1v1h-1zM14 32h1v1h-1zM15 32h1v1h-1zM17 32h1v1h-1zM21 32h1v1h-1zM24 32h1v1h-1zM26 32h1v1h-1zM27 32h1v1h-1zM28 32h1v1h-1zM29 32h1v1h-1zM31 32h1v1h-1zM34 32h1v1h-1zM35 32h1v1h-1zM37 32h1v1h-1zM39 32h1v1h-1zM40 32h1v1h-1zM42 32h1v1h-1zM4 33h1v1h-1zM5 33h1v1h-1zM6 33h1v1h-1zM10 33h1v1h-1zM11 33h1v1h-1zM15 33h1v1h-1zM16 33h1v1h-1zM17 33h1v1h-1zM18 33h1v1h-1zM20 33h1v1h-1zM25 33h1v1h-1zM26 33h1v1h-1zM33 33h1v1h-1zM34 33h1v1h-1zM36 33h1v1h-1zM37 33h1v1h-1zM42 33h1v1h-1zM2 34h1v1h-1zM3 34h1v1h-1zM4 34h1v1h-1zM6 34h1v1h-1zM8 34h1v1h-1zM9 34h1v1h-1zM10 34h1v1h-1zM12 34h1v1h-1zM13 34h1v1h-1zM14 34h1v1h-1zM15 34h1v1h-1zM16 34h1v1h-1zM21 34h1v1h-1zM23 34h1v1h-1zM29 34h1v1h-1zM34 34h1v1h-1zM35 34h1v1h-1zM36 34h1v1h-1zM37 34h1v1h-1zM38 34h1v1h-1zM42 34h1v1h-1zM10 35h1v1h-1zM13 35h1v1h-1zM17 35h1v1h-1zM21 35h1v1h-1zM22 35h1v1h-1zM23 35h1v1h-1zM24 35h1v1h-1zM25 35h1v1h-1zM30 35h1v1h-1zM31 35h1v1h-1zM34 35h1v1h-1zM38 35h1v1h-1zM39 35h1v1h-1zM40 35h1v1h-1zM42 35h1v1h-1zM2 36h1v1h-1zM3 36h1v1h-1zM4 36h1v1h-1zM5 36h1v1h-1zM6 36h1v1h-1zM7 36h1v1h-1zM8 36h1v1h-1zM10 36h1v1h-1zM11 36h1v1h-1zM13 36h1v1h-1zM14 36h1v1h-1zM16 36h1v1h-1zM19 36h1v1h-1zM20 36h1v1h-1zM21 36h1v1h-1zM25 36h1v1h-1zM27 36h1v1h-1zM28 36h1v1h-1zM29 36h1v1h-1zM30 36h1v1h-1zM34 36h1v1h-1zM36 36h1v1h-1zM38 36h1v1h-1zM40 36h1v1h-1zM41 36h1v1h-1zM42 36h1v1h-1zM2 37h1v1h-1zM8 37h1v1h-1zM11 37h1v1h-1zM14 37h1v1h-1zM15 37h1v1h-1zM18 37h1v1h-1zM20 37h1v1h-1zM21 37h1v1h-1zM22 37h1v1h-1zM23 37h1v1h-1zM28 37h1v1h-1zM30 37h1v1h-1zM31 37h1v1h-1zM33 37h1v1h-1zM34 37h1v1h-1zM38 37h1v1h-1zM39 37h1v1h-1zM2 38h1v1h-1zM4 38h1v1h-1zM5 38h1v1h-1zM6 38h1v1h-1zM8 38h1v1h-1zM12 38h1v1h-1zM14 38h1v1h-1zM15 38h1v1h-1zM17 38h1v1h-1zM18 38h1v1h-1zM19 38h1v1h-1zM20 38h1v1h-1zM23 38h1v1h-1zM25 38h1v1h-1zM27 38h1v1h-1zM28 38h1v1h-1zM29 38h1v1h-1zM31 38h1v1h-1zM33 38h1v1h-1zM34 38h1v1h-1zM35 38h1v1h-1zM36 38h1v1h-1zM37 38h1v1h-1zM38 38h1v1h-1zM39 38h1v1h-1zM41 38h1v1h-1zM42 38h1v1h-1zM2 39h1v1h-1zM4 39h1v1h-1zM5 39h1v1h-1zM6 39h1v1h-1zM8 39h1v1h-1zM11 39h1v1h-1zM12 39h1v1h-1zM13 39h1v1h-1zM20 39h1v1h-1zM21 39h1v1h-1zM23 39h1v1h-1zM25 39h1v1h-1zM28 39h1v1h-1zM29 39h1v1h-1zM33 39h1v1h-1zM34 39h1v1h-1zM37 39h1v1h-1zM38 39h1v1h-1zM39 39h1v1h-1zM40 39h1v1h-1zM41 39h1v1h-1zM2 40h1v1h-1zM4 40h1v1h-1zM5 40h1v1h-1zM6 40h1v1h-1zM8 40h1v1h-1zM10 40h1v1h-1zM11 40h1v1h-1zM14 40h1v1h-1zM15 40h1v1h-1zM16 40h1v1h-1zM18 40h1v1h-1zM19 40h1v1h-1zM21 40h1v1h-1zM25 40h1v1h-1zM27 40h1v1h-1zM28 40h1v1h-1zM29 40h1v1h-1zM30 40h1v1h-1zM31 40h1v1h-1zM32 40h1v1h-1zM35 40h1v1h-1zM38 40h1v1h-1zM40 40h1v1h-1zM42 40h1v1h-1zM2 41h1v1h-1zM8 41h1v1h-1zM11 41h1v1h-1zM13 41h1v1h-1zM14 41h1v1h-1zM19 41h1v1h-1zM20 41h1v1h-1zM21 41h1v1h-1zM24 41h1v1h-1zM26 41h1v1h-1zM33 41h1v1h-1zM34 41h1v1h-1zM35 41h1v1h-1zM39 41h1v1h-1zM2 42h1v1h-1zM3 42h1v1h-1zM4 42h1v1h-1zM5 42h1v1h-1zM6 42h1v1h-1zM7 42h1v1h-1zM8 42h1v1h-1zM10 42h1v1h-1zM14 42h1v1h-1zM19 42h1v1h-1zM20 42h1v1h-1zM21 42h1v1h-1zM22 42h1v1h-1zM26 42h1v1h-1zM29 42h1v1h-1zM33 42h1v1h-1zM34 42h1v1h-1zM38 42h1v1h-1zM42 42h1v1h-1z"/></svg>
+        <span data-i18n="qrCaption">Scan for iPhone / iPad</span>
+      </div>
+    </section>
+
+    <section class="faq-grid">
+      <div class="card faq-item">
+        <h3 data-i18n="faq1Q">Why does 25% markup equal only 20% margin?</h3>
+        <p data-i18n="faq1A">Markup divides profit by cost ($250 / $1,000 = 25%). Gross margin divides profit by final price ($250 / $1,250 = 20%). To keep a true 25% gross margin, you must quote Cost / (1 - 0.25) = $1,333.33.</p>
+      </div>
+      <div class="card faq-item">
+        <h3 data-i18n="faq2Q">Why does Washington block Lump-Sum $0 tax?</h3>
+        <p data-i18n="faq2A">Washington RCW 82.08.050 treats retail contracting as taxable to the customer and requires retail sales tax to be stated separately rather than buried inside a lump-sum bid.</p>
+      </div>
+    </section>
+
+    <footer>
+      <div data-i18n="disclaimer"><strong>Reference Math Disclaimer:</strong> Reference math tool only — verify tax rates &amp; statutory notices for your local jurisdiction before issuing binding contracts.</div>
+      <div class="footer-links">
+        <a href="./work-order-pdf.html">Printable Work Order &amp; Change Order PDF</a>
+        <a href="./llms.txt">AI Spec (llms.txt)</a>
+        <a href="https://koo-by.github.io/privacy_us_appfieldestimatepdf_ios.html">Privacy Policy</a>
+        <a href="https://koo-by.github.io/support_us_appfieldestimatepdf.html">Support</a>
+      </div>
+    </footer>
+  </main>
+
+  <script src="./calc_engine.js"></script>
+  <script>
+    (function () {
+      'use strict';
+      const E = window.FieldQuoteEngine;
+      const params = new URLSearchParams(window.location.search);
+      let isKo = params.get('lang') === 'ko';
+
+      const I18N = {
+        en: {
+          brandTitle: 'FieldQuote Trade Tools',
+          navCalc: 'Markup & Tax Calculator',
+          navPdf: 'Printable Work Order PDF',
+          heroBadge: 'Zero Login · 100% Browser Fixed-Point Engine',
+          heroTitle: 'Contractor Markup vs. Margin & US/CA Trade Tax Profit-Leak Calculator',
+          heroSub: 'Catch the 25% markup = 20% margin profit leak before you quote, and test US State (TX, NY, WA, CA, FL) & Canada (HST, non-compounded GST+QST/PST) contractor tax modes with exact integer math.',
+          tabMarginTitle: '1. Markup vs. Margin Profit-Leak',
+          tabMarginSub: 'Avoid quoting 25% markup when you need 25% gross margin',
+          tabTaxTitle: '2. US/CA Trade Sales Tax & Guards',
+          tabTaxSub: '13 presets · WA RCW 82.08.050 & CA B&P §7159 checks',
+          mInputTitle: 'Job Cost & Pricing Method',
+          mModeLabel: 'Pricing Input Mode',
+          mModeMarkup: 'I entered Markup % (Check Leak)',
+          mModeMargin: 'Target Gross Margin % (Direct)',
+          mCostLabel: 'Job Cost ($ Parts + Labor)',
+          mPctMarkupLabel: 'Markup % Applied',
+          mPctMarginLabel: 'Target Gross Margin %',
+          mTargetLabel: 'Intended Target Margin %',
+          mJobsYearLabel: 'Similar Jobs / Year',
+          mResultTitle: 'Exact Fixed-Point Output',
+          kpiQuotePrice: 'Quote Price',
+          kpiGrossProfit: 'Gross Profit / Job',
+          kpiActualMargin: 'Actual Gross Margin',
+          kpiEffectiveMarkup: 'Effective Markup',
+          rowMarginShortfall: 'Margin Shortfall (Leak)',
+          rowRequiredQuote: 'Quote Needed for Target Margin',
+          rowPerJobLeak: 'Lost Profit / Job',
+          rowAnnualLeak: 'Annual Profit Leak',
+          tConfigTitle: 'Jurisdiction & Line Items',
+          tPresetLabel: 'US / Canada Contractor Tax Preset',
+          tContractModeLabel: 'Contract Tax Mode',
+          tCalcModeLabel: 'Dual Tax Slot Method',
+          tDiscountLabel: 'Pre-Tax Discount ($)',
+          tDepositLabel: 'Deposit Received ($)',
+          tItemsLabel: 'Line Items (Qty × Unit Price · Taxable Flag)',
+          tAddLine: '+ Add Line Item',
+          tSummaryTitle: 'Contract Tax & Balance Breakdown',
+          sumSubtotal: 'Subtotal',
+          sumDiscount: 'Applied Pre-Tax Discount',
+          sumTaxableBasis: 'Taxable Basis',
+          sumNonTaxableBasis: 'Non-Taxable Basis',
+          sumTotalTax: 'Total Tax',
+          sumGrandTotal: 'Grand Total',
+          sumDeposit: 'Deposit Received',
+          ctaTitle: 'Quote, Capture ESIGN Signatures & Export Letter PDFs 100% Offline in Basements',
+          ctaDesc: 'FieldQuote runs locally on iPhone and iPad with SQLite—no login, no phone verification, no ads, and instant Estimate → Work Order → Change Order → Invoice conversion even in Airplane Mode.',
+          ctaBtnPrimary: 'Download FieldQuote on App Store',
+          ctaBtnSecondary: 'Open Free Work Order PDF Generator',
+          qrCaption: 'Scan for iPhone / iPad',
+          faq1Q: 'Why does 25% markup equal only 20% margin?',
+          faq1A: 'Markup divides profit by cost ($250 / $1,000 = 25%). Gross margin divides profit by final price ($250 / $1,250 = 20%). To keep a true 25% gross margin, you must quote Cost / (1 - 0.25) = $1,333.33.',
+          faq2Q: 'Why does Washington block Lump-Sum $0 tax?',
+          faq2A: 'Washington RCW 82.08.050 treats retail contracting as taxable to the customer and requires retail sales tax to be stated separately rather than buried inside a lump-sum bid.',
+          disclaimer: '<strong>Reference Math Disclaimer:</strong> Reference math tool only — verify tax rates &amp; statutory notices for your local jurisdiction before issuing binding contracts.',
+          langBtn: '한국어 검수 (?lang=ko)',
+        },
+        ko: {
+          brandTitle: 'FieldQuote 현장 견적 도구 (검수판)',
+          navCalc: '마크업·세율 계산기',
+          navPdf: '무료 작업지시서 PDF',
+          heroBadge: '무로그인 · 100% 브라우저 고정소수점 연산 엔진',
+          heroTitle: '미국/캐나다 현장 기술자 마크업 vs 마진 누수 & 세무 계산기',
+          heroSub: '25% 마크업이 20% 마진으로 줄어드는 단가 누수를 사전 차단하고, 미국(TX·NY·WA·CA·FL) 및 캐나다(HST, 비복리 GST+QST/PST) 세무 모드를 앱과 1원 오차 없이 검증합니다.',
+          tabMarginTitle: '1. 마크업 vs 마진 단가 누수',
+          tabMarginSub: '25% 마크업 적용 시 실제 마진 하락분 정밀 계산',
+          tabTaxTitle: '2. 미국/캐나다 세무 & 법규 가드',
+          tabTaxSub: '13종 지역 프리셋 · WA RCW 82.08.050 & CA B&P §7159 경고',
+          mInputTitle: '작업 원가 및 산출 방식',
+          mModeLabel: '입력 기준 선택',
+          mModeMarkup: '마크업 % 입력 (마진 누수 점검)',
+          mModeMargin: '목표 순마진 % 직접 입력',
+          mCostLabel: '작업 원가 ($ 자재+인건비)',
+          mPctMarkupLabel: '적용 마크업 %',
+          mPctMarginLabel: '목표 순마진 %',
+          mTargetLabel: '원래 목표 순마진 %',
+          mJobsYearLabel: '연간 유사 작업 건수',
+          mResultTitle: '고정소수점 계산 결과',
+          kpiQuotePrice: '권장 견적가',
+          kpiGrossProfit: '건당 매출총이익',
+          kpiActualMargin: '실제 매출총이익률(마진)',
+          kpiEffectiveMarkup: '실제 적용 마크업',
+          rowMarginShortfall: '마진 누수율',
+          rowRequiredQuote: '목표 마진 달성 견적가',
+          rowPerJobLeak: '건당 손실액',
+          rowAnnualLeak: '연간 누적 손실액',
+          tConfigTitle: '지역 세무 프리셋 및 품목',
+          tPresetLabel: '미국 / 캐나다 현장 세율 프리셋 (13종)',
+          tContractModeLabel: '계약 세무 모드',
+          tCalcModeLabel: '이중 세율 합산 방식',
+          tDiscountLabel: '세전 할인 ($)',
+          tDepositLabel: '수령 계약금 ($)',
+          tItemsLabel: '견적 품목 (수량 × 단가 · 과세 여부)',
+          tAddLine: '+ 품목 추가',
+          tSummaryTitle: '세액 및 잔액 산출 내역',
+          sumSubtotal: '소계 (Subtotal)',
+          sumDiscount: '적용된 세전 할인',
+          sumTaxableBasis: '과세 표준 (Taxable Basis)',
+          sumNonTaxableBasis: '비과세 표준',
+          sumTotalTax: '총 세액',
+          sumGrandTotal: '총 합계 (Grand Total)',
+          sumDeposit: '수령 계약금',
+          ctaTitle: '지하실 무신호 환경에서도 100% 오프라인 전자서명·Letter PDF 즉시 발행',
+          ctaDesc: 'FieldQuote iOS 앱은 로그인·전화번호·광고 없이 로컬 SQLite에서 견적서→작업지시서→변경지시서→인보이스를 1탭 변환합니다.',
+          ctaBtnPrimary: 'App Store에서 FieldQuote 받기',
+          ctaBtnSecondary: '무료 작업지시서 PDF 생성기 열기',
+          qrCaption: 'iPhone / iPad QR 스캔',
+          faq1Q: '왜 25% 마크업이 20% 마진밖에 안 되나요?',
+          faq1A: '마크업은 원가 기준($250/$1,000=25%)이고, 마진은 판매가 기준($250/$1,250=20%)입니다. 25% 순마진을 남기려면 원가 / (1 - 0.25) = $1,333.33로 견적해야 합니다.',
+          faq2Q: '워싱턴주(WA)에서 일괄세액($0 표기)이 차단되는 이유는?',
+          faq2A: '워싱턴주 RCW 82.08.050은 소매 도급 공사의 판매세를 일괄금액에 숨기는 것을 금지하고 별도 세금 항목 표기를 의무화합니다.',
+          disclaimer: '<strong>참고용 계산 면책 (F41):</strong> 본 도구는 참고용 수학 계산기이며 세무·법률 자문이 아닙니다. 실제 계약 전 관할 세율과 법정 고지를 확인하세요.',
+          langBtn: 'English View',
+        },
+      };
+
+      let marginMode = 'markup'; // 'markup' | 'margin'
+      let taxLines = [
+        { desc: '50-Gal Gas Water Heater (Parts/Fixture)', qty: 1, price: 1400.00, taxable: true },
+        { desc: 'Licensed Plumber Labor (3 hrs)', qty: 3, price: 135.00, taxable: false },
+        { desc: 'Brass Shutoff Valve & Supply Line', qty: 2, price: 65.00, taxable: true },
+      ];
+
+      function applyI18n() {
+        const dict = isKo ? I18N.ko : I18N.en;
+        document.documentElement.lang = isKo ? 'ko' : 'en';
+        document.querySelectorAll('[data-i18n]').forEach((el) => {
+          const key = el.getAttribute('data-i18n');
+          if (!dict[key]) return;
+          if (key === 'disclaimer') {
+            el.innerHTML = dict[key];
+          } else {
+            el.textContent = dict[key];
+          }
+        });
+        document.getElementById('langToggle').textContent = dict.langBtn;
+        document.getElementById('pctInputLabel').textContent =
+          marginMode === 'markup' ? dict.mPctMarkupLabel : dict.mPctMarginLabel;
+      }
+
+      document.getElementById('langToggle').addEventListener('click', () => {
+        isKo = !isKo;
+        const url = new URL(window.location.href);
+        if (isKo) url.searchParams.set('lang', 'ko');
+        else url.searchParams.delete('lang');
+        window.history.replaceState({}, '', url.toString());
+        applyI18n();
+        renderMargin();
+        renderTaxSummary();
+      });
+
+      document.querySelectorAll('.tab-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const tab = btn.dataset.tab;
+          document.querySelectorAll('.tab-btn').forEach((b) => {
+            const active = b.dataset.tab === tab;
+            b.classList.toggle('active', active);
+            b.setAttribute('aria-selected', String(active));
+          });
+          document.getElementById('panel-margin').classList.toggle('active', tab === 'margin');
+          document.getElementById('panel-tax').classList.toggle('active', tab === 'tax');
+        });
+      });
+
+      function toCents(val) {
+        const n = Number.parseFloat(val);
+        if (!Number.isFinite(n) || n < 0) return 0;
+        return Math.round(n * 100);
+      }
+
+      function toBps(pctVal) {
+        const n = Number.parseFloat(pctVal);
+        if (!Number.isFinite(n) || n < 0) return 0;
+        return Math.round(n * 100);
+      }
+
+      function toPpm(pctVal) {
+        const n = Number.parseFloat(pctVal);
+        if (!Number.isFinite(n) || n < 0) return 0;
+        return Math.round(n * 10000);
+      }
+
+      function renderMargin() {
+        const costCents = toCents(document.getElementById('jobCostInput').value);
+        const pctBps = toBps(document.getElementById('pctInput').value);
+        const targetBps = toBps(document.getElementById('targetMarginInput').value);
+        const jobs = Math.max(1, Number.parseInt(document.getElementById('jobsPerYearInput').value || '1', 10));
+
+        const res = marginMode === 'markup'
+          ? E.quotePriceFromMarkupBps({ costCents, markupBps: pctBps, targetMarginBps: targetBps })
+          : E.quotePriceFromMarginBps({ costCents, marginBps: pctBps });
+
+        const targetDirect = E.quotePriceFromMarginBps({ costCents, marginBps: targetBps });
+        const perJobLeakCents = Math.max(0, targetDirect.profitCents - res.profitCents);
+        const annualLeakCents = perJobLeakCents * jobs;
+
+        document.getElementById('outQuotePrice').textContent = E.formatCents(res.quotePriceCents);
+        document.getElementById('outProfit').textContent = E.formatCents(res.profitCents);
+        document.getElementById('outActualMargin').textContent = E.formatBpsPercent(res.effectiveMarginBps);
+        document.getElementById('outEffectiveMarkup').textContent = E.formatBpsPercent(res.effectiveMarkupBps);
+        document.getElementById('outLeakPct').textContent = `${E.formatBpsPercent(res.marginLeakBps)} (${res.marginLeakBps} bps)`;
+        document.getElementById('outRequiredQuote').textContent = E.formatCents(targetDirect.quotePriceCents);
+        document.getElementById('outLeakPerJob').textContent = E.formatCents(perJobLeakCents);
+        document.getElementById('outAnnualLeak').textContent = `${E.formatCents(annualLeakCents)} / yr`;
+
+        const alertEl = document.getElementById('marginAlert');
+        if (marginMode === 'markup' && res.marginLeakBps > 0) {
+          alertEl.className = 'alert alert-warn';
+          alertEl.textContent = isKo
+            ? `단가 누수 감지: ${E.formatBpsPercent(pctBps)} 마크업은 실제 마진 ${E.formatBpsPercent(res.effectiveMarginBps)}만 남깁니다. 목표 마진 ${E.formatBpsPercent(targetBps)}를 지키려면 ${E.formatCents(targetDirect.quotePriceCents)}로 견적하세요.`
+            : `Profit Leak Detected: A ${E.formatBpsPercent(pctBps)} markup yields only ${E.formatBpsPercent(res.effectiveMarginBps)} gross margin. Quote ${E.formatCents(targetDirect.quotePriceCents)} to protect your ${E.formatBpsPercent(targetBps)} target margin.`;
+        } else {
+          alertEl.className = 'alert alert-ok';
+          alertEl.textContent = isKo
+            ? `목표 마진 보호됨: 실제 마진 ${E.formatBpsPercent(res.effectiveMarginBps)} (적용 마크업 ${E.formatBpsPercent(res.effectiveMarkupBps)}).`
+            : `Margin Protected: Locking ${E.formatBpsPercent(res.effectiveMarginBps)} true gross margin (equivalent to ${E.formatBpsPercent(res.effectiveMarkupBps)} markup).`;
+        }
+      }
+
+      document.getElementById('modeMarkupBtn').addEventListener('click', () => {
+        marginMode = 'markup';
+        document.getElementById('modeMarkupBtn').classList.add('active');
+        document.getElementById('modeMarginBtn').classList.remove('active');
+        applyI18n();
+        renderMargin();
+      });
+      document.getElementById('modeMarginBtn').addEventListener('click', () => {
+        marginMode = 'margin';
+        document.getElementById('modeMarginBtn').classList.add('active');
+        document.getElementById('modeMarkupBtn').classList.remove('active');
+        applyI18n();
+        renderMargin();
+      });
+      ['jobCostInput', 'pctInput', 'targetMarginInput', 'jobsPerYearInput'].forEach((id) => {
+        document.getElementById(id).addEventListener('input', renderMargin);
+      });
+      document.getElementById('ex25Trap').addEventListener('click', () => {
+        marginMode = 'markup';
+        document.getElementById('modeMarkupBtn').click();
+        document.getElementById('jobCostInput').value = '1000.00';
+        document.getElementById('pctInput').value = '25.00';
+        document.getElementById('targetMarginInput').value = '25.00';
+        document.getElementById('jobsPerYearInput').value = '120';
+        renderMargin();
+      });
+      document.getElementById('ex35Margin').addEventListener('click', () => {
+        marginMode = 'margin';
+        document.getElementById('modeMarginBtn').click();
+        document.getElementById('jobCostInput').value = '2400.00';
+        document.getElementById('pctInput').value = '35.00';
+        document.getElementById('targetMarginInput').value = '35.00';
+        renderMargin();
+      });
+      document.getElementById('ex50Markup').addEventListener('click', () => {
+        marginMode = 'markup';
+        document.getElementById('modeMarkupBtn').click();
+        document.getElementById('jobCostInput').value = '1500.00';
+        document.getElementById('pctInput').value = '50.00';
+        document.getElementById('targetMarginInput').value = '40.00';
+        renderMargin();
+      });
+
+      // Tax Preset Setup
+      const profileSelect = document.getElementById('taxProfileSelect');
+      E.STARTER_TAX_PROFILES.forEach((p, idx) => {
+        const opt = document.createElement('option');
+        opt.value = p.id;
+        opt.textContent = p.label;
+        if (idx === 0) opt.selected = true;
+        profileSelect.appendChild(opt);
+      });
+
+      function getActiveProfile() {
+        return E.STARTER_TAX_PROFILES.find((p) => p.id === profileSelect.value) || E.STARTER_TAX_PROFILES[0];
+      }
+
+      function applySelectedProfile() {
+        const p = getActiveProfile();
+        document.getElementById('taxModeSelect').value = p.taxMode;
+        document.getElementById('taxCalcSelect').value = p.taxCalcMode;
+        document.getElementById('tax1PctInput').value = (p.tax1Ppm / 10000).toString();
+        document.getElementById('tax2PctInput').value = (p.tax2Ppm / 10000).toString();
+        document.getElementById('tax1LabelDisp').textContent = (p.tax1Label || 'Tax 1') + ' (%)';
+        document.getElementById('tax2LabelDisp').textContent = (p.tax2Label || 'Tax 2') + ' (%)';
+        renderTaxSummary();
+      }
+
+      profileSelect.addEventListener('change', applySelectedProfile);
+      ['taxModeSelect', 'taxCalcSelect', 'tax1PctInput', 'tax2PctInput', 'discountInput', 'depositInput'].forEach((id) => {
+        document.getElementById(id).addEventListener('input', renderTaxSummary);
+        document.getElementById(id).addEventListener('change', renderTaxSummary);
+      });
+
+      function renderTaxLineItems() {
+        const wrap = document.getElementById('taxLineItemsContainer');
+        wrap.innerHTML = '';
+        taxLines.forEach((line, idx) => {
+          const row = document.createElement('div');
+          row.className = 'line-item-card';
+          row.innerHTML = `
+            <input type="text" class="li-desc" value="${line.desc.replace(/"/g, '&quot;')}" aria-label="Description" />
+            <input type="number" class="li-qty" min="0" step="0.001" value="${line.qty}" aria-label="Qty" />
+            <input type="number" class="li-price" min="0" step="0.01" value="${line.price.toFixed(2)}" aria-label="Unit Price" />
+            <div class="li-actions">
+              <label style="display:inline-flex;align-items:center;gap:4px;margin:0;font-size:0.8rem;font-weight:700;cursor:pointer;">
+                <input type="checkbox" class="li-tax" ${line.taxable ? 'checked' : ''} /> Tax
+              </label>
+              <button type="button" class="btn-danger-sm" data-rm="${idx}">×</button>
+            </div>
+          `;
+          row.querySelector('.li-desc').addEventListener('input', (ev) => { taxLines[idx].desc = ev.target.value; });
+          row.querySelector('.li-qty').addEventListener('input', (ev) => {
+            taxLines[idx].qty = Number.parseFloat(ev.target.value) || 0;
+            renderTaxSummary();
+          });
+          row.querySelector('.li-price').addEventListener('input', (ev) => {
+            taxLines[idx].price = Number.parseFloat(ev.target.value) || 0;
+            renderTaxSummary();
+          });
+          row.querySelector('.li-tax').addEventListener('change', (ev) => {
+            taxLines[idx].taxable = ev.target.checked;
+            renderTaxSummary();
+          });
+          row.querySelector('[data-rm]').addEventListener('click', () => {
+            if (taxLines.length > 1) {
+              taxLines.splice(idx, 1);
+              renderTaxLineItems();
+              renderTaxSummary();
+            }
+          });
+          wrap.appendChild(row);
+        });
+      }
+
+      document.getElementById('addTaxLineBtn').addEventListener('click', () => {
+        taxLines.push({ desc: 'Additional Parts / Material', qty: 1, price: 85.00, taxable: true });
+        renderTaxLineItems();
+        renderTaxSummary();
+      });
+
+      function renderTaxSummary() {
+        const p = getActiveProfile();
+        const cur = p.currencyCode || 'USD';
+        const doc = {
+          taxMode: document.getElementById('taxModeSelect').value,
+          taxCalcMode: document.getElementById('taxCalcSelect').value,
+          tax1Ppm: toPpm(document.getElementById('tax1PctInput').value),
+          tax2Ppm: toPpm(document.getElementById('tax2PctInput').value),
+          discountCents: toCents(document.getElementById('discountInput').value),
+          depositCents: toCents(document.getElementById('depositInput').value),
+          lineItems: taxLines.map((l) => ({
+            qtyMillis: Math.max(0, Math.round((l.qty || 0) * 1000)),
+            unitPriceCents: Math.max(0, Math.round((l.price || 0) * 100)),
+            taxable: Boolean(l.taxable),
+          })),
+        };
+        const out = E.calculateQuote(doc, { activeProfile: p, regionCode: p.regionCode });
+        const fmt = (c) => E.formatCents(c, { currencyCode: cur });
+
+        document.getElementById('tOutSubtotal').textContent = fmt(out.subtotalCents);
+        document.getElementById('tOutDiscount').textContent = fmt(out.appliedDiscountCents);
+        document.getElementById('tOutTaxableBasis').textContent = fmt(out.taxableBasisCents);
+        document.getElementById('tOutNonTaxableBasis').textContent = fmt(out.nonTaxableBasisCents);
+
+        const t1Label = `${p.tax1Label || 'Tax 1'} (${E.formatPpmPercent(doc.tax1Ppm)})`;
+        document.getElementById('tLabelTax1').textContent = t1Label;
+        document.getElementById('tOutTax1').textContent = fmt(out.tax1Cents);
+
+        const showTax2 = doc.tax2Ppm > 0 || out.tax2Cents > 0;
+        document.getElementById('tRowTax2').style.display = showTax2 ? '' : 'none';
+        document.getElementById('tLabelTax2').textContent = `${p.tax2Label || 'Tax 2'} (${E.formatPpmPercent(doc.tax2Ppm)})`;
+        document.getElementById('tOutTax2').textContent = fmt(out.tax2Cents);
+
+        document.getElementById('tOutTotalTax').textContent = fmt(out.totalTaxCents);
+        document.getElementById('tOutGrandTotal').textContent = fmt(out.grandTotalCents);
+        document.getElementById('tOutDeposit').textContent = fmt(out.depositCents);
+
+        if (out.isCreditDue) {
+          document.getElementById('tLabelBalance').textContent = isKo ? '초과 납부 크레딧 (환불/충당)' : 'Credit Due (Overpaid)';
+          document.getElementById('tOutBalance').textContent = fmt(out.creditDueCents);
+        } else {
+          document.getElementById('tLabelBalance').textContent = isKo ? '잔액 (Balance Due)' : 'Balance Due';
+          document.getElementById('tOutBalance').textContent = fmt(out.balanceDueCents);
+        }
+
+        const alerts = document.getElementById('taxAlertsContainer');
+        alerts.innerHTML = '';
+        if (out.lumpSumBlocked) {
+          const d = document.createElement('div');
+          d.className = 'alert alert-danger';
+          d.textContent = isKo
+            ? `[WA RCW 82.08.050 / 전액 과세 가드] 선택한 프로필(${p.regionCode})은 일괄세액 $0 숨김을 허용하지 않아 전액 과세(allTaxable)로 자동 전환되었습니다.`
+            : `[WA RCW 82.08.050 / All-Taxable Guard] Lump-Sum $0 tax hiding is forbidden for ${p.regionCode}. Mode automatically reverted to All Taxable with separate sales tax.`;
+          alerts.appendChild(d);
+        }
+        if (out.caDepositCapWarning) {
+          const d = document.createElement('div');
+          d.className = 'alert alert-warn';
+          d.textContent = isKo
+            ? `[CA B&P §7159 보증금 상한 경고] 캘리포니아 주택개량 계약금 상한(${fmt(out.caDepositCapCents)} = 총액의 10% 또는 $1,000 중 적은 금액)을 초과했습니다.`
+            : `[CA B&P §7159 Deposit Cap Warning] Deposit exceeds California's home-improvement statutory cap of ${fmt(out.caDepositCapCents)} (lesser of $1,000 or 10% of total).`;
+          alerts.appendChild(d);
+        }
+        if (!out.lumpSumBlocked && !out.caDepositCapWarning) {
+          const d = document.createElement('div');
+          d.className = 'alert alert-ok';
+          d.textContent = isKo
+            ? `유효 세무 모드: ${out.effectiveTaxMode} · 방식: ${doc.taxCalcMode}`
+            : `Effective Mode: ${out.effectiveTaxMode} · Method: ${doc.taxCalcMode}`;
+          alerts.appendChild(d);
+        }
+      }
+
+      applyI18n();
+      renderMargin();
+      renderTaxLineItems();
+      applySelectedProfile();
+    })();
+  </script>
+</body>
+</html>

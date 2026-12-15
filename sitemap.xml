@@ -139,4 +139,22 @@
     <lastmod>2026-11-23</lastmod>
     <priority>0.3</priority>
   </url>
+  <url>
+    <loc>https://koo-by.github.io/us-field_estimate_pdf/</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://koo-by.github.io/us-field_estimate_pdf/work-order-pdf.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://koo-by.github.io/us-field_estimate_pdf/llms.txt</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
 </urlset>
