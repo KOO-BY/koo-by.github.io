@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Expires" content="0">
+  <title>Privacy Policy | Duty Free &amp; Customs Calculator - Jisik Gongbang</title>
+  <style>
+    :root {
+      --bg: #f7f9fb;
+      --card: #ffffff;
+      --text: #191c1e;
+      --muted: #3e4947;
+      --accent: #0f766e;
+      --accent-blue: #006399;
+      --border: #e2e8f0;
+      --badge-bg: #ccfbf1;
+      --badge-text: #0f766e;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans KR", "Noto Sans TC", "Noto Sans JP", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.75;
+    }
+    main { max-width: 880px; margin: 36px auto; padding: 0 20px 48px; }
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .nav {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .nav a {
+      color: var(--accent-blue);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 14px;
+    }
+    .nav a:hover { text-decoration: underline; }
+    .lang-switch {
+      display: inline-flex;
+      background: #e2e8f0;
+      border-radius: 999px;
+      padding: 3px;
+      gap: 2px;
+      flex-wrap: wrap;
+    }
+    .lang-btn {
+      border: none;
+      background: transparent;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #334155;
+      cursor: pointer;
+    }
+    .lang-btn.active {
+      background: #ffffff;
+      color: #191c1e;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 32px;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
+      margin-bottom: 24px;
+    }
+    h1 { font-size: 24px; margin: 0 0 12px; color: var(--text); line-height: 1.4; }
+    h2 {
+      font-size: 18px;
+      margin: 28px 0 12px;
+      border-left: 4px solid var(--accent);
+      padding-left: 12px;
+      color: var(--text);
+    }
+    p, li { color: var(--muted); font-size: 15px; margin: 8px 0; }
+    ul, ol { padding-left: 22px; margin: 8px 0 16px; }
+    a { color: var(--accent-blue); text-decoration: none; font-weight: 600; }
+    a:hover { text-decoration: underline; }
+    code {
+      background: #f1f5f9;
+      padding: 2px 6px;
+      border-radius: 6px;
+      font-size: 13.5px;
+      color: #0f172a;
+    }
+    .badge {
+      display: inline-block;
+      background: var(--badge-bg);
+      color: var(--badge-text);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+      border: 1px solid #99f6e4;
+    }
+    .info-box {
+      background: #f0fdfa;
+      border-left: 4px solid var(--accent);
+      padding: 14px 18px;
+      border-radius: 8px;
+      margin: 14px 0;
+      font-size: 14.5px;
+      color: #134e4a;
+    }
+    .meta-footer {
+      margin-top: 28px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      font-size: 13.5px;
+      color: #64748b;
+    }
+    [data-lang] { display: none; }
+    body.lang-en div[data-lang="en"], body.lang-en h1[data-lang="en"] { display: block; }
+    body.lang-ko div[data-lang="ko"], body.lang-ko h1[data-lang="ko"] { display: block; }
+    body.lang-zh-TW div[data-lang="zh-TW"], body.lang-zh-TW h1[data-lang="zh-TW"] { display: block; }
+    body.lang-ja div[data-lang="ja"], body.lang-ja h1[data-lang="ja"] { display: block; }
+    body.lang-en .badge[data-lang="en"],
+    body.lang-ko .badge[data-lang="ko"],
+    body.lang-zh-TW .badge[data-lang="zh-TW"],
+    body.lang-ja .badge[data-lang="ja"] { display: inline-block; }
+    body.lang-en span[data-lang="en"],
+    body.lang-ko span[data-lang="ko"],
+    body.lang-zh-TW span[data-lang="zh-TW"],
+    body.lang-ja span[data-lang="ja"] { display: inline; }
+  </style>
+</head>
+<body class="lang-en">
+  <main>
+    <div class="topbar">
+      <div class="nav">
+        <a href="./terms.html">
+          <span data-lang="en">&rarr; Terms of Use</span>
+          <span data-lang="ko">&rarr; 이용약관 보기</span>
+          <span data-lang="zh-TW">&rarr; 查看使用條款</span>
+          <span data-lang="ja">&rarr; 利用規約を見る</span>
+        </a>
+      </div>
+      <div class="lang-switch" role="group" aria-label="Language switch">
+        <button id="btn-en" class="lang-btn active" onclick="setLang('en')">English</button>
+        <button id="btn-ko" class="lang-btn" onclick="setLang('ko')">한국어</button>
+        <button id="btn-zh-TW" class="lang-btn" onclick="setLang('zh-TW')">繁體中文</button>
+        <button id="btn-ja" class="lang-btn" onclick="setLang('ja')">日本語</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <span class="badge" data-lang="en">Privacy Policy &middot; Google Play Data Safety Profile B</span>
+      <span class="badge" data-lang="ko">개인정보처리방침 &middot; Google Play Data Safety Profile B</span>
+      <span class="badge" data-lang="zh-TW">隱私權政策 &middot; Google Play Data Safety Profile B</span>
+      <span class="badge" data-lang="ja">プライバシーポリシー &middot; Google Play Data Safety Profile B</span>
+
+      <h1 data-lang="en">Privacy Policy &mdash; Duty Free &amp; Customs Calculator</h1>
+      <h1 data-lang="ko">개인정보처리방침 &mdash; 면세 한도 관세 계산기 · 일본 면세 환급 쇼핑</h1>
+      <h1 data-lang="zh-TW">隱私權政策 &mdash; 免稅限額與關稅計算機</h1>
+      <h1 data-lang="ja">プライバシーポリシー &mdash; 海外旅行の免税範囲・関税計算</h1>
+
+      <div data-lang="en">
+        <p>
+          <strong>Jisik Gongbang</strong> (&ldquo;we&rdquo;, &ldquo;our&rdquo;, or &ldquo;us&rdquo;) provides this Privacy Policy for the Android application
+          <strong>&ldquo;Duty Free &amp; Customs Calculator&rdquo;</strong> (package ID: <code>com.knowledgestudio.global.app_07_dutyfree_customs</code>, &ldquo;the App&rdquo;).
+        </p>
+        <div class="info-box">
+          <strong>Effective Date:</strong> December 16, 2026 (<code>v1.0.0+1</code>)<br>
+          <strong>Zero Play Billing &amp; Minimal Permissions:</strong> 100% free Android app (<code>com.android.vending.BILLING</code> = 0; no account sign-in; no <code>READ_MEDIA_IMAGES</code>, <code>CAMERA</code>, or <code>USE_EXACT_ALARM</code> permissions).
+        </div>
+
+        <h2>1. On-Device Local Processing &amp; Zero Developer Server Storage</h2>
+        <ul>
+          <li><strong>No Account &amp; Zero Backend Storage (0B):</strong> The App requires no login, passport number, or payment card. Your 6-country duty-free calculations, shopping lists, Japan Nov 2026 refund logs, and settings are stored strictly on your device (<code>SharedPreferences</code> / app-private files).</li>
+          <li><strong>On-Device Receipt OCR &amp; Permissionless Photo Picker:</strong> When you select receipt photos via the Android System Photo Picker, downsampling and 4-script ML Kit text recognition (Latin, Korean, Japanese, Chinese) execute locally on your device.</li>
+          <li><strong>Optional Reward-Unlocked AI Precision Scan (Ephemeral TLS Transit, 0B Stored):</strong> Only when you explicitly trigger an AI Precision Scan, the preprocessed receipt image is transmitted ephemerally over HTTPS/TLS to parse structured items and prices and is immediately discarded without disk/database retention or model training.</li>
+          <li><strong>User-Initiated Exports:</strong> PDF, UTF-8 BOM CSV, and JSON backup exports run locally and are shared solely via your explicit action through the Android Share Sheet or Print Spooler.</li>
+        </ul>
+
+        <h2>2. Google AdMob &amp; EU UMP 4.0.0 (Data Safety Profile B)</h2>
+        <p>
+          The App integrates <strong>Google Mobile Ads SDK (<code>play-services-ads:25.5.0</code>)</strong>, <strong>Google User Messaging Platform (<code>UMP 4.0.0</code>)</strong>, and <code>androidx.webkit:webkit:1.18.0</code> to display adaptive banners on read-only summary tabs and optional rewarded ads (24h banner-hide pass or AI scan +2 credits). Banners are suppressed during input/modal editing and Phase 1 interstitials are disabled.
+        </p>
+        <ul>
+          <li><strong>Automatically Collected &amp; Shared by Google Mobile Ads SDK (Encrypted in Transit via TLS):</strong>
+            <ul>
+              <li><strong>Device or other IDs:</strong> Android Advertising ID (<code>AD_ID</code> via <code>com.google.android.gms.permission.AD_ID</code>) and App set ID.</li>
+              <li><strong>Approximate location:</strong> Coarse location derived from IP address.</li>
+              <li><strong>App interactions:</strong> Ad impressions, clicks, and rewarded ad completions.</li>
+              <li><strong>App info and performance:</strong> Ad SDK crash logs and diagnostics.</li>
+            </ul>
+          </li>
+          <li><strong>Purposes:</strong> Advertising or marketing, analytics, fraud prevention, security, and compliance.</li>
+          <li><strong>User Controls &amp; Opt-Out:</strong>
+            <ul>
+              <li>Reset or delete your Advertising ID or opt out of personalized ads anytime in Android <em>Settings &gt; Google &gt; Ads</em>.</li>
+              <li>EEA, UK, and Swiss users receive a 3-button Google UMP consent dialog (<code>Consent</code> / <code>Manage options</code> / <code>Do not consent</code>) and may update or withdraw consent anytime under <em>Settings &gt; Privacy Options</em> inside the App.</li>
+            </ul>
+          </li>
+          <li>Google privacy references: <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">How Google uses information from sites or apps that use our services</a> &middot; <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google Privacy Policy</a></li>
+        </ul>
+
+        <h2>3. Non-Government Independent Calculator Disclaimer &amp; Official Sources</h2>
+        <p>
+          This App is an independent reference calculator and is <strong>NOT affiliated with, endorsed by, or representing any government or customs authority</strong>. It provides no financial, banking, remittance, or loan services. Always verify final customs determinations with official portals:
+        </p>
+        <ul>
+          <li>South Korea (KCS): <a href="https://www.customs.go.kr/kcs/cm/cntnts/cntntsView.do?mi=2837&amp;cntntsId=829" target="_blank" rel="noopener">customs.go.kr</a></li>
+          <li>Taiwan (Customs Administration): <a href="https://web.customs.gov.tw/taipei/singlehtml/3130?cntId=cus2_156932_3130" target="_blank" rel="noopener">web.customs.gov.tw</a></li>
+          <li>Japan (Customs &amp; MLIT Tax-Free Nov 2026): <a href="https://www.customs.go.jp/tetsuzuki/c-answer/keitaibetsuso/7105_jr.htm" target="_blank" rel="noopener">customs.go.jp</a> &middot; <a href="https://www.mlit.go.jp/kankocho/tax-free/page01_000001_00021.html" target="_blank" rel="noopener">mlit.go.jp</a></li>
+          <li>United States (CBP): <a href="https://www.cbp.gov/travel/international-visitors/kbyg/types-exemptions" target="_blank" rel="noopener">cbp.gov</a></li>
+          <li>Australia (ABF): <a href="https://www.abf.gov.au/entering-and-leaving-australia/duty-free" target="_blank" rel="noopener">abf.gov.au</a></li>
+          <li>United Kingdom (GOV.UK): <a href="https://www.gov.uk/bringing-goods-into-uk-personal-use/arriving-in-Great-Britain" target="_blank" rel="noopener">gov.uk</a></li>
+        </ul>
+
+        <h2>4. Target Audience (18+) &amp; Contact</h2>
+        <p>This App is intended for adult travelers (18+) and does not knowingly collect personal data from children under 13 (or applicable local age).</p>
+        <div class="info-box">
+          <strong>Operator:</strong> Jisik Gongbang (Business Reg. No.: 874-15-02757 / D-U-N-S&reg;: 697010594)<br>
+          <strong>Representative / DPO:</strong> Bonyeop Koo (KOO BONYEOP)<br>
+          <strong>Address:</strong> 65 Naesong-gil, Yeondong-myeon, Sejong-si, 30069, Republic of Korea<br>
+          <strong>Contact Email:</strong> <a href="mailto:ddumwork@gmail.com">ddumwork@gmail.com</a>
+        </div>
+      </div>
+
+      <div data-lang="ko">
+        <p>
+          <strong>지식공방(Jisik Gongbang)</strong>은 Android 애플리케이션 <strong>「면세 한도 관세 계산기 · 일본 면세 환급 쇼핑」</strong> (패키지 ID: <code>com.knowledgestudio.global.app_07_dutyfree_customs</code>)의 개인정보 처리 및 Google Play Data Safety Profile B 준수 사항을 안내합니다.
+        </p>
+        <div class="info-box">
+          <strong>시행일자:</strong> 2026년 12월 16일 (<code>v1.0.0+1</code>)<br>
+          <strong>무과금·최소 권한 원칙:</strong> 인앱결제(<code>BILLING</code>) 0건 · 회원가입 없음 · 광역 미디어/카메라/정확 알람 권한 미요구
+        </div>
+        <h2>1. 100% 온디바이스 로컬 처리 및 개발자 서버 저장 0B</h2>
+        <ul>
+          <li><strong>서버 저장 0B:</strong> 6개국 면세·관세 계산, 쇼핑 장부, 일본 2026 사후환급 기록, JSON 백업은 기기 내부에만 저장되며 개발자 서버에 보관되지 않습니다.</li>
+          <li><strong>무권한 사진 선택기 &amp; 온디바이스 OCR:</strong> Android System Photo Picker로 선택한 영수증 사진은 기기 내에서 축소 및 ML Kit 텍스트 인식 처리됩니다.</li>
+          <li><strong>선택형 AI 정밀 스캔(일시 HTTPS 전송 후 즉시 파기):</strong> 사용자가 직접 AI 정밀 스캔을 요청한 경우에만 전처리 이미지를 TLS 암호화로 일시 전송해 품목 JSON을 추출하고 서버 디스크 저장이나 학습 없이 즉시 파기합니다.</li>
+          <li><strong>사용자 주도 내보내기:</strong> PDF·UTF-8 BOM CSV·JSON 내보내기는 사용자가 직접 버튼을 눌렀을 때만 OS 공유 시트 또는 Print Spooler로 전달됩니다.</li>
+        </ul>
+        <h2>2. Google AdMob &amp; EU UMP 4.0.0 안내 (Profile B)</h2>
+        <ul>
+          <li><strong>자동 수집·공유 4종 (전 구간 TLS 암호화):</strong> Google Mobile Ads SDK(<code>play-services-ads:25.5.0</code>)가 광고 게재·빈도 제한·부정 클릭 방지·진단 목적으로 <code>AD_ID</code>/App set ID, IP 기반 대략적 위치, 앱 상호작용, 충돌/진단 로그를 수집·공유합니다.</li>
+          <li><strong>동의 및 거부:</strong> Android <em>설정 &gt; Google &gt; 광고</em>에서 광고 ID 재설정/삭제가 가능하며, EEA/UK/스위스 이용자는 3버튼 UMP 동의 창 및 앱 내 개인정보 보호 옵션에서 언제든 변경·철회할 수 있습니다.</li>
+        </ul>
+        <h2>3. 비정부 독립 계산기 면책 및 공식 세관 출처</h2>
+        <p>본 앱은 비정부 독립 참고 계산기이며 어떠한 정부 기관·세관과도 제휴·대표 관계가 없고 금융 서비스를 제공하지 않습니다. 공식 출처: 대한민국 관세청(customs.go.kr), 대만 관무서(web.customs.gov.tw), 일본 세관/관광청(customs.go.jp / mlit.go.jp), 미국 CBP(cbp.gov), 호주 ABF(abf.gov.au), 영국 GOV.UK(gov.uk).</p>
+        <div class="info-box">
+          <strong>운영자:</strong> 지식공방 (Jisik Gongbang · 대표 Bonyeop Koo · 사업자등록번호 874-15-02757 · D-U-N-S&reg; 697010594)<br>
+          <strong>주소:</strong> 세종특별자치시 연동면 내송길 65 (30069) &middot; <strong>문의:</strong> <a href="mailto:ddumwork@gmail.com">ddumwork@gmail.com</a>
+        </div>
+      </div>
+
+      <div data-lang="zh-TW">
+        <p>
+          <strong>Jisik Gongbang</strong> 針對 Android 應用程式 <strong>「免稅限額與關稅計算機｜日本退稅試算・海外購物記帳清單」</strong>（套件名稱：<code>com.knowledgestudio.global.app_07_dutyfree_customs</code>）說明隱私權保護與 Google Play Data Safety Profile B 揭露事項。
+        </p>
+        <div class="info-box">
+          <strong>生效日期：</strong> 2026年12月16日（<code>v1.0.0+1</code>）<br>
+          <strong>無內購與最小權限：</strong> 無 Google Play 內購（<code>BILLING</code> = 0）、無需登入帳號、不要求儲存空間廣域媒體或相機權限。
+        </div>
+        <ul>
+          <li><strong>本機離線處理（伺服器 0B 留存）：</strong> 六國入境免稅試算、2026 日本退稅紀錄、本機收據 OCR 與 PDF/CSV/JSON 匯出皆於裝置端執行。僅於您主動點選「AI 精準掃描」時透過 HTTPS/TLS 暫時傳送前處理影像並於解析後立即銷毀，不保留於伺服器。</li>
+          <li><strong>Google AdMob 與 EU UMP 4.0.0（Data Safety Profile B）：</strong> 唯讀摘要分頁顯示適應型橫幅並提供自願觀看獎勵廣告（隱藏橫幅 24 小時或 AI 掃描點數）。Google Mobile Ads SDK 透過 TLS 收集並分享廣告 ID（<code>AD_ID</code>）、IP 概略位置、應用程式互動與當機/診斷日誌，供廣告投放、頻率控管與防詐欺之用。您可隨時於 Android「設定 &gt; Google &gt; 廣告」重設或刪除廣告 ID，EEA/英國/瑞士使用者亦可於應用程式內隱私選項變更或撤回同意。</li>
+          <li><strong>非政府獨立免責聲明：</strong> 本應用程式為獨立開發之民間試算工具，與財政部關務署或任何國家海關及政府機關無任何關聯或代表關係，亦不提供金融服務。實際標準請以台灣關務署（web.customs.gov.tw）、日本稅關/觀光廳（customs.go.jp / mlit.go.jp）、韓國關稅廳（customs.go.kr）、美國 CBP（cbp.gov）、澳洲 ABF（abf.gov.au）及英國 GOV.UK（gov.uk）最新公告為準。</li>
+          <li><strong>聯絡方式：</strong> Jisik Gongbang（代表人：Bonyeop Koo）&middot; 65 Naesong-gil, Yeondong-myeon, Sejong-si, 30069, Republic of Korea &middot; <a href="mailto:ddumwork@gmail.com">ddumwork@gmail.com</a></li>
+        </ul>
+      </div>
+
+      <div data-lang="ja">
+        <p>
+          <strong>Jisik Gongbang（知識工房）</strong>は、Android アプリ<strong>「海外旅行の免税範囲・関税計算｜お土産と酒・たばこ計算機」</strong>（パッケージ ID：<code>com.knowledgestudio.global.app_07_dutyfree_customs</code>）における利用者情報の取扱いについて以下のとおり定めます。
+        </p>
+        <div class="info-box">
+          <strong>施行日：</strong> 2026年12月16日（<code>v1.0.0+1</code>）<br>
+          <strong>無課金・最小権限：</strong> アプリ内課金（<code>BILLING</code>）0件、アカウント登録不要、写真広域アクセス権限・カメラ・正確なアラーム権限不使用。
+        </div>
+        <ul>
+          <li><strong>端末内処理とサーバー保存 0B：</strong> 6カ国免税計算、2026年11月日本免税リファンド試算、端末内レシートOCR、PDF/CSV/JSON 書き出しは端末内で完結します。ユーザーが明示的に「AI精密スキャン」を実行した場合のみ、前処理画像を HTTPS/TLS で一時送信し解析直後に破棄します（サーバー保存・学習利用 0B）。</li>
+          <li><strong>Google AdMob・EU UMP 4.0.0（電気通信事業法第27条の12／Data Safety Profile B）：</strong> 読み取り専用タブ下部の適応型バナーおよび任意のリワード動画広告のため、Google Mobile Ads SDK が TLS 暗号化通信により広告 ID（<code>AD_ID</code>）・IP ベースのおおよその位置・アプリ操作履歴・クラッシュ／診断ログを送信・共有します。Android 設定「Google &gt; 広告」またはアプリ内プライバシー設定からオプトアウト・同意撤回が可能です。</li>
+          <li><strong>非政府ツール免責と公式出典：</strong> 本アプリは非政府の独立試算ツールであり、日本の税関・観光庁や各国政府機関とは提携・代表関係にありません（金融サービス非提供）。最新規定は日本税関（customs.go.jp）、観光庁（mlit.go.jp）、韓国関税庁（customs.go.kr）、台湾関務署（web.customs.gov.tw）、米国 CBP（cbp.gov）、豪州 ABF（abf.gov.au）、英国 GOV.UK（gov.uk）をご確認ください。</li>
+          <li><strong>お問い合わせ：</strong> Jisik Gongbang（代表者：Bonyeop Koo）&middot; 65 Naesong-gil, Yeondong-myeon, Sejong-si, 30069, Republic of Korea &middot; <a href="mailto:ddumwork@gmail.com">ddumwork@gmail.com</a></li>
+        </ul>
+      </div>
+
+      <div class="meta-footer">
+        <strong>URL:</strong> https://koo-by.github.io/privacy_global_app07dutyfreecustoms_android.html &middot;
+        <strong>Last Updated:</strong> 2026-12-16
+      </div>
+    </div>
+  </main>
+
+  <script>
+    function setLang(lang) {
+      var supported = ['en', 'ko', 'zh-TW', 'ja'];
+      if (supported.indexOf(lang) === -1) lang = 'en';
+      document.body.className = 'lang-' + lang;
+      document.documentElement.lang = lang;
+      for (var i = 0; i < supported.length; i++) {
+        var btn = document.getElementById('btn-' + supported[i]);
+        if (btn) btn.classList.toggle('active', supported[i] === lang);
+      }
+    }
+    (function() {
+      var params = new URLSearchParams(window.location.search);
+      var qLang = params.get('lang');
+      if (qLang === 'en' || qLang === 'ko' || qLang === 'zh-TW' || qLang === 'ja') {
+        setLang(qLang);
+      }
+    })();
+  </script>
+</body>
+</html>
