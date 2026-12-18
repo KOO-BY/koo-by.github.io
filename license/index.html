@@ -770,7 +770,7 @@
         overflow-y: visible;
       }
       .map-floating-summary { display: none; }
-      .brand-title { font-size: 13.5px; gap: 5px; }
+      .brand-title { font-size: 13.5px; gap: 5px; white-space: nowrap; }
       .mobile-map-toggle {
         display: inline-flex;
         align-items: center;
@@ -799,11 +799,11 @@
         <div class="brand-row">
           <div class="brand-title">
             <span class="brand-badge">세종 여권</span>
-            <span>방문 발급 무차량 코스</span>
+            <span>여권 길찾기</span>
           </div>
           <div style="display:flex; gap:5px; align-items:center; flex-shrink:0;">
             <button class="mobile-map-toggle" id="toggleMapBtn" type="button">🗺️ 지도 접기</button>
-            <button class="alert-pill" id="holidayJumpBtn" type="button">12월 일정·수수료</button>
+            <button class="alert-pill" id="holidayJumpBtn" type="button">12월 일정</button>
           </div>
         </div>
 
@@ -824,15 +824,15 @@
           <div class="flow-pills" role="group" aria-label="여권 접수 코스 선택">
             <button type="button" class="flow-pill active" data-flow="flowA">
               <span class="fp-kicker">추천 · 사진 촬영</span>
-              <span class="fp-title">줌이미지 → 조치원읍</span>
+              <span class="fp-title">줌이미지 → 조치원</span>
             </button>
             <button type="button" class="flow-pill warn" data-flow="flowB">
               <span class="fp-kicker">사진 보유 · 최단</span>
-              <span class="fp-title">조치원읍 센터 직행</span>
+              <span class="fp-title">조치원읍 직행</span>
             </button>
             <button type="button" class="flow-pill alt" data-flow="flowC">
               <span class="fp-kicker">보람동 · 수요일야간</span>
-              <span class="fp-title">세종시청 본청 (340)</span>
+              <span class="fp-title">세종시청 (340)</span>
             </button>
           </div>
 
@@ -2032,7 +2032,16 @@
       if (!collapsed) setTimeout(() => map.invalidateSize(), 260);
     });
 
-    // Init
+    // Init & Resize sync
+    let resizeTimer = null;
+    window.addEventListener("resize", () => {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(() => {
+        map.invalidateSize();
+        if (currentTab === "routes") renderRoutesTab();
+        else if (currentTab === "overview") renderOverviewTab();
+      }, 180);
+    });
     renderRoutesTab();
   </script>
 </body>
