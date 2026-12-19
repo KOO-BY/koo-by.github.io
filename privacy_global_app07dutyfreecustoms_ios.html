@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Expires" content="0">
+  <title>Privacy Policy (iOS) | Duty-Free &amp; Customs - Jisik Gongbang</title>
+  <style>
+    :root {
+      --bg: #f7f9fb;
+      --card: #ffffff;
+      --text: #191c1e;
+      --muted: #3e4947;
+      --accent: #0f766e;
+      --accent-blue: #006399;
+      --border: #e2e8f0;
+      --badge-bg: #ccfbf1;
+      --badge-text: #0f766e;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans KR", "Noto Sans TC", "Noto Sans JP", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.75;
+    }
+    main { max-width: 880px; margin: 36px auto; padding: 0 20px 48px; }
+    .topbar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 18px; }
+    .nav { display: flex; gap: 16px; flex-wrap: wrap; align-items: center; }
+    .nav a { color: var(--accent-blue); text-decoration: none; font-weight: 700; font-size: 14px; }
+    .nav a:hover { text-decoration: underline; }
+    .lang-switch { display: inline-flex; background: #e2e8f0; border-radius: 999px; padding: 3px; gap: 2px; flex-wrap: wrap; }
+    .lang-btn { border: none; background: transparent; padding: 5px 12px; border-radius: 999px; font-size: 12.5px; font-weight: 700; color: #334155; cursor: pointer; }
+    .lang-btn.active { background: #ffffff; color: #191c1e; box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 32px; box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04); margin-bottom: 24px; }
+    h1 { font-size: 24px; margin: 0 0 12px; color: var(--text); line-height: 1.4; }
+    h2 { font-size: 18px; margin: 28px 0 12px; border-left: 4px solid var(--accent); padding-left: 12px; color: var(--text); }
+    p, li { color: var(--muted); font-size: 15px; margin: 8px 0; }
+    ul { padding-left: 22px; margin: 8px 0 16px; }
+    a { color: var(--accent-blue); text-decoration: none; font-weight: 600; }
+    a:hover { text-decoration: underline; }
+    code { background: #f1f5f9; padding: 2px 6px; border-radius: 6px; font-size: 13.5px; color: #0f172a; }
+    .badge { display: inline-block; background: var(--badge-bg); color: var(--badge-text); font-size: 12px; font-weight: 700; padding: 3px 10px; border-radius: 999px; margin-bottom: 8px; border: 1px solid #99f6e4; }
+    .info-box { background: #f0fdfa; border-left: 4px solid var(--accent); padding: 14px 18px; border-radius: 8px; margin: 14px 0; font-size: 14.5px; color: #134e4a; }
+    .lang-section { display: none; }
+    .lang-section.active { display: block; }
+    footer { text-align: center; font-size: 13px; color: #64748b; margin-top: 24px; }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="topbar">
+      <nav class="nav">
+        <a href="terms.html">Terms of Service</a>
+        <a href="tokushoho.html">Commercial Disclosure</a>
+        <a href="dutyfree-customs/">Web Calculator</a>
+      </nav>
+      <div class="lang-switch" role="tablist" aria-label="Language">
+        <button class="lang-btn active" type="button" onclick="setLang('en')">English</button>
+        <button class="lang-btn" type="button" onclick="setLang('ko')">한국어</button>
+        <button class="lang-btn" type="button" onclick="setLang('zh-TW')">繁體中文</button>
+        <button class="lang-btn" type="button" onclick="setLang('ja')">日本語</button>
+      </div>
+    </div>
+
+    <article class="card">
+      <section id="sec-en" class="lang-section active">
+        <span class="badge">Apple App Privacy: Data Not Collected (Profile A)</span>
+        <h1>Privacy Policy (iOS) — Duty-Free &amp; Customs</h1>
+        <p><strong>Effective Date:</strong> December 19, 2026 | <strong>Operator:</strong> Jisik Gongbang (Bonyeop Koo) | <strong>Bundle ID:</strong> <code>com.knowledgestudio.global.app07DutyfreeCustoms</code></p>
+        <div class="info-box">
+          <strong>Summary:</strong> Duty-Free &amp; Customs for iOS does not collect, track, sell, or share any personal data. <code>NSPrivacyTracking</code> is set to <code>false</code>, there are zero advertising SDKs, and zero receipt images are ever uploaded to external servers.
+        </div>
+        <h2>1. Data Not Collected</h2>
+        <ul>
+          <li>No account registration, login, analytics SDK, crash-reporting SDK, or advertising identifier (IDFA) is used.</li>
+          <li>All trips, shopping items, currency overrides, and reminder schedules remain exclusively inside local device storage (<code>UserDefaults</code> / app sandbox).</li>
+        </ul>
+        <h2>2. On-Device Receipt Scanning (Apple Vision OCR)</h2>
+        <ul>
+          <li>Camera capture requires <code>NSCameraUsageDescription</code> only when you tap Scan. Photo selection uses Apple's permissionless <code>PHPickerViewController</code>.</li>
+          <li>Text recognition runs 100% on-device using Apple's built-in <code>Vision</code> framework (<code>VNRecognizeTextRequest</code>). Temporary camera images stored in the app cache are deleted automatically right after recognition.</li>
+        </ul>
+        <h2>3. Exchange Rates &amp; External Links</h2>
+        <ul>
+          <li>Optional public exchange-rate reference updates fetch anonymous rate tables with zero user identifiers; offline bundled rates always work without network access.</li>
+          <li>Official customs agency reference links open in your external browser only when tapped.</li>
+        </ul>
+        <h2>4. In-App Purchases (Apple StoreKit 2)</h2>
+        <ul>
+          <li>All subscriptions and Lifetime unlocks are processed solely by Apple App Store via StoreKit 2. Jisik Gongbang never receives your payment card or billing details.</li>
+          <li>Manage or cancel subscriptions anytime via iOS Settings &gt; Apple ID &gt; Subscriptions.</li>
+        </ul>
+        <h2>5. Notifications</h2>
+        <ul>
+          <li>Optional airport/trip reminders are scheduled locally via <code>UNUserNotificationCenter</code>. Declining notification permission never blocks core features or purchases.</li>
+        </ul>
+        <h2>6. Non-Government Disclaimer &amp; Contact</h2>
+        <p>This app is an independent reference calculator and is not affiliated with, endorsed by, or representing any government or customs authority (CBP, ABF, HMRC, KCS, Taiwan Customs, Japan Customs/JTA).</p>
+        <p><strong>Contact:</strong> <a href="mailto:ddumwork@gmail.com">ddumwork@gmail.com</a></p>
+      </section>
+
+      <section id="sec-ko" class="lang-section">
+        <span class="badge">Apple App Privacy: 수집되는 데이터 없음 (Profile A)</span>
+        <h1>개인정보 처리방침 (iOS) — 면세 한도 · 관세 계산기</h1>
+        <p><strong>시행일:</strong> 2026년 12월 19일 | <strong>운영자:</strong> 지식공방 (Bonyeop Koo) | <strong>Bundle ID:</strong> <code>com.knowledgestudio.global.app07DutyfreeCustoms</code></p>
+        <div class="info-box">
+          <strong>핵심 요약:</strong> iOS용 면세 한도 · 관세 계산기는 어떠한 개인정보도 수집·추적·외부 전송하지 않습니다. <code>NSPrivacyTracking=false</code>, 광고 SDK 0건, 영수증 이미지 외부 서버 업로드 0건입니다.
+        </div>
+        <h2>1. 수집하지 않는 정보</h2>
+        <ul>
+          <li>회원가입, 로그인, 분석·추적 SDK, 광고 식별자(IDFA)를 일절 사용하지 않습니다.</li>
+          <li>여정, 구매 품목, 사용자 환율 및 알림 설정은 오직 기기 내부 저장소에만 보관됩니다.</li>
+        </ul>
+        <h2>2. 기기 내 오프라인 영수증 스캔 (Apple Vision OCR)</h2>
+        <ul>
+          <li>카메라 권한(<code>NSCameraUsageDescription</code>)은 영수증 촬영 버튼을 누를 때만 요청하며, 앨범 선택은 무권한 <code>PHPickerViewController</code>를 사용합니다.</li>
+          <li>문자 인식은 Apple 내장 <code>Vision</code> 프레임워크로 100% 기기 내에서 수행되며 임시 촬영 파일은 인식 직후 자동 삭제됩니다.</li>
+        </ul>
+        <h2>3. 인앱결제 (Apple StoreKit 2)</h2>
+        <ul>
+          <li>모든 구독 및 평생 소장 결제는 Apple App Store(StoreKit 2)가 단독 처리하며, 운영자는 결제 카드 정보를 일절 보유하지 않습니다.</li>
+        </ul>
+        <h2>4. 비정부 독립 계산기 안내 및 문의</h2>
+        <p>본 앱은 비정부 독립 계산기이며 어떠한 정부 기관이나 세관과도 제휴·대행·대표 관계가 없습니다.</p>
+        <p><strong>문의:</strong> <a href="mailto:ddumwork@gmail.com">ddumwork@gmail.com</a></p>
+      </section>
+
+      <section id="sec-zh-TW" class="lang-section">
+        <span class="badge">Apple App Privacy：未收集資料 (Profile A)</span>
+        <h1>隱私權政策 (iOS) — 免稅限額與關稅計算機</h1>
+        <p><strong>生效日期：</strong> 2026 年 12 月 19 日 | <strong>營運者：</strong> Jisik Gongbang (Bonyeop Koo)</p>
+        <div class="info-box">
+          <strong>摘要：</strong> iOS 版應用程式不收集、追蹤或分享任何個人資料（<code>NSPrivacyTracking=false</code>），無任何廣告 SDK，也不會將收據影像上傳至外部伺服器。
+        </div>
+        <h2>1. 本機離線處理與 Apple Vision OCR</h2>
+        <p>所有行程、購物清單、設定與收據掃描（採用 Apple 內建 Vision 架構）皆 100% 於裝置本機離線完成；暫存拍攝影像會於辨識完成後自動刪除。</p>
+        <h2>2. App 內購買與聯絡方式</h2>
+        <p>所有訂閱與永久方案皆由 Apple App Store（StoreKit 2）獨立處理。本應用程式為非政府獨立試算工具，與任何政府機關或海關無關聯。</p>
+        <p><strong>聯絡信箱：</strong> <a href="mailto:ddumwork@gmail.com">ddumwork@gmail.com</a></p>
+      </section>
+
+      <section id="sec-ja" class="lang-section">
+        <span class="badge">Apple App Privacy：データ未収集 (Profile A)</span>
+        <h1>プライバシーポリシー (iOS) — 海外旅行の免税範囲・関税計算</h1>
+        <p><strong>施行日：</strong> 2026年12月19日 | <strong>運営者：</strong> Jisik Gongbang (Bonyeop Koo)</p>
+        <div class="info-box">
+          <strong>概要：</strong> iOS版は個人データを一切収集・追跡・共有しません（<code>NSPrivacyTracking=false</code>）。広告SDKゼロ、レシート画像の外部サーバー送信ゼロで動作します。
+        </div>
+        <h2>1. 端末内オフライン処理（Apple Vision OCR）</h2>
+        <p>旅程・買物リスト・設定およびレシート読取（Apple標準Visionフレームワーク）は100%端末内で完結し、一時カメラファイルは認識後ただちに削除されます。</p>
+        <h2>2. アプリ内課金および免責事項</h2>
+        <p>定期購入・買い切り決済はすべてApple App Store（StoreKit 2）が処理します。本アプリは非政府の独立した計算ツールであり、税関当局・政府機関とは一切関係ありません。</p>
+        <p><strong>お問い合わせ：</strong> <a href="mailto:ddumwork@gmail.com">ddumwork@gmail.com</a></p>
+      </section>
+    </article>
+
+    <footer>&copy; 2026 Jisik Gongbang (Bonyeop Koo). All rights reserved.</footer>
+  </main>
+  <script>
+    function setLang(code) {
+      document.querySelectorAll('.lang-section').forEach(s => s.classList.remove('active'));
+      document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
+      const target = document.getElementById('sec-' + code) || document.getElementById('sec-en');
+      if (target) target.classList.add('active');
+      const map = { 'en': 0, 'ko': 1, 'zh-TW': 2, 'ja': 3 };
+      const btns = document.querySelectorAll('.lang-btn');
+      if (btns[map[code]]) btns[map[code]].classList.add('active');
+    }
+  </script>
+</body>
+</html>

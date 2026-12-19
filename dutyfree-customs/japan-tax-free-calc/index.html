@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Japan Tax Free Calc — Free Web Tool — Duty Free &amp; Customs Calculator</title>
+  <meta name="description" content="100% browser-side japan tax free calc utility with instant offline calculation.">
+  <link rel="canonical" href="https://koo-by.github.io/dutyfree-customs/japan-tax-free-calc/">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Japan Tax Free Calc — Free Web Tool", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "url": "https://koo-by.github.io/dutyfree-customs/japan-tax-free-calc/", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does Japan Tax Free Calc — Free Web Tool upload my inputs?", "acceptedAnswer": {"@type": "Answer", "text": "No. Everything runs 100% locally in your browser without server transmission."}}, {"@type": "Question", "name": "How does this tool complement the Duty Free & Customs Calculator iOS app?", "acceptedAnswer": {"@type": "Answer", "text": "The web tool handles single quick checks, while the native app provides saved templates, multi-item history, and PDF export."}}]}</script>
+  <link rel="stylesheet" href="../shared/funnel-base.css">
+</head>
+<body class="lang-en">
+  <div class="wf-wrap">
+    <div class="wf-topbar">
+      <a class="brand-link" href="../">← Duty Free &amp; Customs Calculator Hub</a>
+      <div id="lang-tabs-mount"></div>
+    </div>
+
+    <nav class="wf-nav" aria-label="Companion Web Tools">
+      <a class="wf-pill" href="../">Hub</a><a class="wf-pill" href="../customs-duty-calc/">customs-duty-calc</a><a class="wf-pill active" href="../japan-tax-free-calc/">japan-tax-free-calc</a><a class="wf-pill" href="../allowance-checker/">allowance-checker</a><a class="wf-pill" href="../fx-shopping-calc/">fx-shopping-calc</a>
+    </nav>
+
+    <section class="wf-card">
+      <h1>
+        <span data-lang="en">Japan Tax Free Calc — Free Web Tool</span>
+        <span data-lang="ko">Japan Tax Free Calc 무료 웹 도구 (목표 달성 페이스 플래너)</span>
+      </h1>
+      <p>
+        <span data-lang="en">100% browser-side japan tax free calc utility with instant offline calculation.</span>
+        <span data-lang="ko">100% 브라우저 온디바이스 Japan Tax Free Calc 무료 웹 도구입니다.</span>
+      </p>
+      <div class="tool-input-row">
+        <input id="wf-val-a" type="number" value="100" aria-label="Base value">
+        <input id="wf-val-b" type="number" value="15" aria-label="Adjustment percent">
+      </div>
+      <div id="wf-calc-out" class="tool-result">Preview: 115.00</div>
+    </section>
+
+    <section class="wf-card">
+      <h2>
+        <span data-lang="en">Need full offline history &amp; multi-export? Get Duty Free &amp; Customs Calculator</span>
+        <span data-lang="ko">오프라인 보관함·일괄 내보내기·고급 서식은 본품 앱에서 완결됩니다</span>
+      </h2>
+      <div class="bridge-grid">
+        <div id="tool-qr-mount" class="qr-box"></div>
+        <div id="tool-cta-mount"></div>
+      </div>
+    </section>
+
+    <div id="f41-mount"></div>
+  </div>
+  <script src="../shared/funnel-core.js"></script>
+  <script>
+    (function() {
+      window.WebFunnelCore.initLanguageTabs("lang-tabs-mount");
+      window.WebFunnelCore.mountQr("tool-qr-mount", "japan-tax-free-calc", { width: 136, height: 136 });
+      window.WebFunnelCore.mountStoreCtas("tool-cta-mount", "japan-tax-free-calc");
+      window.WebFunnelCore.mountDisclaimer("f41-mount");
+      var inpA = document.getElementById("wf-val-a");
+      var inpB = document.getElementById("wf-val-b");
+      var outEl = document.getElementById("wf-calc-out");
+      function recalc() {
+        var a = parseFloat(inpA.value || "0") || 0;
+        var b = parseFloat(inpB.value || "0") || 0;
+        outEl.textContent = "Preview: " + (a * (1 + b / 100)).toFixed(2);
+      }
+      if (inpA && inpB) {
+        inpA.addEventListener("input", recalc);
+        inpB.addEventListener("input", recalc);
+      }
+    })();
+  </script>
+</body>
+</html>
