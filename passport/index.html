@@ -181,7 +181,7 @@
     /* Flow selector pills */
     .flow-pills {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(2, 1fr);
       gap: 6px;
       margin-bottom: 8px;
     }
@@ -826,17 +826,13 @@
           </div>
 
           <div class="flow-pills" role="group" aria-label="여권 접수 코스 선택">
-            <button type="button" class="flow-pill active" data-flow="flowA">
-              <span class="fp-kicker">추천 · 사진 촬영</span>
-              <span class="fp-title">줌이미지 → 조치원</span>
+            <button type="button" class="flow-pill active" data-flow="flowJochiwon">
+              <span class="fp-kicker">추천 · 최단 직행</span>
+              <span class="fp-title">조치원읍센터 (2구간)</span>
             </button>
-            <button type="button" class="flow-pill warn" data-flow="flowB">
-              <span class="fp-kicker">사진 보유 · 최단</span>
-              <span class="fp-title">조치원읍 직행</span>
-            </button>
-            <button type="button" class="flow-pill alt" data-flow="flowC">
+            <button type="button" class="flow-pill alt" data-flow="flowCityHall">
               <span class="fp-kicker">보람동 · 수요일야간</span>
-              <span class="fp-title">세종시청 (340)</span>
+              <span class="fp-title">세종시청 본청 (340)</span>
             </button>
           </div>
 
@@ -895,7 +891,7 @@
         short: "조치원역",
         lat: 36.601000, lng: 127.297159,
         poi: "3zv06l,2A7xni,%EC%A1%B0%EC%B9%98%EC%9B%90%EC%97%AD%20%EA%B2%BD%EB%B6%80%EC%84%A0,13479763,PLACE_POI",
-        desc: "조치원 대중교통 허브 · 조치원읍행정복지센터 도보 8분(583m) / 줌이미지 도보 3분"
+        desc: "조치원 대중교통 허브 · 조치원읍행정복지센터 도보 8분(583m)"
       },
       jochiwonMkt: {
         name: "조치원전통시장 (북측)",
@@ -915,13 +911,6 @@
         lat: 36.606121, lng: 127.298042,
         desc: "터미널에서 마을버스(4분) 하차 시 복지센터 도보 3분 최소도보 정류장"
       },
-      zoomImg: {
-        name: "줌이미지 (조치원 사진관)",
-        short: "줌이미지",
-        lat: 36.602386, lng: 127.297669,
-        poi: "3zv52s,2A7APL,%EC%A4%8C%EC%9D%B4%EB%AF%B8%EC%A7%80,1386852653,PLACE_POI",
-        desc: "조치원읍 새내로 117 (교리) · 09:00 오픈 · 15분 내 여권사진 인화 · ☎ 044-868-5150"
-      },
       jochiwonCenter: {
         name: "조치원읍행정복지센터 (여권)",
         short: "조치원읍센터",
@@ -933,14 +922,7 @@
         name: "세종시청,시의회,교육청 정류장",
         short: "시청 정류장",
         lat: 36.478121, lng: 127.288206,
-        desc: "내판역 340·18번 / 조치원 991·601번 하차 정류장 (세종시청·세종시사진관 도보 1~2분)"
-      },
-      sejongPhoto: {
-        name: "세종시 사진관 (시청 앞)",
-        short: "세종시사진관",
-        lat: 36.478791, lng: 127.287989,
-        poi: "3zuG5w,2A2pIW,%EC%84%B8%EC%A2%85%EC%8B%9C%20%EC%82%AC%EC%A7%84%EA%B4%80,1322575457,PLACE_POI",
-        desc: "보람동 한누리대로 2144 스마트허브II 1층 114호 · 평일 09:00~19:00 · 시청 도보 1분(49m) · ☎ 044-866-4782"
+        desc: "내판역 340·18번 / 조치원 991·601번 하차 정류장 (세종시청 1층 민원실 도보 3~4분)"
       },
       sejongCityHall: {
         name: "세종특별자치시청 (여권민원실)",
@@ -948,121 +930,18 @@
         lat: 36.480115, lng: 127.288964,
         poi: "3zuInx,2A2sxr,%EC%84%B8%EC%A2%85%ED%8A%B9%EB%B3%84%EC%9E%90%EC%B9%98%EC%8B%9C%EC%B2%AD,21817929,PLACE_POI",
         desc: "보람동 한누리대로 2130 1층 민원실 · 평일 09~18시(점심 교대) · 수요일 야간 18~20시 · ☎ 044-300-2932~2935"
-      },
-      studioEllie: {
-        name: "스튜디오드엘리 (죽림리)",
-        short: "스튜디오드엘리",
-        lat: 36.592730, lng: 127.298670,
-        poi: "3zv7oM,2A7bSu,%EC%8A%A4%ED%8A%9C%EB%94%94%EC%98%A4%EB%93%9C%EC%97%98%EB%A6%AC,1359111882,PLACE_POI",
-        desc: "조치원읍 충현로 40, 5층 · 화수금토 10~18시 / 월·목 13~20시 (월요일 오전 불가!)"
-      },
-      daesanStudio: {
-        name: "대산스튜디오 (죽림리)",
-        short: "대산스튜디오",
-        lat: 36.591580, lng: 127.299066,
-        poi: "3zv8cm,2A78C1,%EB%8C%80%EC%82%B0%EC%8A%A4%ED%8A%9C%EB%94%94%EC%98%A4,20233583,PLACE_POI",
-        desc: "조치원읍 충현로 28, 102호 · 10:00 오픈 · ☎ 044-863-1917"
       }
     };
 
     // 단위 구간 데이터 (네이버지도 2026.12.18 실측 기반)
     const LEGS = {
-      "naepan->zoomImg": {
-        from: "naepan",
-        to: "zoomImg",
-        shortName: "줌이미지",
-        banner: {
-          tone: "info",
-          html: "<strong>1구간: 내판역 → 줌이미지 사진관 (조치원역 앞)</strong><br>아직 새 여권사진이 없거나 면허 때 찍은 사진이 2장 다 소진됐다면, 조치원역 도보 3분 거리의 <strong>줌이미지(09:00 오픈)</strong>에서 15분 만에 찍고 걸어서 5분 만에 여권을 접수할 수 있습니다."
-        },
-        options: [
-          {
-            id: "nz-best",
-            tag: "최적 · 18번/300번",
-            tagClass: "best",
-            duration: "17~20분",
-            meta: "환승 없음 · 도보 4분 · 1,400원",
-            segments: [
-              { type: "walk", label: "1분", flex: 8 },
-              { type: "branch", label: "300(12분) / 18(15분)", flex: 72 },
-              { type: "walk", label: "3분", flex: 20 }
-            ],
-            steps: [
-              { stop: "내판역 정류장", dot: "branch", badges: [{ cls: "branch", txt: "지선 18 (평일 40회)" }, { cls: "branch", txt: "지선 300 (평일 24회)" }], sub: "먼저 오는 버스 탑승 · 300번 약 12분 / 18번 약 15분 이동 · 조치원역 하차" },
-              { stop: "조치원역 하차 → 도보 3분", dot: "walk", badges: [{ cls: "walk", txt: "도보 3분" }], sub: "역 광장 맞은편 새내로 진입 → 줌이미지(새내로 117)" },
-              { stop: "줌이미지 사진관 도착", dot: "end", badges: [], sub: "여권용(3.5×4.5cm) 촬영 · 공식 제출 1매(예비 2매 권장) · 출발 전 ☎ 044-868-5150 영업 확인" }
-            ],
-            tip: "면허 갱신 때 찍은 6개월 이내 흰 배경 여권사진 여분이 이미 남아 있다면, 상단 '사진 보유 · 최단' 코스로 바로 조치원읍센터에 가시면 됩니다. (※ 죽림리 스튜디오드엘리는 월·목 13시 오픈이므로 월요일 오전엔 줌이미지 권장!)",
-            mapLegs: [
-              { from: "naepan", to: "jochiwonSt", type: "branch", label: "18 / 300번" },
-              { from: "jochiwonSt", to: "zoomImg", type: "walk", label: "도보 3분" }
-            ],
-            markers: ["naepan", "jochiwonSt", "zoomImg"]
-          }
-        ]
-      },
-
-      "jochiwonSt->zoomImg": {
-        from: "jochiwonSt",
-        to: "zoomImg",
-        shortName: "줌이미지",
-        banner: {
-          tone: "info",
-          html: "<strong>1구간: 조치원역 → 줌이미지 사진관</strong><br>조치원역 광장에서 새내로 방면 <strong>도보 3분(약 160m)</strong> 거리입니다."
-        },
-        options: [
-          {
-            id: "jz-walk",
-            tag: "도보 바로 이동",
-            tagClass: "walk",
-            duration: "3분",
-            meta: "도보 약 160m · 09:00 오픈",
-            segments: [{ type: "walk", label: "도보 3분", flex: 100 }],
-            steps: [
-              { stop: "조치원역 광장 출발", dot: "walk", badges: [{ cls: "walk", txt: "도보 3분" }], sub: "역 앞 건널목 건너 새내로 117 방면 이동" },
-              { stop: "줌이미지 도착", dot: "end", badges: [], sub: "여권용 컬러사진(3.5×4.5cm) 인화 · ☎ 044-868-5150" }
-            ],
-            tip: "포토샵 과도 보정·치아 노출·흰 배경 그림자는 여권 창구 반려 1위 사유입니다. 반드시 외교부 여권사진 규격 그대로 인화해 달라고 요청하세요.",
-            mapLegs: [{ from: "jochiwonSt", to: "zoomImg", type: "walk", label: "도보 3분" }],
-            markers: ["jochiwonSt", "zoomImg"]
-          }
-        ]
-      },
-
-      "zoomImg->jochiwonCenter": {
-        from: "zoomImg",
-        to: "jochiwonCenter",
-        shortName: "조치원읍센터",
-        banner: {
-          tone: "info",
-          html: "<strong>2구간: 줌이미지 → 조치원읍행정복지센터 (여권 접수)</strong><br>네이버지도 실측 <strong>도보 5분 (339m · 530걸음 · 횡단보도 2회)</strong>으로 버스를 탈 필요 없이 바로 걸어가시면 됩니다!"
-        },
-        options: [
-          {
-            id: "zjc-walk",
-            tag: "추천 · 도보 직진",
-            tagClass: "walk",
-            duration: "5분",
-            meta: "339m · 530걸음 · 횡단보도 2회",
-            segments: [{ type: "walk", label: "도보 5분 (339m)", flex: 100 }],
-            steps: [
-              { stop: "줌이미지 출발 (새내로 북상)", dot: "walk", badges: [{ cls: "walk", txt: "도보 5분" }], sub: "새내로를 따라 북쪽으로 직진 후 새내16길 진입 (평지 339m)" },
-              { stop: "조치원읍행정복지센터 민원실 도착", dot: "end", badges: [], sub: "새내16길 17 (북세종통합행정복지센터) · 신분증+여권사진+카드 제출 · 영문명 KOO BONYEOP 일치 확인!" }
-            ],
-            tip: "조치원읍 창구는 점심시간(12:00~13:00) 업무가 중단될 수 있으니 오전 11:40 이전이나 오후 13:00 이후에 접수하세요. 등기수령(+5,500원) 원할 시 카드로 함께 결제!",
-            mapLegs: [{ from: "zoomImg", to: "jochiwonCenter", type: "walk", label: "도보 5분 (339m)" }],
-            markers: ["zoomImg", "jochiwonCenter"]
-          }
-        ]
-      },
-
       "naepan->jochiwonCenter": {
         from: "naepan",
         to: "jochiwonCenter",
         shortName: "조치원읍센터",
         banner: {
           tone: "info",
-          html: "<strong>1구간: 내판역 → 조치원읍행정복지센터 (여권 접수 직행)</strong><br>면허 때 찍어둔 6개월 이내 여권사진이 이미 있다면 사진관 없이 바로 옵니다! <strong>18·300번은 '조치원전통시장 북측'</strong> 하차 후 도보 6분이 가장 빠릅니다."
+          html: "<strong>1구간: 내판역 → 조치원읍행정복지센터 (여권 접수 직행)</strong><br>최근 운전면허용 여권규격 사진(3.5×4.5cm·6개월 이내)은 그대로 사용 가능하므로 사진관 없이 바로 갑니다! <strong>18·300번은 '조치원전통시장 북측'</strong> 하차 후 도보 6분이 가장 빠릅니다."
         },
         options: [
           {
@@ -1132,10 +1011,10 @@
             meta: "583m · 911걸음 · 횡단보도 2회",
             segments: [{ type: "walk", label: "도보 8분 (583m)", flex: 100 }],
             steps: [
-              { stop: "조치원역 광장 출발", dot: "walk", badges: [{ cls: "walk", txt: "도보 8분" }], sub: "새내로 방면 북상 → 줌이미지 지나 새내16길 17 진입" },
+              { stop: "조치원역 광장 출발", dot: "walk", badges: [{ cls: "walk", txt: "도보 8분" }], sub: "새내로 방면 북상 → 새내16길 17 진입" },
               { stop: "조치원읍행정복지센터 민원실 도착", dot: "end", badges: [], sub: "여권 접수 창구 (044-301-5104~5106) · 점심 12~13시 피하기" }
             ],
-            tip: "가는 길목에 줌이미지 사진관(새내로 117)이 바로 있어 사진이 없다면 잠깐 들렀다 갈 수 있습니다.",
+            tip: "운전면허 갱신 시 찍은 3.5×4.5cm 여권규격 사진(6개월 이내 원본)만 챙기면 바로 접수 가능합니다.",
             mapLegs: [{ from: "jochiwonSt", to: "jochiwonCenter", type: "walk", label: "도보 8분 (583m)" }],
             markers: ["jochiwonSt", "jochiwonCenter"]
           }
@@ -1225,142 +1104,117 @@
         ]
       },
 
-      // 보람동 세종시청 본청 코스
-      "naepan->sejongPhoto": {
+      // 보람동 세종시청 본청 직행 코스
+      "naepan->sejongCityHall": {
         from: "naepan",
-        to: "sejongPhoto",
-        shortName: "시청·사진관",
+        to: "sejongCityHall",
+        shortName: "세종시청 본청",
         banner: {
           tone: "info",
-          html: "<strong>1구간: 내판역 → 세종시청 앞 (세종시 사진관)</strong><br>내판역에서 <strong>간선 340번(35분) · 지선 18번(44분)</strong>이 보람동 시청 앞까지 <strong>환승 없이 직통</strong>으로 갑니다! (300번은 시청 안 감 주의!)"
+          html: "<strong>1구간: 내판역 → 세종시청 본청 (1층 여권민원실 직행)</strong><br>내판역에서 <strong>간선 340번(37분) · 지선 18번(46분)</strong>이 보람동 시청 앞까지 <strong>환승 없이 직통</strong>으로 갑니다! (300번은 시청 안 감 주의!)"
         },
         options: [
           {
             id: "ns-340",
             tag: "최소시간 · 340번 직통",
             tagClass: "best",
-            duration: "35분",
-            meta: "무환승 직통 · 도보 3분 · 1,400원",
+            duration: "37분",
+            meta: "무환승 직통 · 도보 4분 · 1,400원",
             segments: [
               { type: "walk", label: "1분", flex: 6 },
-              { type: "trunk", label: "간선 340 (31분)", flex: 84 },
-              { type: "walk", label: "2분", flex: 10 }
+              { type: "trunk", label: "간선 340 (31분)", flex: 80 },
+              { type: "walk", label: "3~4분", flex: 14 }
             ],
             steps: [
               { stop: "내판역 정류장 승차", dot: "trunk", badges: [{ cls: "trunk", txt: "간선 340 (직통)" }], sub: "명학산단·집현동·반곡동 경유 약 31분 이동 (시간표 확인 필수)" },
-              { stop: "세종시청,시의회,교육청,세무서 하차", dot: "walk", badges: [{ cls: "walk", txt: "도보 2분" }], sub: "정류장 바로 옆 스마트허브II 1층 114호 '세종시 사진관' (사진 보유 시 바로 길 건너 시청!)" }
+              { stop: "세종시청,시의회,교육청,세무서 하차", dot: "walk", badges: [{ cls: "walk", txt: "도보 3~4분" }], sub: "한누리대로 횡단보도 건너 세종시청 정문 진입" },
+              { stop: "세종시청 1층 민원실 도착", dot: "end", badges: [], sub: "여권 접수·교부 창구 (044-300-2932~2935) · '세종엔' 앱으로 실시간 대기인원 확인 가능" }
             ],
-            tip: "내판역에서는 300번은 신탄진행이라 시청으로 가지 않습니다. 반드시 340번(최단) 또는 18번을 타세요!",
+            tip: "내판역에서는 300번은 신탄진행이라 시청으로 가지 않습니다. 반드시 340번(최단) 또는 18번을 타세요! (수요일 야간 18~20시 · 점심 교대 유지)",
             mapLegs: [
               { from: "naepan", to: "cityHallStop", type: "trunk", label: "340번 직통 (31분)" },
-              { from: "cityHallStop", to: "sejongPhoto", type: "walk", label: "도보 2분" }
+              { from: "cityHallStop", to: "sejongCityHall", type: "walk", label: "도보 3~4분" }
             ],
-            markers: ["naepan", "cityHallStop", "sejongPhoto"]
+            markers: ["naepan", "cityHallStop", "sejongCityHall"]
           },
           {
             id: "ns-18",
             tag: "대안 · 18번 직통",
             tagClass: "backup",
-            duration: "44분",
+            duration: "46분",
             meta: "무환승 직통 · 부강 경유",
             segments: [
               { type: "walk", label: "1분", flex: 5 },
-              { type: "branch", label: "지선 18 (40분)", flex: 86 },
-              { type: "walk", label: "2분", flex: 9 }
+              { type: "branch", label: "지선 18 (40분)", flex: 82 },
+              { type: "walk", label: "3~4분", flex: 13 }
             ],
             steps: [
               { stop: "내판역 정류장 승차", dot: "branch", badges: [{ cls: "branch", txt: "지선 18 (직통)" }], sub: "부강·집현동 경유 약 40분 이동 · 세종시청,시의회,교육청,세무서 하차" },
-              { stop: "세종시 사진관 / 세종시청 도착", dot: "end", badges: [], sub: "하차 후 도보 2분" }
+              { stop: "세종시청 1층 민원실 도착", dot: "end", badges: [], sub: "하차 후 횡단보도 건너 도보 3~4분" }
             ],
             tip: "340번 배차 간격이 멀고 18번이 바로 온다면 18번 직통을 타시면 됩니다.",
             mapLegs: [
               { from: "naepan", to: "cityHallStop", type: "branch", label: "18번 직통 (40분)" },
-              { from: "cityHallStop", to: "sejongPhoto", type: "walk", label: "도보 2분" }
+              { from: "cityHallStop", to: "sejongCityHall", type: "walk", label: "도보 3~4분" }
             ],
-            markers: ["naepan", "cityHallStop", "sejongPhoto"]
+            markers: ["naepan", "cityHallStop", "sejongCityHall"]
           }
         ]
       },
 
-      "jochiwonSt->sejongPhoto": {
+      "jochiwonSt->sejongCityHall": {
         from: "jochiwonSt",
-        to: "sejongPhoto",
-        shortName: "시청·사진관",
+        to: "sejongCityHall",
+        shortName: "세종시청 본청",
         banner: {
           tone: "info",
-          html: "<strong>1구간: 조치원역 → 세종시청 앞 (보람동)</strong><br>급행 BRT 환승 시 <strong>43~46분</strong>, 991번 직통 이용 시 <strong>54분</strong> 소요됩니다. (수요일 야간 18~20시나 점심 교대 방문 시 활용)"
+          html: "<strong>1구간: 조치원역 → 세종시청 본청 (보람동 직행)</strong><br>급행 BRT 환승 시 <strong>44~46분</strong>, 991번 직통 이용 시 <strong>55분</strong> 소요됩니다. (수요일 야간 18~20시나 점심 교대 방문 시 활용)"
         },
         options: [
           {
             id: "js-brt",
             tag: "최소시간 · 525/509→B4",
             tagClass: "best",
-            duration: "43~45분",
-            meta: "환승 1회 · 도보 4분 · 무료환승",
+            duration: "44~46분",
+            meta: "환승 1회 · 도보 5분 · 무료환승",
             segments: [
               { type: "walk", label: "1분", flex: 6 },
-              { type: "branch", label: "525/509 (12분)", flex: 30 },
+              { type: "branch", label: "525/509 (12분)", flex: 28 },
               { type: "express", label: "BRT B4 (25분)", flex: 54 },
-              { type: "walk", label: "2분", flex: 10 }
+              { type: "walk", label: "3~4분", flex: 12 }
             ],
             steps: [
               { stop: "조치원역 승차 → 오송역 하차", dot: "branch", badges: [{ cls: "branch", txt: "525 (12분)" }, { cls: "express", txt: "509 (9분)" }], sub: "오송역 정류장 하차 후 도보 1분 환승" },
-              { stop: "오송역 → 세종시청,시의회,교육청(중앙)", dot: "express", badges: [{ cls: "express", txt: "급행 B4 (25분)" }], sub: "BRT 전용도로 쾌속 이동 · 하차 후 도보 2~4분" }
+              { stop: "오송역 → 세종시청,시의회,교육청(중앙)", dot: "express", badges: [{ cls: "express", txt: "급행 B4 (25분)" }], sub: "BRT 전용도로 쾌속 이동 · 하차 후 도보 3~4분 세종시청 정문" },
+              { stop: "세종시청 1층 민원실 도착", dot: "end", badges: [], sub: "여권 접수·교부 창구 (044-300-2932~2935) · '세종엔' 앱 대기 조회" }
             ],
-            tip: "조치원역에서 801번→도담동 B7/B1 환승(46분) 또는 욱일아파트 991번→해밀동 B7 환승(45분)도 빠릅니다.",
+            tip: "조치원역에서 801번→도담동 B7/B1 환승(47분) 또는 욱일아파트 991번→해밀동 B7 환승(46분)도 빠릅니다.",
             mapLegs: [
               { from: "jochiwonSt", to: "cityHallStop", type: "express", label: "525/509 → BRT B4 (43분)" },
-              { from: "cityHallStop", to: "sejongPhoto", type: "walk", label: "도보 2분" }
+              { from: "cityHallStop", to: "sejongCityHall", type: "walk", label: "도보 3~4분" }
             ],
-            markers: ["jochiwonSt", "cityHallStop", "sejongPhoto"]
+            markers: ["jochiwonSt", "cityHallStop", "sejongCityHall"]
           },
           {
             id: "js-991",
             tag: "무환승 직통 · 991번",
             tagClass: "backup",
-            duration: "54분",
+            duration: "55분",
             meta: "욱일아파트 승차 · 환승 없음",
             segments: [
               { type: "walk", label: "4분", flex: 10 },
-              { type: "trunk", label: "간선 991 (44분)", flex: 80 },
-              { type: "walk", label: "4분", flex: 10 }
+              { type: "trunk", label: "간선 991 (44분)", flex: 78 },
+              { type: "walk", label: "4~5분", flex: 12 }
             ],
             steps: [
-              { stop: "욱일아파트 정류장(조치원역 도보 4분) → 시청", dot: "trunk", badges: [{ cls: "trunk", txt: "간선 991 (44분)" }], sub: "환승 없이 세종시청,시의회,교육청,세무서 하차 (601번은 68분 소요)" }
+              { stop: "욱일아파트 정류장(조치원역 도보 4분) → 시청", dot: "trunk", badges: [{ cls: "trunk", txt: "간선 991 (44분)" }], sub: "환승 없이 세종시청,시의회,교육청,세무서 하차 후 도보 3~4분 (601번은 68분)" }
             ],
             tip: "환승이 번거로우면 욱일아파트(조치원역 뒤편 방면)에서 991번 직통을 타세요.",
             mapLegs: [
               { from: "jochiwonSt", to: "cityHallStop", type: "trunk", label: "991번 직통 (44분)" },
-              { from: "cityHallStop", to: "sejongPhoto", type: "walk", label: "도보 4분" }
+              { from: "cityHallStop", to: "sejongCityHall", type: "walk", label: "도보 3~4분" }
             ],
-            markers: ["jochiwonSt", "cityHallStop", "sejongPhoto"]
-          }
-        ]
-      },
-
-      "sejongPhoto->sejongCityHall": {
-        from: "sejongPhoto",
-        to: "sejongCityHall",
-        shortName: "세종시청 민원실",
-        banner: {
-          tone: "info",
-          html: "<strong>2구간: 세종시 사진관 → 세종특별자치시청 (1층 민원실)</strong><br>시청 정문 바로 맞은편이라 <strong>도보 1분 (49m · 77걸음 · 횡단보도 1회)</strong> 거리입니다!"
-        },
-        options: [
-          {
-            id: "sp-ch",
-            tag: "도보 1분 (49m)",
-            tagClass: "walk",
-            duration: "1분",
-            meta: "49m · 77걸음 · 횡단보도 1회",
-            segments: [{ type: "walk", label: "도보 1분 (49m)", flex: 100 }],
-            steps: [
-              { stop: "세종시 사진관 (스마트허브II 1층 114호)", dot: "walk", badges: [{ cls: "walk", txt: "도보 1분" }], sub: "한누리대로 횡단보도 1회 건너면 바로 세종시청 정문" },
-              { stop: "세종시청 1층 민원실 도착", dot: "end", badges: [], sub: "여권 접수·교부 창구 (044-300-2932~2935) · '세종엔' 앱으로 실시간 대기인원 확인 가능" }
-            ],
-            tip: "여권사진이 이미 있다면 사진관 방문 없이 정류장에서 바로 시청 1층으로 들어가시면 됩니다. (※ 수요일 야간 18~20시 방문 시 사진관 19시 마감 유의!)",
-            mapLegs: [{ from: "sejongPhoto", to: "sejongCityHall", type: "walk", label: "도보 1분 (49m)" }],
-            markers: ["sejongPhoto", "sejongCityHall"]
+            markers: ["jochiwonSt", "cityHallStop", "sejongCityHall"]
           }
         ]
       },
@@ -1458,43 +1312,25 @@
     // 플로우 정의 (출발지 x 코스)
     const FLOW_DEFS = {
       naepan: {
-        flowA: ["naepan->zoomImg", "zoomImg->jochiwonCenter", "jochiwonCenter->naepan"],
-        flowB: ["naepan->jochiwonCenter", "jochiwonCenter->naepan"],
-        flowC: ["naepan->sejongPhoto", "sejongPhoto->sejongCityHall", "sejongCityHall->naepan"]
+        flowJochiwon: ["naepan->jochiwonCenter", "jochiwonCenter->naepan"],
+        flowCityHall: ["naepan->sejongCityHall", "sejongCityHall->naepan"]
       },
       jochiwon: {
-        flowA: ["jochiwonSt->zoomImg", "zoomImg->jochiwonCenter", "jochiwonCenter->jochiwonSt"],
-        flowB: ["jochiwonSt->jochiwonCenter", "jochiwonCenter->jochiwonSt"],
-        flowC: ["jochiwonSt->sejongPhoto", "sejongPhoto->sejongCityHall", "sejongCityHall->jochiwonSt"]
+        flowJochiwon: ["jochiwonSt->jochiwonCenter", "jochiwonCenter->jochiwonSt"],
+        flowCityHall: ["jochiwonSt->sejongCityHall", "sejongCityHall->jochiwonSt"]
       }
     };
 
     // 전체 추천 코스 비교 카드
     const FULL_COURSES = [
       {
-        id: "course-a",
-        tag: "추천 · 사진관 포함 원스톱",
+        id: "course-jochiwon",
+        tag: "추천 · 사진 지참 최단",
         tagClass: "best",
-        title: "코스 A: 내판역 → 줌이미지(09:00) → 조치원읍센터 → 귀가",
-        summary: "새 여권사진 촬영 + 최단 도보 5분(339m) 여권 접수",
-        nodes: ["내판역 (18/300)", "줌이미지 (도보3분)", "조치원읍센터 (도보5분)", "귀가 (300/18)"],
-        detail: "① 내판역 300/18번(12~15분) → ② 조치원역 앞 줌이미지 여권사진 촬영(15분 인화) → ③ 새내로 북상 도보 5분(339m) 조치원읍행정복지센터 여권 접수 → ④ 전통시장 북측에서 300(13분)/18(16분)번 귀가.",
-        points: ["naepan", "zoomImg", "jochiwonCenter"],
-        legs: [
-          { from: "naepan", to: "jochiwonSt", type: "branch", label: "300 / 18번" },
-          { from: "jochiwonSt", to: "zoomImg", type: "walk", label: "도보 3분" },
-          { from: "zoomImg", to: "jochiwonCenter", type: "walk", label: "도보 5분 (339m)" },
-          { from: "jochiwonCenter", to: "naepan", type: "branch", label: "300 / 18번 귀가" }
-        ]
-      },
-      {
-        id: "course-b",
-        tag: "최단 · 여권사진 이미 보유 시",
-        tagClass: "backup",
-        title: "코스 B: 내판역 → 조치원읍센터 직행 → 귀가",
-        summary: "면허 때 찍은 6개월 이내 사진 여분 보유 시 왕복 1시간 내외 컷",
+        title: "코스 A: 내판역 → 조치원읍센터 직행 → 귀가",
+        summary: "운전면허용 여권규격 사진 그대로 사용 · 왕복 1시간 내외 컷",
         nodes: ["내판역 (18/300)", "전통시장 북측", "조치원읍센터 (도보6분)", "귀가"],
-        detail: "※ 최근 운전면허 갱신 시 찍은 흰 배경·무보정 여권용 사진(6개월 이내)이 1~2매 남아 있다면 사진관 없이 바로 갈 수 있습니다! ① 18/300번 전통시장 북측 하차(또는 340번 터미널→마을버스) → ② 조치원읍센터 접수 → ③ 귀가.",
+        detail: "① 내판역 18/300번 전통시장 북측 하차(또는 340번 터미널→마을버스) → ② 조치원읍행정복지센터 여권 직행 접수(점심 12~13시 피하기) → ③ 전통시장 북측 300(13분)/18(16분)번 귀가.",
         points: ["naepan", "jochiwonMkt", "jochiwonCenter"],
         legs: [
           { from: "naepan", to: "jochiwonMkt", type: "branch", label: "18 / 300번 (17분)" },
@@ -1503,18 +1339,17 @@
         ]
       },
       {
-        id: "course-c",
+        id: "course-cityhall",
         tag: "보람동 · 수요일 야간 / 점심 교대",
         tagClass: "taxi",
-        title: "코스 C: 내판역(340번 직통) → 세종시청 본청 → 귀가",
+        title: "코스 B: 내판역(340번 직통) → 세종시청 본청 → 귀가",
         summary: "점심 교대 유지 · 수요일 18~20시 야간운영 · '세종엔' 대기확인",
-        nodes: ["내판역 (340/18 직통)", "시청 정류장", "세종시사진관(1분)", "세종시청 본청", "귀가"],
-        detail: "조치원읍 점심시간(12~13시)에 방문해야 하거나 수요일 야간(18~20시)을 이용할 때 최적입니다. ① 내판역 340번 직통 35분(또는 18번 44분) → ② 정류장 옆 세종시사진관(필요 시, 시청 도보 1분 49m) → ③ 세종시청 1층 민원실 접수 → ④ 340번 귀가.",
-        points: ["naepan", "cityHallStop", "sejongPhoto", "sejongCityHall"],
+        nodes: ["내판역 (340/18 직통)", "시청 정류장", "세종시청 본청 (도보3~4분)", "귀가"],
+        detail: "조치원읍 점심시간(12~13시)에 방문해야 하거나 수요일 야간(18~20시)을 이용할 때 최적입니다. ① 내판역 340번 직통 37분(또는 18번 46분) → ② 시청 정류장 하차 후 도보 3~4분 세종시청 1층 민원실 접수 → ③ 340번 귀가.",
+        points: ["naepan", "cityHallStop", "sejongCityHall"],
         legs: [
           { from: "naepan", to: "cityHallStop", type: "trunk", label: "340번 직통 (31분)" },
-          { from: "cityHallStop", to: "sejongPhoto", type: "walk", label: "도보 2분" },
-          { from: "sejongPhoto", to: "sejongCityHall", type: "walk", label: "도보 1분 (49m)" },
+          { from: "cityHallStop", to: "sejongCityHall", type: "walk", label: "도보 3~4분" },
           { from: "sejongCityHall", to: "naepan", type: "trunk", label: "340번 귀가" }
         ]
       }
@@ -1522,7 +1357,7 @@
 
     const CHECKLIST_ITEMS = [
       { id: "p1", title: "실물 신분증 원본 지참 (주민등록증 또는 새로 받은 운전면허증)", sub: "모바일 신분증 공식 앱 실시간 검증도 가능하나 화면 캡처본 불가 · 실물 지참 가장 안전" },
-      { id: "p2", title: "여권용 컬러사진 1매 (여유분 2매 권장 · 3.5×4.5cm)", sub: "최근 6개월 이내 · 흰 배경 · 무표정 · 과도한 보정/필터 금지 (면허 때 여분 있으면 그대로 사용 가능)" },
+      { id: "p2", title: "운전면허용 여권규격 사진 1매 지참 (3.5×4.5cm · 규격 통일)", sub: "최근 6개월 이내 · 흰 배경 · 무표정 · 눈썹 노출 · 흰색 상의/과도 보정/빛 반사 주의 (인화 원본 필수 · 재촬영·스캔본 불가)" },
       { id: "p3", title: "⚠️ 창구에서 구여권 영문 철자 'KOO BONYEOP' 일치 확인", sub: "2008-08-25 이전 구여권 로마자 표기가 자동 승계됨 · Atlassian ECOHELP-199333(Bonyeop Koo)과 KU 오기 불일치 방지 필수!" },
       { id: "p4", title: "기존 구여권 지참 (소지 중인 경우)", sub: "만료된 비전자여권이라도 확인용 지참 (분실·폐기 시 전산 조회 가능) · 2008년 이전 여권은 정부24 온라인 신청 불가" },
       { id: "p5", title: "교통카드 + 실물 신용·체크카드 지참", sub: "세종 버스 현금 불가(1,400원, 하차 태그 시 1시간 내 3회 무료환승) · 등기우편(+5,500원)은 카드 결제만 가능" },
@@ -1533,11 +1368,11 @@
     // State
     let currentTab = "routes";
     let currentOrigin = "naepan";   // 'naepan' | 'jochiwon'
-    let currentFlow = "flowA";      // 'flowA' | 'flowB' | 'flowC'
+    let currentFlow = "flowJochiwon"; // 'flowJochiwon' | 'flowCityHall'
     let currentLegIdx = 0;
     let isReversed = false;
     let selectedOptionId = null;
-    let selectedCourseId = "course-a";
+    let selectedCourseId = "course-jochiwon";
     let mapLayerMode = "osm";
 
     // Initialize Leaflet Map
@@ -1626,7 +1461,7 @@
     }
 
     function drawContextPins(activeKeys) {
-      const coreHubs = ["jochiwonCenter", "zoomImg", "sejongCityHall", "sejongPhoto"];
+      const coreHubs = ["jochiwonCenter", "sejongCityHall"];
       coreHubs.forEach((k) => {
         if (activeKeys.includes(k)) return;
         const pt = PTS[k];
@@ -1921,7 +1756,7 @@
         </div>
 
         <div class="guide-section">
-          <div class="guide-title"><span>📍 여권 접수처 · 주변 사진관 연락처</span><span style="font-size:11px;font-weight:600;color:#64748b;">2026.12.20 배포</span></div>
+          <div class="guide-title"><span>📍 여권 접수처 연락처</span><span style="font-size:11px;font-weight:600;color:#64748b;">2026.12.20 수정</span></div>
           <div class="place-table">
             <div class="place-row">
               <strong>조치원읍행정복지센터 (여권가족담당)</strong><span class="place-tag">가까운 곳</span><br>
@@ -1933,19 +1768,8 @@
               보람동 한누리대로 2130 · ☎ 044-300-2932~2935<br>
               평일 09:00~18:00 (점심 교대) · 매주 수요일 18:00~20:00 야간 · '세종엔' 앱 대기조회
             </div>
-            <div class="place-row">
-              <strong>줌이미지 사진관 (조치원역 앞)</strong><span class="place-tag">09:00 오픈</span><br>
-              조치원읍 새내로 117 · ☎ 044-868-5150<br>
-              조치원읍센터 도보 5분(339m) · 방문 전 월요일 영업 여부 전화 확인 권장
-            </div>
-            <div class="place-row">
-              <strong>대산스튜디오 / 스튜디오드엘리 (죽림리)</strong><span class="place-tag warn">시간 주의</span><br>
-              대산(충현로 28): 10:00 오픈 ☎ 044-863-1917 · 드엘리(충현로 40): <strong>월·목 13:00 오픈</strong> ☎ 0507-1407-0630
-            </div>
-            <div class="place-row">
-              <strong>세종시 사진관 (보람동 시청 정문 앞)</strong><span class="place-tag">시청 도보 1분</span><br>
-              보람동 한누리대로 2144 스마트허브II 1층 114호 · ☎ 044-866-4782<br>
-              평일 09:00~19:00 (주말·공휴일 휴무 · 시청까지 49m)
+            <div class="place-row" style="background:#f4f6f9;color:#4f5662;font-size:11.5px;">
+              <strong>비상 예비 안내 (현장 사진 반려 시에만):</strong> 조치원 줌이미지(새내로 117 · 09:00~ · ☎ 044-868-5150) / 보람동 세종시 사진관(시청 앞 스마트허브II 114호 · 평일 09~19시 · ☎ 044-866-4782)
             </div>
           </div>
         </div>
