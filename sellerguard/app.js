@@ -675,6 +675,7 @@
     const payPrefInput = wlForm.querySelector('input[name="pay_pref"]:checked');
     const features = Array.from(wlForm.querySelectorAll('input[name="features"]:checked')).map((el) => el.value);
     const note = document.getElementById("wl-note").value.trim();
+    const consentInput = document.getElementById("wl-consent");
 
     if (!email || !email.includes("@")) {
       setError(wlError, "올바른 이메일 주소를 입력해 주세요.");
@@ -682,6 +683,11 @@
     }
     if (!payPrefInput) {
       setError(wlError, "결제 의사 항목을 하나 선택해 주세요.");
+      return;
+    }
+    if (!consentInput || !consentInput.checked) {
+      setError(wlError, "개인정보 수집·이용에 동의해 주세요.");
+      if (consentInput) consentInput.focus();
       return;
     }
     setError(wlError, "");
@@ -695,6 +701,7 @@
       features,
       pay_pref: payPrefInput.value,
       note,
+      privacy_consent: true,
       had_brand_input: Boolean(brandEl.value.trim()),
       after_scan: Boolean(lastResult),
       last_verdict: lastResult ? lastResult.verdict_status : null,

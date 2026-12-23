@@ -5,6 +5,21 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>셀러가드 — 상세페이지 식약처·표시광고법·AI가상인물 10초 무료 점검</title>
   <meta name="description" content="식품·건강기능식품·화장품 상세페이지 문구를 서버 전송 없이 브라우저에서 10초 만에 무료 점검하세요. 식약처 부당광고·공정위 2026 AI 가상인물 지침 기준 참고용 사전 체크기." />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <link rel="canonical" href="https://koo-by.github.io/sellerguard/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="ko_KR" />
+  <meta property="og:site_name" content="셀러가드" />
+  <meta property="og:url" content="https://koo-by.github.io/sellerguard/" />
+  <meta property="og:title" content="셀러가드 — 상세페이지 위험 문구 10초 무료 점검" />
+  <meta property="og:description" content="식품·건강기능식품·화장품 문구를 서버 전송 없이 브라우저에서 바로 점검하세요. 식약처 부당광고·공정위 2026 AI 가상인물 지침 참고용 체크기." />
+  <meta property="og:image" content="https://koo-by.github.io/sellerguard/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="셀러가드 — 상세페이지 위험 문구 10초 무료 점검" />
+  <meta name="twitter:description" content="회원가입 없음 · 서버 전송 0건 · 카톡 전달용 수정 요청서 복사 지원." />
+  <meta name="twitter:image" content="https://koo-by.github.io/sellerguard/og-image.png" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css" />
   <link rel="stylesheet" href="./styles.css" />
 </head>
@@ -230,6 +245,7 @@
     <div class="container">
       <p><strong>셀러가드</strong> (수요검증 베타 · 결제 미청구) · 본 페이지는 식약처·공정위·특허청 공개 가이드라인 기반 참고용 사전 점검 도구입니다.</p>
       <p class="footer-sub">※ 정식 상용 오픈 시 사업자 정보·통신판매업 신고번호·이용약관·개인정보처리방침·Paddle 리셀러 고지가 함께 게시됩니다.</p>
+      <p class="footer-sub">문의 · 사전신청 삭제 요청: <a href="mailto:ddumwork@gmail.com">ddumwork@gmail.com</a></p>
     </div>
   </footer>
 
@@ -276,6 +292,20 @@
           <input type="text" id="wl-note" maxlength="300" placeholder="예: 쿠팡 건기식 상세페이지 / 화장품 인스타 공구 문구" />
         </div>
 
+        <div class="privacy-consent-box">
+          <strong>개인정보 수집·이용 안내 (필수)</strong>
+          <ul>
+            <li>수집 항목: 이메일 주소 및 선택한 수요조사 응답(품목·기능·결제 의사·의견)</li>
+            <li>수집 목적: 셀러가드 정식 출시 여부·일정 안내 및 수요조사 집계</li>
+            <li>보유 기간: 출시 안내 완료 또는 삭제 요청 시 지체 없이 파기(최대 6개월)</li>
+            <li>동의 거부 권리: 동의를 거부할 수 있으며, 거부 시 사전신청 등록이 제한됩니다. (삭제·문의: <a href="mailto:ddumwork@gmail.com">ddumwork@gmail.com</a>)</li>
+          </ul>
+        </div>
+        <label class="checkbox-row consent-row" for="wl-consent">
+          <input type="checkbox" id="wl-consent" required />
+          <span>위 개인정보 수집·이용 내용에 동의합니다 <span class="req">*</span></span>
+        </label>
+
         <p class="inline-error" id="wl-error" role="alert" hidden></p>
         <div class="modal-actions">
           <button type="submit" class="btn-primary btn-full" id="btn-submit-wl">사전신청 등록하기 (결제 없음)</button>
@@ -297,7 +327,7 @@
   <script>
     window.SMOKE_CONFIG = {
       formEndpoint: "https://script.google.com/macros/s/AKfycbwDVFZwgsusRvnN7TNEtcp2orcF-5nXov5ER5-wTR8je7-hFrylFUatyeyXM9TwSVNe/exec",
-      contactEmail: "",
+      contactEmail: "ddumwork@gmail.com",
       enableGtag: true
     };
   </script>

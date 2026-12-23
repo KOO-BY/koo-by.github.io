@@ -973,6 +973,49 @@ details p {
   accent-color: var(--primary);
 }
 
+.privacy-consent-box {
+  margin: 0 0 8px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: #334155;
+}
+
+.privacy-consent-box strong {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 12.5px;
+  color: #0f172a;
+}
+
+.privacy-consent-box ul {
+  margin: 0;
+  padding-left: 16px;
+}
+
+.privacy-consent-box li {
+  margin: 2px 0;
+}
+
+.privacy-consent-box a,
+.footer a {
+  color: var(--primary);
+  text-decoration: underline;
+}
+
+.consent-row {
+  min-height: 44px;
+  align-items: center;
+  margin-bottom: 12px;
+  padding: 10px 12px;
+  font-size: 13px;
+  border-style: solid;
+  border-color: #cbd5e1;
+}
+
 .success-box {
   text-align: center;
   padding: 14px 4px 4px;
