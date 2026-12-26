@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RosterDeck — Free 2027 Printable Shift Calendars &amp; Zero-DST .ICS Tools</title>
+  <meta name="description" content="Free offline-first 2027 rotating shift calendar generators: DuPont (28-day) and ONA 2D2N (DDNN) nursing schedules with 1-page printable sheets, DST hour math, and RFC 5545 .ics export.">
+  <link rel="canonical" href="https://koo-by.github.io/rosterdeck/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="RosterDeck — Free 2027 Shift Calendar Generators (PDF &amp; .ICS)">
+  <meta property="og:description" content="No sign-up, zero ads. Generate printable 2027 DuPont &amp; ONA 2D2N calendars and Zero-DST .ics files right in your browser.">
+  <meta property="og:url" content="https://koo-by.github.io/rosterdeck/">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "RosterDeck Free 2027 Shift Calendar Tools",
+    "url": "https://koo-by.github.io/rosterdeck/",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Jisik Gongbang",
+      "email": "ddumwork@gmail.com"
+    }
+  }
+  </script>
+  <style>
+    :root {
+      --paper: #faf7f2; --card: #ffffff; --soft: #f2ede4; --navy: #2b4560;
+      --teal: #2b665f; --teal-soft: #e0f0ed; --ink: #1f1d1a; --muted: #666056; --border: #e0d9cd;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; background: var(--paper); color: var(--ink); line-height: 1.6; }
+    body.lang-en [data-lang="ko"] { display: none !important; }
+    body.lang-ko [data-lang="en"] { display: none !important; }
+    .wrap { max-width: 920px; margin: 0 auto; padding: 28px 16px 56px; }
+    .top { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 18px; }
+    .brand { font-weight: 800; color: var(--navy); font-size: 15px; letter-spacing: 0.01em; }
+    .pill { display: inline-block; background: var(--teal-soft); color: var(--teal); border: 1px solid #b8dcd5; border-radius: 999px; padding: 4px 12px; font-size: 12px; font-weight: 700; }
+    .hero { background: var(--card); border: 1px solid var(--border); border-radius: 20px; padding: 28px 26px; margin-bottom: 20px; }
+    h1 { margin: 12px 0 10px; font-size: 30px; line-height: 1.2; color: var(--navy); letter-spacing: -0.02em; }
+    .lead { margin: 0; color: var(--muted); font-size: 16px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin-bottom: 20px; }
+    .tool-card { background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 22px; display: flex; flex-direction: column; justify-content: space-between; gap: 14px; }
+    .tool-card h2 { margin: 0 0 6px; font-size: 20px; color: var(--ink); }
+    .tool-card p { margin: 0; font-size: 14px; color: var(--muted); }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 44px; padding: 10px 18px; border-radius: 12px; font-weight: 700; font-size: 14px; text-decoration: none; border: none; cursor: pointer; }
+    .btn-primary { background: var(--teal); color: #ffffff; }
+    .btn-secondary { background: var(--soft); color: var(--navy); border: 1px solid var(--border); }
+    .notice { background: var(--soft); border: 1px solid var(--border); border-radius: 16px; padding: 16px 20px; font-size: 14px; color: var(--ink); margin-bottom: 18px; }
+    .qa-bar { display: none; justify-content: flex-end; gap: 8px; }
+    body.qa-preview .qa-bar, body.lang-ko .qa-bar { display: flex; }
+    .qa-bar button { border: 1px solid var(--border); background: #fff; color: var(--navy); padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; cursor: pointer; }
+    .qa-bar button.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+    footer { font-size: 13px; color: var(--muted); border-top: 1px solid var(--border); padding-top: 16px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; }
+    footer a { color: var(--navy); text-decoration: none; font-weight: 600; }
+    @media (max-width: 520px) { h1 { font-size: 24px; } .hero { padding: 20px 18px; } }
+  </style>
+</head>
+<body class="lang-en">
+  <div class="wrap">
+    <div class="qa-bar">
+      <button id="btn-en" class="active" type="button" onclick="setLang('en')">EN</button>
+      <button id="btn-ko" type="button" onclick="setLang('ko')">한국어 검수</button>
+    </div>
+
+    <div class="top">
+      <span class="brand">RosterDeck • Free Web Utilities</span>
+      <span class="pill" data-lang="en">iOS v2.0.0 in App Store review · Web tools live now</span>
+      <span class="pill" data-lang="ko">iOS v2.0.0 심사 대기 중 · 웹 계산기 즉시 이용 가능</span>
+    </div>
+
+    <section class="hero">
+      <h1 data-lang="en">Free 2027 Printable Shift Calendars &amp; Zero-DST .ICS</h1>
+      <h1 data-lang="ko">무료 2027 교대근무 달력 인쇄 &amp; 서머타임 오차 없는 .ICS 생성기</h1>
+      <p class="lead" data-lang="en">Runs 100% in your browser with no account, no ads, and zero tracking. Pick your crew or start date, check overtime hours across daylight saving changes, print a 1-page annual sheet, or export a clean .ics file for Apple, Google, or Outlook Calendar.</p>
+      <p class="lead" data-lang="ko">회원가입·광고·추적 스크립트 0건. 브라우저 안에서 바로 시작일을 지정해 서머타임(DST) 반영 근무시간을 확인하고, 냉장고용 1페이지 연간 달력 인쇄 또는 Apple/Google/Outlook용 .ics 파일을 즉시 내려받을 수 있습니다.</p>
+    </section>
+
+    <section class="grid">
+      <article class="tool-card">
+        <div>
+          <span class="pill">US &amp; Global Plants</span>
+          <h2 style="margin-top:10px;" data-lang="en">2027 DuPont Shift Calendar</h2>
+          <h2 style="margin-top:10px;" data-lang="ko">2027 DuPont 28일 교대 달력</h2>
+          <p data-lang="en">28-day rotating 12-hour pattern (4N–3O–3D–1O–3N–3O–4D–7O) for Crews A–D or custom anchor dates, with FLSA 40h weekly overtime tracking and DST 23h/25h hour math.</p>
+          <p data-lang="ko">28일 12시간 순환 패턴(N×4·O×3·D×3·O×1·N×3·O×3·D×4·O×7). A~D조 또는 직접 시작일 선택, FLSA 40시간 초과근무 요약 및 서머타임 23h/25h 실근무 계산.</p>
+        </div>
+        <a class="btn btn-primary" href="/rosterdeck/dupont-shift-calendar-2027/">
+          <span data-lang="en">Open DuPont 2027 Generator →</span>
+          <span data-lang="ko">DuPont 2027 생성기 열기 →</span>
+        </a>
+      </article>
+
+      <article class="tool-card">
+        <div>
+          <span class="pill">Canada Nursing (2D2N)</span>
+          <h2 style="margin-top:10px;" data-lang="en">2027 ONA 2D2N Calendar</h2>
+          <h2 style="margin-top:10px;" data-lang="ko">2027 ONA 2D2N 간호 교대 달력</h2>
+          <p data-lang="en">9-day DDNN rotation (2 Day, 2 Night, 5 Off) at 11.25h paid per shift (45m unpaid break), 1,950h annual target comparison, Ontario ESA 44h OT, and BC 2026+ permanent DST.</p>
+          <p data-lang="ko">9일 주기 DDNN(주간2·야간2·휴무5), 1교대 11.25시간 유급(무급휴게 45분 제외), 연간 1,950시간 목표 대비표, 온타리오 ESA 44시간 및 BC주 2026 영구 서머타임 지원.</p>
+        </div>
+        <a class="btn btn-primary" href="/rosterdeck/ona-2d2n-nursing-calendar-2027/">
+          <span data-lang="en">Open ONA 2D2N 2027 Generator →</span>
+          <span data-lang="ko">ONA 2D2N 2027 생성기 열기 →</span>
+        </a>
+      </article>
+    </section>
+
+    <div class="notice">
+      <strong data-lang="en">About the iOS App (RosterDeck v2.0.0)</strong>
+      <strong data-lang="ko">iOS 앱 안내 (RosterDeck v2.0.0)</strong><br>
+      <span data-lang="en">The integrated iOS app (ID 6838259250 — Ploegendienst &amp; RosterDeck with 8+ shift presets, Night-Shift dark mode, shift swaps, and atomic local backup) is currently in Apple App Store review. While review completes, use these free web tools directly—no installation required.</span>
+      <span data-lang="ko">통합 iOS 앱(App ID 6838259250 — 8종 이상 프리셋·야간 다크 모드·교대 메모·원자적 백업)은 현재 Apple App Store 심사 대기 중입니다. 심사 완료 전까지는 설치 없이 위 웹 도구를 그대로 이용하실 수 있습니다.</span>
+      <div style="margin-top:10px;display:flex;flex-wrap:wrap;gap:10px;">
+        <a class="btn btn-secondary" href="/nl-ploegen/">NL / BE Ploegendienst →</a>
+        <a class="btn btn-secondary" href="/rosterdeck/llms.txt">Facts &amp; Specs (llms.txt)</a>
+      </div>
+    </div>
+
+    <p style="font-size:12.5px;color:var(--muted);margin:0 0 18px;" data-lang="en">Note: All schedules, overtime deltas, and hour totals are indicative personal planning estimates and do not replace official employer payroll statements, collective agreements, or legal/HR advice.</p>
+    <p style="font-size:12.5px;color:var(--muted);margin:0 0 18px;" data-lang="ko">안내: 모든 교대 계산 및 초과근무 수치는 개인 일정 참고용 추정치이며, 공식 급여명세서·단체협약·인사/법률 자문을 대체하지 않습니다.</p>
+
+    <footer>
+      <span>Jisik Gongbang • <a href="mailto:ddumwork@gmail.com">ddumwork@gmail.com</a></span>
+      <div>
+        <a href="https://koo-by.github.io/privacy.html">Privacy</a> ·
+        <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Terms (Apple EULA)</a>
+      </div>
+    </footer>
+  </div>
+  <script>
+    function setLang(l) {
+      var t = l === "ko" ? "ko" : "en";
+      document.body.className = "lang-" + t + (t === "ko" ? " qa-preview" : "");
+      document.documentElement.lang = t;
+      var be = document.getElementById("btn-en"), bk = document.getElementById("btn-ko");
+      if (be) be.classList.toggle("active", t === "en");
+      if (bk) bk.classList.toggle("active", t === "ko");
+    }
+    (function () {
+      var p = new URLSearchParams(window.location.search);
+      if (p.get("lang") === "ko" || p.get("preview") === "1") setLang("ko");
+    })();
+  </script>
+</body>
+</html>

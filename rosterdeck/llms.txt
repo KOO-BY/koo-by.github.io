@@ -1,0 +1,23 @@
+# RosterDeck: Shift Calendar — Free 2027 Rotating Shift Tools
+
+> **Status**: iOS App Store v2.0.0 (`6838259250`) is currently **in Apple review** (`WAITING_FOR_REVIEW`). Live Android/iOS v1.0.3 (`Ploegendienst Rooster & Wekker`) serves Netherlands (`NLD`). Global RosterDeck 2027 web tools are **100% live, free, client-side, and require zero account**.
+
+## Free 2027 Web Generators (Client-Side JS · Zero Sign-Up)
+
+- [RosterDeck Hub](https://koo-by.github.io/rosterdeck/): Overview of free printable 2027 shift calendars & Zero-DST `.ics` generators.
+- [2027 DuPont Shift Calendar Generator](https://koo-by.github.io/rosterdeck/dupont-shift-calendar-2027/): Interactive 28-day rotating 12-hour schedule (`N×4, O×3, D×3, O×1, N×3, O×3, D×4, O×7`) for Crews A–D or custom anchor date, FLSA 40h weekly overtime tracking, DST actual-elapsed vs wall-clock toggle, 1-page printable landscape sheet (US Letter / A4), and RFC 5545 `.ics` export.
+- [2027 ONA 2D2N (DDNN) Nursing Shift Calendar](https://koo-by.github.io/rosterdeck/ona-2d2n-nursing-calendar-2027/): Interactive 9-day cycle (`D, D, N, N, O, O, O, O, O`, 12h shift minus 45m unpaid break = 11.25h paid/shift, 1,950h annual full-time target comparison), Ontario ESA 44h weekly overtime summary, British Columbia 2026+ permanent DST (`America/Vancouver` PCT UTC-7), 1-page printable calendar, and Zero-DST `.ics` export.
+
+## Core Facts & Limitations
+
+- Calculations are indicative scheduling estimates only and do not replace official employer payroll statements, collective bargaining agreements (e.g., ONA, FLSA), or legal/HR advice.
+- Exact DST rules encoded for 19 IANA timezones, including `America/Vancouver` permanent DST (`UTC-7`) effective `2026-03-08 02:00 PST`, `Europe/London` (GMT/BST), `Europe/Dublin` (GMT/IST), `Europe/Amsterdam` (CET/CEST), `Australia/Sydney` (AEST/AEDT), and `Pacific/Auckland` (NZST/NZDT).
+- Zero tracking scripts, zero ads, zero cookies, zero external font/JS CDNs. All schedule math and `.ics` file generation happen inside the user's browser.
+
+## Publisher
+
+- Publisher: Jisik Gongbang (`Bonyeop Koo`)
+- Contact: `ddumwork@gmail.com`
+- Privacy Policy: https://koo-by.github.io/privacy.html
+- Terms / Apple Standard EULA: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
+- App Store ID: `6838259250` (campaign parameter `pt=129632161`)

@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>2027 ONA 2D2N (DDNN) Nursing Shift Calendar PDF &amp; Zero-DST .ICS</title>
+  <meta name="description" content="Free 2027 ONA 2D2N (DDNN) 9-day nursing shift calendar generator. 11.25h paid per shift, 1,950h annual target check, Ontario ESA 44h OT, BC 2026+ permanent DST, printable 1-page PDF &amp; .ics export.">
+  <link rel="canonical" href="https://koo-by.github.io/rosterdeck/ona-2d2n-nursing-calendar-2027/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="2027 ONA 2D2N (DDNN) Nursing Calendar — Printable &amp; .ICS Export">
+  <meta property="og:description" content="Build your 2027 DDNN nursing rotation (2 Day, 2 Night, 5 Off) with 11.25h paid shift math, 1,950h target delta, printable 1-page sheet &amp; Zero-DST .ics.">
+  <meta property="og:url" content="https://koo-by.github.io/rosterdeck/ona-2d2n-nursing-calendar-2027/">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "2027 ONA 2D2N (DDNN) Nursing Shift Calendar Generator",
+    "url": "https://koo-by.github.io/rosterdeck/ona-2d2n-nursing-calendar-2027/",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "Web (iOS, Android, Windows, macOS)",
+    "isAccessibleForFree": true,
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "CAD" }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "How does the Ontario ONA 2D2N (DDNN) 9-day nursing cycle work?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "The 2D2N (DDNN) rotation repeats every 9 days: 2 Day shifts (07:00–19:00), 2 Night shifts (19:00–07:00), and 5 Off days. Subtracting 45 minutes of unpaid meal break leaves 11.25 paid hours per shift, compared against a 1,950-hour full-time annual target."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does this calculator handle British Columbia permanent DST (2026+)?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Selecting America/Vancouver applies permanent PCT (UTC-7) starting March 8, 2026 with no November fall-back. Toronto, Edmonton, Halifax, London, Sydney, and Auckland follow their respective DST rules."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I print a 1-page 2027 calendar or export it to Apple/Google Calendar?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Click Print 1-Page Sheet / Save PDF for a landscape fridge view, or Download Zero-DST .ICS to import all 2027 shifts with explicit VTIMEZONE rules."
+        }
+      }
+    ]
+  }
+  </script>
+  <style>
+    :root {
+      --paper: #faf7f2; --card: #ffffff; --soft: #f2ede4; --navy: #2b4560;
+      --teal: #2b665f; --teal-soft: #e0f0ed; --ink: #1f1d1a; --muted: #666056; --border: #e0d9cd;
+      --d-bg: #d9ece8; --d-ink: #1d4f49;
+      --n-bg: #2b4560; --n-ink: #faf7f2;
+      --o-bg: #ece6da; --o-ink: #5e584f;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; background: var(--paper); color: var(--ink); line-height: 1.5; }
+    body.lang-en [data-lang="ko"] { display: none !important; }
+    body.lang-ko [data-lang="en"] { display: none !important; }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 20px 14px 48px; }
+    .crumb { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; font-size: 13px; margin-bottom: 14px; }
+    .crumb a { color: var(--navy); text-decoration: none; font-weight: 700; }
+    .qa-toggle button { border: 1px solid var(--border); background: #fff; color: var(--navy); padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; cursor: pointer; }
+    .qa-toggle { display: none; gap: 6px; }
+    body.qa-preview .qa-toggle, body.lang-ko .qa-toggle { display: flex; }
+    .qa-toggle button.active { background: var(--navy); color: #fff; }
+    .panel { background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 20px; margin-bottom: 16px; }
+    h1 { margin: 0 0 6px; font-size: 26px; color: var(--navy); letter-spacing: -0.02em; }
+    .sub { margin: 0 0 16px; font-size: 14.5px; color: var(--muted); }
+    .controls { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin-bottom: 14px; }
+    label { display: flex; flex-direction: column; gap: 5px; font-size: 12.5px; font-weight: 700; color: var(--navy); }
+    select, input[type="date"] { min-height: 44px; border: 1px solid var(--border); border-radius: 10px; padding: 8px 10px; font-size: 14px; background: var(--paper); color: var(--ink); font-family: inherit; }
+    .actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    .btn { min-height: 44px; padding: 10px 16px; border-radius: 10px; border: none; font-weight: 700; font-size: 14px; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
+    .btn-primary { background: var(--teal); color: #fff; }
+    .btn-navy { background: var(--navy); color: #fff; }
+    .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(135px, 1fr)); gap: 10px; margin-bottom: 16px; }
+    .stat { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 12px 14px; }
+    .stat .lbl { font-size: 12px; color: var(--muted); }
+    .stat .val { font-size: 21px; font-weight: 800; color: var(--navy); margin-top: 2px; }
+    .legend { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; font-size: 12.5px; color: var(--muted); margin-bottom: 12px; }
+    .swatch { display: inline-flex; align-items: center; gap: 6px; }
+    .box { width: 18px; height: 18px; border-radius: 4px; display: inline-flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 800; }
+    .cal-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(235px, 1fr)); gap: 12px; }
+    .month-card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 10px; page-break-inside: avoid; }
+    .month-title { font-size: 13.5px; font-weight: 800; color: var(--navy); margin: 0 0 6px; display: flex; justify-content: space-between; }
+    .dow-row, .days-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 3px; }
+    .dow { text-align: center; font-size: 10.5px; font-weight: 700; color: var(--muted); padding-bottom: 2px; }
+    .cell { border-radius: 5px; padding: 3px 1px; text-align: center; font-size: 10.5px; line-height: 1.15; min-height: 30px; display: flex; flex-direction: column; justify-content: center; }
+    .cell.empty { background: transparent; }
+    .cell.D { background: var(--d-bg); color: var(--d-ink); }
+    .cell.N { background: var(--n-bg); color: var(--n-ink); }
+    .cell.O { background: var(--o-bg); color: var(--o-ink); }
+    .cell .num { font-size: 9.5px; opacity: 0.85; }
+    .cell .code { font-weight: 800; font-size: 11px; }
+    .faq h2 { font-size: 18px; margin: 0 0 10px; color: var(--navy); }
+    .faq h3 { font-size: 14.5px; margin: 12px 0 4px; color: var(--ink); }
+    .faq p { margin: 0; font-size: 13.5px; color: var(--muted); }
+    .disc { font-size: 12px; color: var(--muted); margin-top: 12px; }
+    .toast { font-size: 13px; color: var(--teal); font-weight: 700; }
+    @media (max-width: 480px) { h1 { font-size: 21px; } .panel { padding: 14px; } }
+    @media print {
+      @page { size: landscape; margin: 8mm; }
+      body { background: #fff; }
+      .no-print { display: none !important; }
+      .wrap { max-width: none; padding: 0; }
+      .panel { border: none; padding: 0 0 6px; margin-bottom: 6px; }
+      .cal-grid { grid-template-columns: repeat(4, 1fr) !important; gap: 6px !important; }
+      .month-card { padding: 5px; border-radius: 6px; }
+      .month-title { font-size: 10.5px; margin-bottom: 3px; }
+      .dow { font-size: 8px; }
+      .cell { min-height: 20px; padding: 1px 0; border-radius: 2px; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .cell .num { font-size: 7.5px; }
+      .cell .code { font-size: 8.5px; }
+      .stats { grid-template-columns: repeat(5, 1fr); gap: 6px; margin-bottom: 6px; }
+      .stat { padding: 5px 8px; }
+      .stat .val { font-size: 14px; }
+      .print-footer { display: block !important; font-size: 8.5px; color: #555; margin-top: 6px; }
+    }
+    .print-footer { display: none; }
+  </style>
+</head>
+<body class="lang-en">
+  <div class="wrap">
+    <div class="crumb no-print">
+      <div><a href="/rosterdeck/">← RosterDeck Hub</a> · <a href="/rosterdeck/dupont-shift-calendar-2027/">DuPont 2027</a></div>
+      <div class="qa-toggle">
+        <button id="btn-en" class="active" type="button" onclick="setLang('en')">EN</button>
+        <button id="btn-ko" type="button" onclick="setLang('ko')">한국어 검수</button>
+      </div>
+    </div>
+
+    <section class="panel">
+      <h1 data-lang="en">2027 ONA 2D2N (DDNN) Nursing Shift Calendar</h1>
+      <h1 data-lang="ko">2027 ONA 2D2N (DDNN) 간호 교대 달력 생성기</h1>
+      <p class="sub" data-lang="en">9-day hospital rotation: <strong>2 Day · 2 Night · 5 Off</strong> (12h shift − 45m unpaid break = <strong>11.25h paid</strong>). Includes 1,950h annual target gap, Ontario ESA 44h OT, BC 2026+ permanent DST, 1-page print &amp; .ics export.</p>
+      <p class="sub" data-lang="ko">9일 병원 순환 패턴: <strong>주간2 · 야간2 · 휴무5</strong> (12시간 − 무급휴게 45분 = <strong>유급 11.25시간</strong>). 연간 1,950시간 목표 대비표, 온타리오 ESA 44시간 OT, BC주 2026 영구 서머타임, 1페이지 인쇄 및 .ics 내보내기 지원.</p>
+
+      <div class="controls no-print">
+        <label>
+          <span data-lang="en">Cycle Day 1 Anchor (First Day Shift)</span><span data-lang="ko">1일차(첫 주간) 시작일</span>
+          <input id="anchor" type="date" value="2027-01-01" onchange="render()">
+        </label>
+        <label>
+          <span data-lang="en">Year</span><span data-lang="ko">연도</span>
+          <select id="year" onchange="render()">
+            <option value="2026">2026</option>
+            <option value="2027" selected>2027</option>
+            <option value="2028">2028</option>
+          </select>
+        </label>
+        <label>
+          <span data-lang="en">Timezone (incl. BC 2026+)</span><span data-lang="ko">타임존 (BC 2026 영구 DST 포함)</span>
+          <select id="tz" onchange="render()"></select>
+        </label>
+        <label>
+          <span data-lang="en">Hours Mode</span><span data-lang="ko">시간 계산 방식</span>
+          <select id="mode" onchange="render()">
+            <option value="actualElapsed">Actual Elapsed (DST 23h/25h)</option>
+            <option value="wallClock">Wall-Clock (Fixed 11.25h paid)</option>
+          </select>
+        </label>
+        <label>
+          <span data-lang="en">Week Start</span><span data-lang="ko">주 시작 요일</span>
+          <select id="wkStart" onchange="render()">
+            <option value="7" selected>Sunday (Ontario standard)</option>
+            <option value="1">Monday (ISO-8601)</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="actions no-print">
+        <button class="btn btn-primary" type="button" onclick="downloadIcs()">
+          <span data-lang="en">Download Zero-DST .ICS</span><span data-lang="ko">서머타임 반영 .ICS 저장</span>
+        </button>
+        <button class="btn btn-navy" type="button" onclick="window.print()">
+          <span data-lang="en">Print 1-Page Sheet / Save PDF</span><span data-lang="ko">1페이지 인쇄 / PDF 저장</span>
+        </button>
+        <label style="flex-direction:row;align-items:center;gap:6px;font-weight:600;color:var(--ink);">
+          <input id="incOff" type="checkbox" checked>
+          <span data-lang="en">Include Off days in .ics</span><span data-lang="ko">.ics에 휴무일 포함</span>
+        </label>
+        <span id="toast" class="toast" aria-live="polite"></span>
+      </div>
+    </section>
+
+    <section class="stats" id="stats"></section>
+
+    <div class="legend">
+      <span class="swatch"><span class="box" style="background:var(--d-bg);color:var(--d-ink);">D</span> Day 07:00–19:00 (11.25h paid)</span>
+      <span class="swatch"><span class="box" style="background:var(--n-bg);color:var(--n-ink);">N</span> Night 19:00–07:00 (11.25h paid)</span>
+      <span class="swatch"><span class="box" style="background:var(--o-bg);color:var(--o-ink);">O</span> Off</span>
+      <span id="printTitle" style="margin-left:auto;font-weight:700;color:var(--navy);"></span>
+    </div>
+
+    <section class="cal-grid" id="calGrid"></section>
+
+    <div class="print-footer">Generated with RosterDeck free 2027 web tool (https://koo-by.github.io/rosterdeck/ona-2d2n-nursing-calendar-2027/) — indicative estimate only, not official payroll or union advice.</div>
+
+    <section class="panel faq no-print" style="margin-top:18px;">
+      <h2>Frequently Asked Questions</h2>
+      <h3>Why is there a shortfall relative to 1,950 annual hours?</h3>
+      <p>A pure 9-day 2D2N cycle works 162–164 shifts × 11.25h (1,822.5–1,845.0 wall-clock hours) in a 365-day year depending on your anchor date—leaving 105–127.5h of scheduled shortfall ("stats / owed shifts") versus a 1,950h full-time line. Pick your exact anchor date above to see your 2027 total.</p>
+      <h3>Does America/Vancouver remove the November fall-back?</h3>
+      <p>Yes. British Columbia permanently adopted UTC-7 (PCT) on March 8, 2026. Night shifts in Vancouver on November 7, 2027 remain 11.25h paid with zero fall-back hour shift, while Toronto observes standard fall-back.</p>
+      <h3>What about the RosterDeck iOS app?</h3>
+      <p>RosterDeck v2.0.0 (App ID <code>6838259250</code> — custom cycles, trade/stat/OT memos, Night-Shift dark mode &amp; atomic local backup) is currently in Apple App Store review. Use this free tool in the meantime with zero account required.</p>
+      <p class="disc">Disclaimer: Overtime hours (&gt;44h/week Ontario ESA baseline) and 1,950h target deltas are indicative planning estimates only and do not replace official hospital payroll, ONA collective agreements, or legal/HR advice.</p>
+    </section>
+  </div>
+
+  <script src="/rosterdeck/rosterdeck_engine.js"></script>
+  <script>
+    var E = window.RosterDeckEngine;
+    var PRESET = E.PRESETS.ona_2d2n;
+    var MONTHS = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+
+    (function init() {
+      var tzSel = document.getElementById("tz");
+      for (var i = 0; i < E.TIMEZONES.length; i++) {
+        var opt = document.createElement("option");
+        opt.value = E.TIMEZONES[i].id;
+        opt.textContent = E.TIMEZONES[i].label;
+        if (E.TIMEZONES[i].id === PRESET.defaultTz) opt.selected = true;
+        tzSel.appendChild(opt);
+      }
+      var p = new URLSearchParams(window.location.search);
+      if (p.get("lang") === "ko" || p.get("preview") === "1") setLang("ko");
+      render();
+    })();
+
+    function setLang(l) {
+      var t = l === "ko" ? "ko" : "en";
+      document.body.className = "lang-" + t + (t === "ko" ? " qa-preview" : "");
+      document.documentElement.lang = t;
+      var be = document.getElementById("btn-en"), bk = document.getElementById("btn-ko");
+      if (be) be.classList.toggle("active", t === "en");
+      if (bk) bk.classList.toggle("active", t === "ko");
+    }
+
+    function getState() {
+      var anchor = E.parseIso(document.getElementById("anchor").value) || { y: 2027, m: 1, d: 1 };
+      return {
+        year: parseInt(document.getElementById("year").value, 10),
+        anchor: anchor,
+        tzId: document.getElementById("tz").value,
+        mode: document.getElementById("mode").value,
+        wkStart: parseInt(document.getElementById("wkStart").value, 10),
+        includeOff: document.getElementById("incOff").checked
+      };
+    }
+
+    function render() {
+      var st = getState();
+      var sum = E.summarizeYear(PRESET, st.year, st.anchor, st.tzId, st.mode, st.wkStart);
+      document.getElementById("printTitle").textContent = "ONA 2D2N " + st.year + " · Anchor " + E.fmtIso(st.anchor) + " · " + st.tzId;
+
+      var cards = [
+        ["Day / Night Shifts", sum.dayShifts + "D / " + sum.nightShifts + "N"],
+        ["Paid Hours (11.25h)", sum.paidHours.toFixed(2) + " h"],
+        ["1,950h Gap (Shortfall)", sum.annualShortfallHours.toFixed(2) + " h"],
+        ["Est. ESA OT (>44h/wk)", sum.overtimeHours.toFixed(2) + " h"],
+        ["DST-Adjusted Shifts", sum.dstAdjustedShifts]
+      ];
+      document.getElementById("stats").innerHTML = cards.map(function (c) {
+        return '<div class="stat"><div class="lbl">' + c[0] + '</div><div class="val">' + c[1] + '</div></div>';
+      }).join("");
+
+      var dowLabels = st.wkStart === 7 ? ["S","M","T","W","T","F","S"] : ["M","T","W","T","F","S","S"];
+      var anchorDay = E.toEpochDay(st.anchor.y, st.anchor.m, st.anchor.d);
+      var html = "";
+      for (var m = 1; m <= 12; m++) {
+        var dim = E.daysInMonth(st.year, m);
+        var firstWd = E.isoWeekday({ y: st.year, m: m, d: 1 });
+        var leadBlanks = E.euclideanMod(firstWd - st.wkStart, 7);
+        var mDays = 0;
+        var daysHtml = "";
+        for (var b = 0; b < leadBlanks; b++) daysHtml += '<div class="cell empty"></div>';
+        for (var d = 1; d <= dim; d++) {
+          var idx = E.euclideanMod(E.toEpochDay(st.year, m, d) - anchorDay, PRESET.cycleCodes.length);
+          var code = PRESET.cycleCodes[idx];
+          if (code === "D" || code === "N") mDays++;
+          daysHtml += '<div class="cell ' + code + '"><span class="num">' + d + '</span><span class="code">' + code + '</span></div>';
+        }
+        html += '<div class="month-card"><div class="month-title"><span>' + MONTHS[m - 1] + ' ' + st.year + '</span><span>' + mDays + ' shifts</span></div>'
+          + '<div class="dow-row">' + dowLabels.map(function (x) { return '<div class="dow">' + x + '</div>'; }).join("") + '</div>'
+          + '<div class="days-grid">' + daysHtml + '</div></div>';
+      }
+      document.getElementById("calGrid").innerHTML = html;
+    }
+
+    function downloadIcs() {
+      var st = getState();
+      var ics = E.generateIcs({
+        id: PRESET.id,
+        name: "ONA 2D2N " + st.year + " (" + E.fmtIso(st.anchor) + ")",
+        cycleCodes: PRESET.cycleCodes,
+        anchorDate: st.anchor,
+        shiftTypes: PRESET.shiftTypes,
+        year: st.year,
+        tzId: st.tzId,
+        hoursMode: st.mode,
+        timeMode: "explicitTzid",
+        includeOff: st.includeOff
+      });
+      var blob = new Blob([ics], { type: "text/calendar;charset=utf-8" });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement("a");
+      a.href = url;
+      a.download = "rosterdeck_ona_2d2n_" + st.year + ".ics";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+      document.getElementById("toast").textContent = "Downloaded rosterdeck_ona_2d2n_" + st.year + ".ics (" + ics.length + " bytes)";
+    }
+  </script>
+</body>
+</html>
