@@ -1,0 +1,19 @@
+{
+  "name": "DevRead 8:1:1 — 실전 개발·심사 영어 학습기",
+  "short_name": "DevRead",
+  "description": "독해 8 : 리스닝 1 : 스피킹 1 비율의 1인 빌더 맞춤형 기술·스토어 심사 영어 학습기",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f6f7fb",
+  "theme_color": "#3b5bdb",
+  "lang": "ko",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
