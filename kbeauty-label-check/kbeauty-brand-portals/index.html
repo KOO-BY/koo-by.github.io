@@ -3,72 +3,117 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Kbeauty Brand Portals — Free Web Tool — K-Beauty Label &amp; Expiry Check</title>
-  <meta name="description" content="100% browser-side kbeauty brand portals utility with instant offline calculation.">
+  <title>30 K-Beauty Brand Verification Directory — K-Beauty Label &amp; Expiry Check</title>
+  <meta name="description" content="Search 30 popular K-Beauty brands for official authentication portals, high-report counterfeit risk flags, and legitimate packaging renewal notes.">
   <link rel="canonical" href="https://koo-by.github.io/kbeauty-label-check/kbeauty-brand-portals/">
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Kbeauty Brand Portals — Free Web Tool", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "url": "https://koo-by.github.io/kbeauty-label-check/kbeauty-brand-portals/", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does Kbeauty Brand Portals — Free Web Tool upload my inputs?", "acceptedAnswer": {"@type": "Answer", "text": "No. Everything runs 100% locally in your browser without server transmission."}}, {"@type": "Question", "name": "How does this tool complement the K-Beauty Label & Expiry Check iOS app?", "acceptedAnswer": {"@type": "Answer", "text": "The web tool handles single quick checks, while the native app provides saved templates, multi-item history, and PDF export."}}]}</script>
   <link rel="stylesheet" href="../shared/funnel-base.css">
 </head>
 <body class="lang-en">
   <div class="wf-wrap">
     <div class="wf-topbar">
-      <a class="brand-link" href="../">← K-Beauty Label &amp; Expiry Check Hub</a>
+      <a class="brand-link" href="../">← K-Beauty Label &amp; Expiry Check</a>
       <div id="lang-tabs-mount"></div>
     </div>
-
     <nav class="wf-nav" aria-label="Companion Web Tools">
-      <a class="wf-pill" href="../">Hub</a><a class="wf-pill" href="../label-risk-check/">label-risk-check</a><a class="wf-pill" href="../pao-expiry-calc/">pao-expiry-calc</a><a class="wf-pill" href="../gs1-880-barcode-check/">gs1-880-barcode-check</a><a class="wf-pill active" href="../kbeauty-brand-portals/">kbeauty-brand-portals</a>
+    <a class="wf-pill" href="../"><span data-lang="en">Hub</span><span data-lang="ko">홈</span></a>
+    <a class="wf-pill" href="../label-risk-check/"><span data-lang="en">Label Risk Check</span><span data-lang="ko">위험 신호 점검</span></a>
+    <a class="wf-pill" href="../pao-expiry-calc/"><span data-lang="en">MFG/EXP & PAO</span><span data-lang="ko">날짜·PAO 계산</span></a>
+    <a class="wf-pill" href="../gs1-880-barcode-check/"><span data-lang="en">GS1 880 Barcode</span><span data-lang="ko">880 바코드</span></a>
+    <a class="wf-pill active" href="../kbeauty-brand-portals/"><span data-lang="en">Brand Portals (30)</span><span data-lang="ko">브랜드 공식 확인</span></a>
     </nav>
 
     <section class="wf-card">
       <h1>
-        <span data-lang="en">Kbeauty Brand Portals — Free Web Tool</span>
-        <span data-lang="ko">Kbeauty Brand Portals 무료 웹 도구 (시간·단위 간편 변환기)</span>
+        <span data-lang="en">30 K-Beauty Brand Official Verification Directory</span>
+        <span data-lang="ko">K-뷰티 30개 브랜드 공식 확인 가이드</span>
       </h1>
       <p>
-        <span data-lang="en">100% browser-side kbeauty brand portals utility with instant offline calculation.</span>
-        <span data-lang="ko">100% 브라우저 온디바이스 Kbeauty Brand Portals 무료 웹 도구입니다.</span>
+        <span data-lang="en">Only verified official portals are linked directly. Unverified entries are honestly labeled rather than guessed.</span>
+        <span data-lang="ko">실제 확인된 공식 조회 페이지 링크만 직접 연결하며, 미확인 항목은 추측하지 않고 그대로 표시합니다.</span>
       </p>
-      <div class="tool-input-row">
-        <input id="wf-val-a" type="number" value="100" aria-label="Base value">
-        <input id="wf-val-b" type="number" value="15" aria-label="Adjustment percent">
+
+      <div class="form-grid" style="align-items:end;">
+        <div class="field">
+          <label for="bp-q"><span data-lang="en">Search brand (EN / KR)</span><span data-lang="ko">브랜드 검색 (영문 / 한글)</span></label>
+          <input id="bp-q" type="text" placeholder="e.g. Medicube, COSRX, 조선미녀, Round Lab">
+        </div>
+        <div class="sample-row" style="margin:0;">
+          <button type="button" class="cta-btn ghost" data-filter="all"><span data-lang="en">All 30</span><span data-lang="ko">전체 30</span></button>
+          <button type="button" class="cta-btn ghost" data-filter="portal"><span data-lang="en">Direct Official URL</span><span data-lang="ko">공식 URL 보유</span></button>
+          <button type="button" class="cta-btn ghost" data-filter="high"><span data-lang="en">High-Report Watchlist</span><span data-lang="ko">신고 집중 주의</span></button>
+        </div>
       </div>
-      <div id="wf-calc-out" class="tool-result">Preview: 115.00</div>
+
+      <div id="bp-count" style="font-size:12px;color:#5c4952;margin-top:8px;"></div>
+      <div id="bp-grid" class="brand-grid"></div>
     </section>
 
     <section class="wf-card">
       <h2>
-        <span data-lang="en">Need full offline history &amp; multi-export? Get K-Beauty Label &amp; Expiry Check</span>
-        <span data-lang="ko">오프라인 보관함·일괄 내보내기·고급 서식은 본품 앱에서 완결됩니다</span>
+        <span data-lang="en">Get the full iOS &amp; Android app (Camera scan + Vanity Shelf + PDF export)</span>
+        <span data-lang="ko">카메라 라벨 스캔 · 화장대 선반 관리 · 알림 · PDF 저장은 앱에서 바로 쓰세요</span>
       </h2>
+      <p>
+        <span data-lang="en">Track bottles across Vanity, Pouch, Bathroom &amp; Fridge, set PAO reminders, and verify offline on-device.</span>
+        <span data-lang="ko">화장대·파우치·욕실·냉장고 4구역 관리, 개봉 후(PAO) 알림, 오프라인 보관을 지원합니다.</span>
+      </p>
       <div class="bridge-grid">
         <div id="tool-qr-mount" class="qr-box"></div>
         <div id="tool-cta-mount"></div>
       </div>
     </section>
-
     <div id="f41-mount"></div>
   </div>
   <script src="../shared/funnel-core.js"></script>
   <script>
     (function() {
-      window.WebFunnelCore.initLanguageTabs("lang-tabs-mount");
-      window.WebFunnelCore.mountQr("tool-qr-mount", "kbeauty-brand-portals", { width: 136, height: 136 });
-      window.WebFunnelCore.mountStoreCtas("tool-cta-mount", "kbeauty-brand-portals");
-      window.WebFunnelCore.mountDisclaimer("f41-mount");
-      var inpA = document.getElementById("wf-val-a");
-      var inpB = document.getElementById("wf-val-b");
-      var outEl = document.getElementById("wf-calc-out");
-      function recalc() {
-        var a = parseFloat(inpA.value || "0") || 0;
-        var b = parseFloat(inpB.value || "0") || 0;
-        outEl.textContent = "Preview: " + (a * (1 + b / 100)).toFixed(2);
+      var C = window.WebFunnelCore;
+      var BRANDS = [{"rank": 1, "nameEn": "Beauty of Joseon", "nameKo": "조선미녀", "parentGroup": "Independent", "verifyMethod": "Official app discontinued (2024) · No web portal", "verifyUrl": "", "gs1Prefix": "8809657", "highRisk": true, "redFlagEn": "Top reported counterfeit target (Relief Sun 50mL).", "redFlagKo": "가품 신고 집중 품목 (맑은쌀 선크림 50mL).", "legitEn": "US FDA Broad Spectrum SPF50 omits PA++++ (legitimate).", "legitKo": "미국 FDA판(PA 미표기) vs 한국판(SPF50+ PA++++) 정상 차이."}, {"rank": 2, "nameEn": "Medicube", "nameKo": "메디큐브", "parentGroup": "APR", "verifyMethod": "Inner Box Flap QR (Official)", "verifyUrl": "https://medicubeverify.com", "gs1Prefix": "880", "highRisk": true, "redFlagEn": "Missing inner flap QR or non-medicubeverify URL; unannounced stick types.", "redFlagKo": "내부 날개 QR 부재·타 URL 연결·NOT GENUINE 출력 주의.", "legitEn": "Third-party batch site miss is normal; US Vegan Rose PDRN vs KR Salmon PDRN.", "legitKo": "외부 배치조회 사이트 미조회 정상. 미국판 비건 Rose PDRN 차이 정상."}, {"rank": 3, "nameEn": "COSRX", "nameKo": "코스알엑스", "parentGroup": "Amorepacific", "verifyMethod": "Official Batch Portal", "verifyUrl": "https://official.cosrx.com/record", "gs1Prefix": "880", "highRisk": true, "redFlagEn": "Top reported Snail 96 counterfeit; scratch-off sticker batch codes.", "redFlagKo": "스네일 96 가품 최다 주의 · 손톱으로 긁히는 스티커 배치코드.", "legitEn": "Case-sensitive lookup on official.cosrx.com/record.", "legitKo": "공식 포털 입력 시 대소문자 구분 필수."}, {"rank": 4, "nameEn": "Anua", "nameKo": "아누아", "parentGroup": "The Founders", "verifyMethod": "Rear bottle QR (anua.com) · No public batch portal", "verifyUrl": "", "gs1Prefix": "880", "highRisk": false, "redFlagEn": "Verify authorized storefront (Avoid generic \"Brand:\" 3rd-party sellers).", "redFlagKo": "공식 스토어프론트 여부 확인(제3자 판매처 주의).", "legitEn": "Recent batches include rear QR linking to anua.com.", "legitKo": "최신 배치에 후면 QR코드 적용 안내."}, {"rank": 5, "nameEn": "Torriden", "nameKo": "토리든", "parentGroup": "Independent", "verifyMethod": "UNVERIFIED", "verifyUrl": "", "gs1Prefix": "880", "highRisk": false, "redFlagEn": "Check label print sharpness & authorized retailer invoice.", "redFlagKo": "전용 포털 미확인 — 인쇄 선명도 및 공인 판매처 영수증 확인.", "legitEn": "Dive-In Moisture Sunscreen panthenol renewal reported.", "legitKo": "다이브인 모이스처 선크림 판테놀 리뉴얼 언급."}, {"rank": 6, "nameEn": "SKIN1004", "nameKo": "스킨1004", "parentGroup": "Craver", "verifyMethod": "Hologram QR label · Authorized storefront", "verifyUrl": "", "gs1Prefix": "8809576", "highRisk": false, "redFlagEn": "Verify official Amazon storefront link & hologram label quality.", "redFlagKo": "공식 Amazon 스토어프론트 링크 및 홀로그램 라벨 확인.", "legitEn": "Some SKUs include hologram QR verification labels.", "legitKo": "일부 제품에 홀로그램 QR 라벨 적용."}, {"rank": 7, "nameEn": "Round Lab", "nameKo": "라운드랩", "parentGroup": "Seorin Company", "verifyMethod": "Official Authenticity Page", "verifyUrl": "https://roundlab.com/pages/authenticity", "gs1Prefix": "880", "highRisk": false, "redFlagEn": "Cross-check packaging & authorized sellers via the official Round Lab guide.", "redFlagKo": "공식 정품 안내 페이지와 병행 대조 권장.", "legitEn": "US FDA Broad Spectrum SPF50 omits PA++++ (legitimate).", "legitKo": "미국 FDA판(PA 미표기) 정상 차이."}, {"rank": 8, "nameEn": "Laneige", "nameKo": "라네즈", "parentGroup": "Amorepacific", "verifyMethod": "Amorepacific Authorized Channel (No public batch portal)", "verifyUrl": "", "gs1Prefix": "880", "highRisk": true, "redFlagEn": "Top reported Lip Sleeping Mask (Berry) counterfeit target.", "redFlagKo": "립 슬리핑 마스크(베리) 가품 신고 집중 품목.", "legitEn": "NEW and EX lip mask versions coexist legitimately in 2026.", "legitKo": "2026년 기준 NEW와 EX 버전 정상 병행 유통."}, {"rank": 9, "nameEn": "TirTir", "nameKo": "티르티르", "parentGroup": "Independent", "verifyMethod": "UNVERIFIED", "verifyUrl": "", "gs1Prefix": "880", "highRisk": true, "redFlagEn": "Mentioned in retail guides as counterfeit-targeted brand.", "redFlagKo": "해외 가이드상 위조 주의 브랜드 — 판매처·인쇄 품질 점검.", "legitEn": "Mini (4.5g) vs full-size cushion packaging differs.", "legitKo": "미니 쿠션 vs 본품 패키지 규격 차이 정상."}, {"rank": 10, "nameEn": "Rom&nd", "nameKo": "롬앤", "parentGroup": "iFamilySC", "verifyMethod": "UNVERIFIED", "verifyUrl": "", "gs1Prefix": "880", "highRisk": false, "redFlagEn": "Check print alignment & authorized seller details.", "redFlagKo": "전용 포털 미확인 — 인쇄 정렬·공인 판매처 확인.", "legitEn": "The Juicy Lasting Tint naming & collab editions exist.", "legitKo": "더 쥬시 래스팅 틴트 명칭·콜라보 기획 정상 유통."}, {"rank": 11, "nameEn": "Mixsoon", "nameKo": "믹순", "parentGroup": "Independent", "verifyMethod": "UNVERIFIED", "verifyUrl": "", "gs1Prefix": "880", "highRisk": false, "redFlagEn": "Verify seller invoice & batch print durability.", "redFlagKo": "전용 포털 미확인 — 판매자 인보이스 및 배치 각인 확인.", "legitEn": "No verified 2024-2026 redesign notice found.", "legitKo": "공식 리뉴얼 이력 미확인(UNVERIFIED)."}, {"rank": 12, "nameEn": "Biodance", "nameKo": "바이오던스", "parentGroup": "Independent", "verifyMethod": "No dedicated official portal · Authorized Amazon storefront", "verifyUrl": "", "gs1Prefix": "880", "highRisk": true, "redFlagEn": "Flagged in retail guides as counterfeit-watched brand.", "redFlagKo": "위조 경계 브랜드 — 공식 Amazon 스토어프론트 구매 권장.", "legitEn": "Multi-pack (7+1, 16-sheet) collaboration boxes exist.", "legitKo": "7+1매·16매 콜라보 기획 박스 정상 유통."}, {"rank": 13, "nameEn": "Purito Seoul", "nameKo": "퓨리토", "parentGroup": "Independent", "verifyMethod": "No dedicated official portal · Seller & seal check", "verifyUrl": "", "gs1Prefix": "880", "highRisk": false, "redFlagEn": "Check seller invoice & tamper seal integrity.", "redFlagKo": "판매처 인보이스 및 개봉 방지 씰 확인.", "legitEn": "\"Purito\" and \"Purito Seoul\" brand naming coexist.", "legitKo": "Purito / Purito Seoul 병행 표기 정상."}, {"rank": 14, "nameEn": "Haruharu Wonder", "nameKo": "하루하루원더", "parentGroup": "Independent", "verifyMethod": "No dedicated official portal · Batch engraving check", "verifyUrl": "", "gs1Prefix": "880", "highRisk": false, "redFlagEn": "Inspect batch engraving and non-official extreme discounts.", "redFlagKo": "배치 각인 선명도 및 과도한 저가 주의.", "legitEn": "Export English-only packaging is compliant.", "legitKo": "수출용 영문 단독 패키지 합법."}, {"rank": 15, "nameEn": "numbuzin", "nameKo": "넘버즈인", "parentGroup": "Benow", "verifyMethod": "UNVERIFIED", "verifyUrl": "", "gs1Prefix": "880", "highRisk": false, "redFlagEn": "Check authorized retailer & label spelling.", "redFlagKo": "전용 포털 미확인 — 공인 판매처 및 오타 확인.", "legitEn": "Numbered line promotional double-packs vary by region.", "legitKo": "더블기획·마스크팩 기획 구성 차이 정상."}, {"rank": 16, "nameEn": "Dr.Althea", "nameKo": "닥터엘시아", "parentGroup": "Independent", "verifyMethod": "HiddenTag 3D smart label app", "verifyUrl": "", "gs1Prefix": "880", "highRisk": true, "redFlagEn": "Missing or unverified HiddenTag 3D sticker indicates high risk.", "redFlagKo": "HiddenTag 3D 스티커 부재 또는 스캔 실패 시 고위험.", "legitEn": "Verify sticker color shift before scanning.", "legitKo": "빛 각도에 따른 홀로그램 변화 여부 확인."}, {"rank": 17, "nameEn": "VT Cosmetics", "nameKo": "브이티코스메틱", "parentGroup": "VT GMP", "verifyMethod": "UNVERIFIED", "verifyUrl": "", "gs1Prefix": "880", "highRisk": false, "redFlagEn": "Inspect box seal & batch print quality.", "redFlagKo": "전용 포털 미확인 — 박스 씰 및 인쇄 품질 점검.", "legitEn": "Refill gift sets (e.g., PDRN Reedle Shot) sold officially.", "legitKo": "리필 기획 구성 정상 유통."}, {"rank": 18, "nameEn": "Mediheal", "nameKo": "메디힐", "parentGroup": "L&P Cosmetic", "verifyMethod": "UNVERIFIED (past HiddenTag partner)", "verifyUrl": "", "gs1Prefix": "880", "highRisk": true, "redFlagEn": "Top reported counterfeit category: sheet masks.", "redFlagKo": "가품 신고 집중 품목: 시트 마스크류.", "legitEn": "Madecassoside derma serum \"Upgrade\" editions exist.", "legitKo": "마데카소사이드 세럼 업그레이드 표기 기획 존재."}, {"rank": 19, "nameEn": "Banila Co", "nameKo": "바닐라코", "parentGroup": "F&Co", "verifyMethod": "UNVERIFIED (past M-Tag)", "verifyUrl": "", "gs1Prefix": "880", "highRisk": false, "redFlagEn": "Inspect lid seal & official seller info.", "redFlagKo": "전용 포털 미확인 — 개봉 씰 및 판매처 확인.", "legitEn": "Travel kits (16-pc) differ from full-size jars.", "legitKo": "트래블 키트와 본품 패키지 차이 정상."}, {"rank": 20, "nameEn": "Innisfree", "nameKo": "이니스프리", "parentGroup": "Amorepacific", "verifyMethod": "Amorepacific Authorized Channel (No public batch portal)", "verifyUrl": "", "gs1Prefix": "880", "highRisk": false, "redFlagEn": "Avoid unverified heavy-discount 3rd-party listings.", "redFlagKo": "비정상 저가 제3자 판매처 주의.", "legitEn": "Global Amore Mall / authorized US storefront.", "legitKo": "아모레퍼시픽 공식 유통 채널 참조."}, {"rank": 21, "nameEn": "Some By Mi", "nameKo": "썸바이미", "parentGroup": "Perennebell", "verifyMethod": "Encrypted packaging authentication label", "verifyUrl": "", "gs1Prefix": "880", "highRisk": true, "redFlagEn": "Targeted in retail counterfeit guides; check encrypted label.", "redFlagKo": "위조 표적 브랜드 — 패키징 암호화 정품인증 라벨 확인.", "legitEn": "Dedicated lookup URL unverified; use packaging guide.", "legitKo": "세부 조회 URL 미확인(UNVERIFIED)."}, {"rank": 22, "nameEn": "Dear, Klairs", "nameKo": "클레어스", "parentGroup": "Wishcompany", "verifyMethod": "UNVERIFIED", "verifyUrl": "", "gs1Prefix": "880", "highRisk": false, "redFlagEn": "Inspect print quality & seller receipt.", "redFlagKo": "전용 포털 미확인 — 인쇄 품질 및 영수증 확인.", "legitEn": "No verified 2024-2026 redesign notice found.", "legitKo": "공식 리뉴얼 이력 미확인(UNVERIFIED)."}, {"rank": 23, "nameEn": "Axis-Y", "nameKo": "엑시스와이", "parentGroup": "Asia Master Trade", "verifyMethod": "UNVERIFIED", "verifyUrl": "", "gs1Prefix": "880", "highRisk": true, "redFlagEn": "Mentioned in retail guides as counterfeit-watched.", "redFlagKo": "위조 경계 브랜드 — 배치 각인·판매처 이중 확인.", "legitEn": "Check export English packaging norms.", "legitKo": "수출용 영문 패키지 정상."}, {"rank": 24, "nameEn": "Illiyoon", "nameKo": "일리윤", "parentGroup": "Amorepacific", "verifyMethod": "Amorepacific Authorized Channel (No public batch portal)", "verifyUrl": "", "gs1Prefix": "880", "highRisk": false, "redFlagEn": "Check authorized Amazon US / Global Amore Mall listing.", "redFlagKo": "공식 Amazon US·아모레몰 판매처 확인.", "legitEn": "High-volume Ceramide Ato Cream sizes vary (200mL / 230mL).", "legitKo": "대용량·리필 용량 다양(정상)."}, {"rank": 25, "nameEn": "Aestura", "nameKo": "에스트라", "parentGroup": "Amorepacific", "verifyMethod": "Amorepacific / Sephora US", "verifyUrl": "https://design.amorepacific.com/en/work/2023/aestura/package-renewal/", "gs1Prefix": "880", "highRisk": false, "redFlagEn": "Verify seller channel (Sephora US / Amorepacific).", "redFlagKo": "공식 Sephora US·아모레퍼시픽 채널 확인.", "legitEn": "Official 2023 package renewal design exists.", "legitKo": "2023년 공식 패키지 리뉴얼 이력 존재."}, {"rank": 26, "nameEn": "d'Alba", "nameKo": "달바", "parentGroup": "d'Alba Global", "verifyMethod": "UNVERIFIED", "verifyUrl": "", "gs1Prefix": "880", "highRisk": false, "redFlagEn": "Inspect spray bottle seal & label spelling.", "redFlagKo": "전용 포털 미확인 — 스프레이 씰 및 라벨 철자 확인.", "legitEn": "2026 ingredient upgrades noted (peptide / niacinamide 5%).", "legitKo": "2026년 성분 업그레이드 기획(펩타이드·나이아신아마이드 5%) 정상."}, {"rank": 27, "nameEn": "Isntree", "nameKo": "이즈앤트리", "parentGroup": "Independent", "verifyMethod": "No dedicated official portal · Batch & invoice check", "verifyUrl": "", "gs1Prefix": "880", "highRisk": false, "redFlagEn": "Inspect batch engraving & retailer invoice.", "redFlagKo": "배치 각인 및 판매처 영수증 확인.", "legitEn": "US FDA Broad Spectrum SPF50 omits PA++++ (legitimate).", "legitKo": "미국 FDA판(PA 미표기) 정상 차이."}, {"rank": 28, "nameEn": "Clio", "nameKo": "클리오", "parentGroup": "Clio Cosmetics", "verifyMethod": "UNVERIFIED", "verifyUrl": "", "gs1Prefix": "880", "highRisk": false, "redFlagEn": "Check cushion mirror film & box print clarity.", "redFlagKo": "전용 포털 미확인 — 쿠션 인쇄 선명도 및 씰 점검.", "legitEn": "No verified 2024-2026 redesign notice found.", "legitKo": "공식 리뉴얼 이력 미확인(UNVERIFIED)."}, {"rank": 29, "nameEn": "Hera", "nameKo": "헤라", "parentGroup": "Amorepacific", "verifyMethod": "Amorepacific Authorized Channel (No public batch portal)", "verifyUrl": "", "gs1Prefix": "880", "highRisk": false, "redFlagEn": "Avoid unverified steep-discount 3rd-party listings.", "redFlagKo": "비정상 저가 제3자 판매처 주의.", "legitEn": "Black Cushion sets include main + refill legitimately.", "legitKo": "블랙 쿠션 본품+리필 기획 정상."}, {"rank": 30, "nameEn": "Sulwhasoo", "nameKo": "설화수", "parentGroup": "Amorepacific", "verifyMethod": "Amorepacific Authorized Channel / Amazon Beauty Premium", "verifyUrl": "", "gs1Prefix": "880", "highRisk": false, "redFlagEn": "Premium line — prefer authorized department stores or invite-only channel.", "redFlagKo": "프리미엄 라인 — 백화점·공식몰·Amazon Beauty Premium 권장.", "legitEn": "First Care Activating Serum VI (6th gen) sold officially.", "legitKo": "윤조에센스 6세대 공식 유통."}];
+      var mode = "all";
+      C.initLanguageTabs("lang-tabs-mount");
+      C.mountQr("tool-qr-mount", "kbeauty-brand-portals", { width: 132, height: 132 });
+      C.mountStoreCtas("tool-cta-mount", "kbeauty-brand-portals");
+      C.mountDisclaimer("f41-mount");
+
+      var qEl = document.getElementById("bp-q");
+      var gridEl = document.getElementById("bp-grid");
+      var cntEl = document.getElementById("bp-count");
+
+      function render(userTriggered) {
+        if (userTriggered) C.markToolStart("kbeauty-brand-portals");
+        var isKo = document.body.classList.contains("lang-ko");
+        var q = (qEl.value || "").trim().toLowerCase();
+        var list = BRANDS.filter(function(b) {
+          if (mode === "portal" && !b.verifyUrl) return false;
+          if (mode === "high" && !b.highRisk) return false;
+          if (!q) return true;
+          return (b.nameEn + " " + b.nameKo + " " + b.parentGroup + " " + b.verifyMethod).toLowerCase().indexOf(q) >= 0;
+        });
+        cntEl.textContent = (isKo ? "표시: " : "Showing ") + list.length + (isKo ? "개 브랜드" : " brands");
+        gridEl.innerHTML = list.map(function(b) {
+          var badges = '<span class="badge neutral">GS1 ' + C.escapeAttr(b.gs1Prefix) + '</span>';
+          if (b.highRisk) badges += ' <span class="badge high">' + (isKo ? "주의" : "Watchlist") + '</span>';
+          if (b.verifyUrl) badges += ' <span class="badge portal">' + (isKo ? "공식 링크" : "Official URL") + '</span>';
+          var link = b.verifyUrl ? ('<a class="portal-link" href="' + C.escapeAttr(b.verifyUrl) + '" target="_blank" rel="noopener">' + (isKo ? "공식 확인 페이지 열기 ↗" : "Open official portal ↗") + '</a>') : '';
+          return '<article class="brand-card">' +
+            '<h3>' + C.escapeAttr(b.nameEn) + ' <small style="font-weight:500;color:#5c4952;">' + C.escapeAttr(b.nameKo) + '</small> ' + badges + '</h3>' +
+            '<p><strong>' + (isKo ? "확인 방법: " : "Method: ") + '</strong>' + C.escapeAttr(b.verifyMethod) + '</p>' +
+            '<p><strong>' + (isKo ? "주의: " : "Red flag: ") + '</strong>' + C.escapeAttr(isKo ? b.redFlagKo : b.redFlagEn) + '</p>' +
+            '<p><strong>' + (isKo ? "정상 차이: " : "Normal diff: ") + '</strong>' + C.escapeAttr(isKo ? b.legitKo : b.legitEn) + '</p>' +
+            link +
+          '</article>';
+        }).join("");
       }
-      if (inpA && inpB) {
-        inpA.addEventListener("input", recalc);
-        inpB.addEventListener("input", recalc);
-      }
+
+      qEl.addEventListener("input", function() { render(true); });
+      document.querySelectorAll("[data-filter]").forEach(function(btn) {
+        btn.addEventListener("click", function() {
+          mode = btn.getAttribute("data-filter");
+          render(true);
+        });
+      });
+      window.addEventListener("wf:lang_changed", function() { render(false); });
+      render(false);
     })();
   </script>
 </body>

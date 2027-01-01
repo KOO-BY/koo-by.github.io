@@ -3,72 +3,120 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Gs1 880 Barcode Check — Free Web Tool — K-Beauty Label &amp; Expiry Check</title>
-  <meta name="description" content="100% browser-side gs1 880 barcode check utility with instant offline calculation.">
+  <title>GS1 880 / EAN-13 Barcode Checker — K-Beauty Label &amp; Expiry Check</title>
+  <meta name="description" content="Instant offline EAN-13 check digit validator and GS1 issuance region lookup (880/881 South Korea, 450-499 Japan, 690-699 China).">
   <link rel="canonical" href="https://koo-by.github.io/kbeauty-label-check/gs1-880-barcode-check/">
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Gs1 880 Barcode Check — Free Web Tool", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "url": "https://koo-by.github.io/kbeauty-label-check/gs1-880-barcode-check/", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does Gs1 880 Barcode Check — Free Web Tool upload my inputs?", "acceptedAnswer": {"@type": "Answer", "text": "No. Everything runs 100% locally in your browser without server transmission."}}, {"@type": "Question", "name": "How does this tool complement the K-Beauty Label & Expiry Check iOS app?", "acceptedAnswer": {"@type": "Answer", "text": "The web tool handles single quick checks, while the native app provides saved templates, multi-item history, and PDF export."}}]}</script>
   <link rel="stylesheet" href="../shared/funnel-base.css">
 </head>
 <body class="lang-en">
   <div class="wf-wrap">
     <div class="wf-topbar">
-      <a class="brand-link" href="../">← K-Beauty Label &amp; Expiry Check Hub</a>
+      <a class="brand-link" href="../">← K-Beauty Label &amp; Expiry Check</a>
       <div id="lang-tabs-mount"></div>
     </div>
-
     <nav class="wf-nav" aria-label="Companion Web Tools">
-      <a class="wf-pill" href="../">Hub</a><a class="wf-pill" href="../label-risk-check/">label-risk-check</a><a class="wf-pill" href="../pao-expiry-calc/">pao-expiry-calc</a><a class="wf-pill active" href="../gs1-880-barcode-check/">gs1-880-barcode-check</a><a class="wf-pill" href="../kbeauty-brand-portals/">kbeauty-brand-portals</a>
+    <a class="wf-pill" href="../"><span data-lang="en">Hub</span><span data-lang="ko">홈</span></a>
+    <a class="wf-pill" href="../label-risk-check/"><span data-lang="en">Label Risk Check</span><span data-lang="ko">위험 신호 점검</span></a>
+    <a class="wf-pill" href="../pao-expiry-calc/"><span data-lang="en">MFG/EXP & PAO</span><span data-lang="ko">날짜·PAO 계산</span></a>
+    <a class="wf-pill active" href="../gs1-880-barcode-check/"><span data-lang="en">GS1 880 Barcode</span><span data-lang="ko">880 바코드</span></a>
+    <a class="wf-pill" href="../kbeauty-brand-portals/"><span data-lang="en">Brand Portals (30)</span><span data-lang="ko">브랜드 공식 확인</span></a>
     </nav>
 
     <section class="wf-card">
       <h1>
-        <span data-lang="en">Gs1 880 Barcode Check — Free Web Tool</span>
-        <span data-lang="ko">Gs1 880 Barcode Check 무료 웹 도구 (루틴·조건 사전 진단기)</span>
+        <span data-lang="en">GS1 880 / EAN-13 Barcode Checker</span>
+        <span data-lang="ko">GS1 880 / EAN-13 바코드 검증기</span>
       </h1>
       <p>
-        <span data-lang="en">100% browser-side gs1 880 barcode check utility with instant offline calculation.</span>
-        <span data-lang="ko">100% 브라우저 온디바이스 Gs1 880 Barcode Check 무료 웹 도구입니다.</span>
+        <span data-lang="en">Validates the standard GS1 mod-10 check digit and shows which country issued the barcode prefix. Important: a valid <code>880</code> code never proves authenticity on its own because printed digits can be copied.</span>
+        <span data-lang="ko">표준 EAN-13 검증 숫자(mod-10) 일치 여부와 발급국 접두사를 확인합니다. 단, <code>880</code> 번호가 맞아도 복제 가능하므로 단독으로는 정품 보증이 되지 않습니다.</span>
       </p>
-      <div class="tool-input-row">
-        <input id="wf-val-a" type="number" value="100" aria-label="Base value">
-        <input id="wf-val-b" type="number" value="15" aria-label="Adjustment percent">
+
+      <div class="sample-row">
+        <span class="sample-label"><span data-lang="en">Samples:</span><span data-lang="ko">예시:</span></span>
+        <button type="button" class="cta-btn ghost" data-sample="8809657111006">Valid 880 (Korea)</button>
+        <button type="button" class="cta-btn ghost" data-sample="8809657111009">Bad Check Digit</button>
+        <button type="button" class="cta-btn ghost" data-sample="6901234567892">690 Prefix (China)</button>
       </div>
-      <div id="wf-calc-out" class="tool-result">Preview: 115.00</div>
+
+      <div class="field">
+        <label for="bc-input"><span data-lang="en">13-digit EAN-13 barcode</span><span data-lang="ko">13자리 EAN-13 바코드 숫자</span></label>
+        <input id="bc-input" type="text" inputmode="numeric" maxlength="20" placeholder="e.g. 8809657111006">
+      </div>
+      <div style="margin-top:12px;">
+        <button type="button" id="bc-btn" class="cta-btn"><span data-lang="en">Check Barcode</span><span data-lang="ko">바코드 확인하기</span></button>
+      </div>
+      <div id="bc-result" class="result-box" hidden></div>
     </section>
 
     <section class="wf-card">
       <h2>
-        <span data-lang="en">Need full offline history &amp; multi-export? Get K-Beauty Label &amp; Expiry Check</span>
-        <span data-lang="ko">오프라인 보관함·일괄 내보내기·고급 서식은 본품 앱에서 완결됩니다</span>
+        <span data-lang="en">Get the full iOS &amp; Android app (Camera scan + Vanity Shelf + PDF export)</span>
+        <span data-lang="ko">카메라 라벨 스캔 · 화장대 선반 관리 · 알림 · PDF 저장은 앱에서 바로 쓰세요</span>
       </h2>
+      <p>
+        <span data-lang="en">Track bottles across Vanity, Pouch, Bathroom &amp; Fridge, set PAO reminders, and verify offline on-device.</span>
+        <span data-lang="ko">화장대·파우치·욕실·냉장고 4구역 관리, 개봉 후(PAO) 알림, 오프라인 보관을 지원합니다.</span>
+      </p>
       <div class="bridge-grid">
         <div id="tool-qr-mount" class="qr-box"></div>
         <div id="tool-cta-mount"></div>
       </div>
     </section>
-
     <div id="f41-mount"></div>
   </div>
   <script src="../shared/funnel-core.js"></script>
   <script>
     (function() {
-      window.WebFunnelCore.initLanguageTabs("lang-tabs-mount");
-      window.WebFunnelCore.mountQr("tool-qr-mount", "gs1-880-barcode-check", { width: 136, height: 136 });
-      window.WebFunnelCore.mountStoreCtas("tool-cta-mount", "gs1-880-barcode-check");
-      window.WebFunnelCore.mountDisclaimer("f41-mount");
-      var inpA = document.getElementById("wf-val-a");
-      var inpB = document.getElementById("wf-val-b");
-      var outEl = document.getElementById("wf-calc-out");
-      function recalc() {
-        var a = parseFloat(inpA.value || "0") || 0;
-        var b = parseFloat(inpB.value || "0") || 0;
-        outEl.textContent = "Preview: " + (a * (1 + b / 100)).toFixed(2);
+      var C = window.WebFunnelCore;
+      C.initLanguageTabs("lang-tabs-mount");
+      C.mountQr("tool-qr-mount", "gs1-880-barcode-check", { width: 132, height: 132 });
+      C.mountStoreCtas("tool-cta-mount", "gs1-880-barcode-check");
+      C.mountDisclaimer("f41-mount");
+
+      var inp = document.getElementById("bc-input");
+      var res = document.getElementById("bc-result");
+
+      function run(userTriggered) {
+        if (userTriggered) C.markToolStart("gs1-880-barcode-check");
+        var isKo = document.body.classList.contains("lang-ko");
+        var a = C.analyzeBarcode(inp.value);
+        res.hidden = false;
+        if (a.empty) {
+          res.className = "result-box warn";
+          res.innerHTML = '<div class="result-title">' + (isKo ? "바코드 숫자를 입력해 주세요" : "Enter a 13-digit EAN-13 barcode") + '</div>';
+          return;
+        }
+        if (!a.validLength) {
+          res.className = "result-box warn";
+          res.innerHTML = '<div class="result-title">' + (isKo ? ("13자리가 필요합니다 (현재 " + a.digits.length + "자리)") : ("Expected 13 digits (got " + a.digits.length + ")")) + '</div>' +
+            (a.expectedCheck !== null ? ('<p>' + (isKo ? ("12자리 기준 예상 마지막 검증 숫자: " + a.expectedCheck) : ("Expected check digit for those 12 digits: " + a.expectedCheck)) + '</p>') : '');
+          return;
+        }
+        if (!a.validChecksum) {
+          res.className = "result-box bad";
+          res.innerHTML = '<div class="result-title">' + (isKo ? "검증 숫자 불일치" : "Check Digit Mismatch") + '</div>' +
+            '<div>' + (isKo ? ("입력 끝자리 " + a.digits[12] + " / 계산값 " + a.expectedCheck + ". 오타 또는 인쇄 오류 신호입니다.") : ("Last digit is " + a.digits[12] + ", expected " + a.expectedCheck + ". Possible typo or misprinted code.")) + '</div>';
+          return;
+        }
+        var cls = a.region.isCn ? "warn" : "ok";
+        var regionText = isKo ? a.region.ko : a.region.en;
+        res.className = "result-box " + cls;
+        res.innerHTML =
+          '<div class="result-title">' + (isKo ? ("유효한 EAN-13 · " + regionText) : ("Valid EAN-13 · " + regionText)) + '</div>' +
+          '<div class="result-meta">' +
+            '<div class="metric-chip"><small>' + (isKo ? "접두사" : "Prefix") + '</small><strong>' + C.escapeAttr(a.prefix3) + '</strong></div>' +
+            '<div class="metric-chip"><small>' + (isKo ? "검증 숫자" : "Check Digit") + '</small><strong>' + C.escapeAttr(a.digits[12]) + ' (OK)</strong></div>' +
+            '<div class="metric-chip"><small>' + (isKo ? "발급국" : "Issuance Region") + '</small><strong>' + C.escapeAttr(regionText) + '</strong></div>' +
+          '</div>' +
+          '<p style="margin:10px 0 0;font-size:13px;">' + (isKo ? "참고: GS1 발급국 코드는 정품 보증이 아니므로 배치 코드·개봉 씰·공식 판매처를 함께 확인하세요." : "Reminder: GS1 issuance code alone does not prove authenticity. Cross-check batch codes, seals, and the official seller.") + '</p>';
       }
-      if (inpA && inpB) {
-        inpA.addEventListener("input", recalc);
-        inpB.addEventListener("input", recalc);
-      }
+
+      document.getElementById("bc-btn").addEventListener("click", function() { run(true); });
+      document.querySelectorAll("[data-sample]").forEach(function(btn) {
+        btn.addEventListener("click", function() { inp.value = btn.getAttribute("data-sample"); run(true); });
+      });
+      window.addEventListener("wf:lang_changed", function() { if (!res.hidden) run(false); });
     })();
   </script>
 </body>

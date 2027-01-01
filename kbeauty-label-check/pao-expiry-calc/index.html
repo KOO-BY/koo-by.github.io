@@ -3,72 +3,169 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Pao Expiry Calc — Free Web Tool — K-Beauty Label &amp; Expiry Check</title>
-  <meta name="description" content="100% browser-side pao expiry calc utility with instant offline calculation.">
+  <title>Korean MFG/EXP (제조 vs 까지) &amp; PAO Calculator — K-Beauty Label &amp; Expiry Check</title>
+  <meta name="description" content="Free on-device Korean skincare date decoder (제조, 까지, EXP, MFG) and PAO (6M/12M/24개월) expiry calculator. Shows whichever expiry deadline comes first.">
   <link rel="canonical" href="https://koo-by.github.io/kbeauty-label-check/pao-expiry-calc/">
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Pao Expiry Calc — Free Web Tool", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "url": "https://koo-by.github.io/kbeauty-label-check/pao-expiry-calc/", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does Pao Expiry Calc — Free Web Tool upload my inputs?", "acceptedAnswer": {"@type": "Answer", "text": "No. Everything runs 100% locally in your browser without server transmission."}}, {"@type": "Question", "name": "How does this tool complement the K-Beauty Label & Expiry Check iOS app?", "acceptedAnswer": {"@type": "Answer", "text": "The web tool handles single quick checks, while the native app provides saved templates, multi-item history, and PDF export."}}]}</script>
   <link rel="stylesheet" href="../shared/funnel-base.css">
 </head>
 <body class="lang-en">
   <div class="wf-wrap">
     <div class="wf-topbar">
-      <a class="brand-link" href="../">← K-Beauty Label &amp; Expiry Check Hub</a>
+      <a class="brand-link" href="../">← K-Beauty Label &amp; Expiry Check</a>
       <div id="lang-tabs-mount"></div>
     </div>
-
     <nav class="wf-nav" aria-label="Companion Web Tools">
-      <a class="wf-pill" href="../">Hub</a><a class="wf-pill" href="../label-risk-check/">label-risk-check</a><a class="wf-pill active" href="../pao-expiry-calc/">pao-expiry-calc</a><a class="wf-pill" href="../gs1-880-barcode-check/">gs1-880-barcode-check</a><a class="wf-pill" href="../kbeauty-brand-portals/">kbeauty-brand-portals</a>
+    <a class="wf-pill" href="../"><span data-lang="en">Hub</span><span data-lang="ko">홈</span></a>
+    <a class="wf-pill" href="../label-risk-check/"><span data-lang="en">Label Risk Check</span><span data-lang="ko">위험 신호 점검</span></a>
+    <a class="wf-pill active" href="../pao-expiry-calc/"><span data-lang="en">MFG/EXP & PAO</span><span data-lang="ko">날짜·PAO 계산</span></a>
+    <a class="wf-pill" href="../gs1-880-barcode-check/"><span data-lang="en">GS1 880 Barcode</span><span data-lang="ko">880 바코드</span></a>
+    <a class="wf-pill" href="../kbeauty-brand-portals/"><span data-lang="en">Brand Portals (30)</span><span data-lang="ko">브랜드 공식 확인</span></a>
     </nav>
 
     <section class="wf-card">
       <h1>
-        <span data-lang="en">Pao Expiry Calc — Free Web Tool</span>
-        <span data-lang="ko">Pao Expiry Calc 무료 웹 도구 (목표 달성 페이스 플래너)</span>
+        <span data-lang="en">Korean MFG/EXP &amp; PAO Expiry Calculator</span>
+        <span data-lang="ko">한글 제조·까지 날짜 및 개봉 후(PAO) 계산기</span>
       </h1>
       <p>
-        <span data-lang="en">100% browser-side pao expiry calc utility with instant offline calculation.</span>
-        <span data-lang="ko">100% 브라우저 온디바이스 Pao Expiry Calc 무료 웹 도구입니다.</span>
+        <span data-lang="en">Paste text from your bottle or box. Remember: <code>제조</code> = manufactured date (MFG), <code>까지</code> = expiry date (EXP). The real cutoff is whichever comes first: printed expiry or opened date + PAO.</span>
+        <span data-lang="ko">용기·단상자 문구를 그대로 붙여넣으세요. <code>제조</code>는 제조일, <code>까지</code>는 사용기한이며 인쇄 기한과 개봉일+PAO 중 더 빠른 날짜가 실제 마감일입니다.</span>
       </p>
-      <div class="tool-input-row">
-        <input id="wf-val-a" type="number" value="100" aria-label="Base value">
-        <input id="wf-val-b" type="number" value="15" aria-label="Adjustment percent">
+
+      <div class="sample-row">
+        <span class="sample-label"><span data-lang="en">Samples:</span><span data-lang="ko">예시:</span></span>
+        <button type="button" class="cta-btn ghost" data-sample="mfg">제조 2025.08.15 (36M)</button>
+        <button type="button" class="cta-btn ghost" data-sample="exp">2027.09.30 까지 · 12M</button>
+        <button type="button" class="cta-btn ghost" data-sample="both">MFG 2024-11-01 / EXP 2027-10-31</button>
       </div>
-      <div id="wf-calc-out" class="tool-result">Preview: 115.00</div>
+
+      <div class="field">
+        <label for="raw-label"><span data-lang="en">Label date text (optional)</span><span data-lang="ko">라벨 날짜 문구 (선택)</span></label>
+        <textarea id="raw-label" placeholder="e.g. 제조 2025.08.15  or  2027.09.30 까지  or  EXP 20270531"></textarea>
+      </div>
+
+      <div class="form-grid">
+        <div class="field">
+          <label for="mfg-date"><span data-lang="en">MFG date (override)</span><span data-lang="ko">제조일 (직접 입력)</span></label>
+          <input id="mfg-date" type="date">
+        </div>
+        <div class="field">
+          <label for="exp-date"><span data-lang="en">Printed EXP date (override)</span><span data-lang="ko">인쇄 사용기한 (직접 입력)</span></label>
+          <input id="exp-date" type="date">
+        </div>
+        <div class="field">
+          <label for="opened-date"><span data-lang="en">Opened date</span><span data-lang="ko">개봉일</span></label>
+          <input id="opened-date" type="date">
+        </div>
+        <div class="field">
+          <label for="pao-input"><span data-lang="en">PAO (e.g. 6M, 12M, 24개월)</span><span data-lang="ko">개봉 후 기한 (예: 6M, 12M, 24개월)</span></label>
+          <input id="pao-input" type="text" value="12M" placeholder="12M">
+        </div>
+      </div>
+
+      <button type="button" id="calc-btn" class="cta-btn"><span data-lang="en">Calculate Effective Expiry</span><span data-lang="ko">실제 마감일 계산하기</span></button>
+      <div id="pao-result" class="result-box" hidden></div>
     </section>
 
     <section class="wf-card">
       <h2>
-        <span data-lang="en">Need full offline history &amp; multi-export? Get K-Beauty Label &amp; Expiry Check</span>
-        <span data-lang="ko">오프라인 보관함·일괄 내보내기·고급 서식은 본품 앱에서 완결됩니다</span>
+        <span data-lang="en">Get the full iOS &amp; Android app (Camera scan + Vanity Shelf + PDF export)</span>
+        <span data-lang="ko">카메라 라벨 스캔 · 화장대 선반 관리 · 알림 · PDF 저장은 앱에서 바로 쓰세요</span>
       </h2>
+      <p>
+        <span data-lang="en">Track bottles across Vanity, Pouch, Bathroom &amp; Fridge, set PAO reminders, and verify offline on-device.</span>
+        <span data-lang="ko">화장대·파우치·욕실·냉장고 4구역 관리, 개봉 후(PAO) 알림, 오프라인 보관을 지원합니다.</span>
+      </p>
       <div class="bridge-grid">
         <div id="tool-qr-mount" class="qr-box"></div>
         <div id="tool-cta-mount"></div>
       </div>
     </section>
-
     <div id="f41-mount"></div>
   </div>
   <script src="../shared/funnel-core.js"></script>
   <script>
     (function() {
-      window.WebFunnelCore.initLanguageTabs("lang-tabs-mount");
-      window.WebFunnelCore.mountQr("tool-qr-mount", "pao-expiry-calc", { width: 136, height: 136 });
-      window.WebFunnelCore.mountStoreCtas("tool-cta-mount", "pao-expiry-calc");
-      window.WebFunnelCore.mountDisclaimer("f41-mount");
-      var inpA = document.getElementById("wf-val-a");
-      var inpB = document.getElementById("wf-val-b");
-      var outEl = document.getElementById("wf-calc-out");
-      function recalc() {
-        var a = parseFloat(inpA.value || "0") || 0;
-        var b = parseFloat(inpB.value || "0") || 0;
-        outEl.textContent = "Preview: " + (a * (1 + b / 100)).toFixed(2);
+      var C = window.WebFunnelCore;
+      C.initLanguageTabs("lang-tabs-mount");
+      C.mountQr("tool-qr-mount", "pao-expiry-calc", { width: 132, height: 132 });
+      C.mountStoreCtas("tool-cta-mount", "pao-expiry-calc");
+      C.mountDisclaimer("f41-mount");
+
+      var rawEl = document.getElementById("raw-label");
+      var mfgEl = document.getElementById("mfg-date");
+      var expEl = document.getElementById("exp-date");
+      var openEl = document.getElementById("opened-date");
+      var paoEl = document.getElementById("pao-input");
+      var resEl = document.getElementById("pao-result");
+
+      var now = new Date();
+      var todayUtc = new Date(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()));
+      openEl.value = C.fmtDateUtc(todayUtc);
+
+      function parseInputDate(val) {
+        if (!val) return null;
+        var p = val.split("-");
+        if (p.length !== 3) return null;
+        return new Date(Date.UTC(parseInt(p[0], 10), parseInt(p[1], 10) - 1, parseInt(p[2], 10)));
       }
-      if (inpA && inpB) {
-        inpA.addEventListener("input", recalc);
-        inpB.addEventListener("input", recalc);
+
+      function run(userTriggered) {
+        if (userTriggered) C.markToolStart("pao-expiry-calc");
+        var parsed = C.parseLabelDates(rawEl.value);
+        var mfg = parseInputDate(mfgEl.value) || parsed.mfg;
+        var printed = parseInputDate(expEl.value) || parsed.exp;
+        var opened = parseInputDate(openEl.value);
+        var paoMonths = C.parsePaoMonths(paoEl.value);
+        var isKo = document.body.classList.contains("lang-ko");
+
+        var unopenedExp = printed || (mfg ? C.addMonthsClampedUtc(mfg, 36) : null);
+        var paoExp = (opened && paoMonths) ? C.addMonthsClampedUtc(opened, paoMonths) : null;
+        var effective = null;
+        var driver = "";
+        if (unopenedExp && paoExp) {
+          if (paoExp.getTime() < unopenedExp.getTime()) { effective = paoExp; driver = isKo ? "개봉 후(PAO) 기준이 먼저 도래" : "Opened PAO comes first"; }
+          else { effective = unopenedExp; driver = isKo ? "인쇄/미개봉 기한이 먼저 도래" : "Printed/unopened expiry comes first"; }
+        } else {
+          effective = unopenedExp || paoExp;
+          driver = paoExp ? (isKo ? "개봉 후(PAO) 기준" : "Opened PAO only") : (isKo ? "인쇄/제조+36개월 기준" : "Printed or MFG+36M");
+        }
+
+        resEl.hidden = false;
+        if (!effective) {
+          resEl.className = "result-box warn";
+          resEl.innerHTML = '<div class="result-title">' + (isKo ? "날짜를 하나 이상 입력해 주세요" : "Enter at least one date to calculate") + '</div><p>' + (isKo ? "예시 버튼을 누르거나 제조/까지 문구를 붙여넣어 보세요." : "Try a sample button or paste a Korean/English label date.") + '</p>';
+          return;
+        }
+        var daysLeft = Math.round((effective.getTime() - todayUtc.getTime()) / 86400000);
+        var cls = "ok", badge = isKo ? "여유 있음" : "Safe";
+        if (daysLeft < 0) { cls = "bad"; badge = isKo ? "기한 만료" : "Expired"; }
+        else if (daysLeft <= 30) { cls = "warn"; badge = isKo ? "30일 이내 임박" : "Expiring Soon (≤30d)"; }
+
+        resEl.className = "result-box " + cls;
+        resEl.innerHTML =
+          '<div class="result-title">' + C.escapeAttr(badge) + ' · ' + C.escapeAttr(C.fmtDateUtc(effective)) + ' (' + (daysLeft >= 0 ? ('D-' + daysLeft) : ('+' + Math.abs(daysLeft) + 'd past')) + ')</div>' +
+          '<div>' + C.escapeAttr(driver) + (parsed.rawMatched ? (' · ' + (isKo ? '추출됨: ' : 'Parsed: ') + C.escapeAttr(parsed.rawMatched)) : '') + '</div>' +
+          '<div class="result-meta">' +
+            '<div class="metric-chip"><small>' + (isKo ? "미개봉/인쇄 기한" : "Unopened / Printed") + '</small><strong>' + (unopenedExp ? C.fmtDateUtc(unopenedExp) : "-") + '</strong></div>' +
+            '<div class="metric-chip"><small>' + (isKo ? "개봉 후(PAO) 기한" : "PAO Expiry") + '</small><strong>' + (paoExp ? C.fmtDateUtc(paoExp) : "-") + '</strong></div>' +
+            '<div class="metric-chip"><small>' + (isKo ? "실제 마감일" : "Effective Cutoff") + '</small><strong>' + C.fmtDateUtc(effective) + '</strong></div>' +
+          '</div>';
       }
+
+      document.getElementById("calc-btn").addEventListener("click", function() { run(true); });
+      [rawEl, mfgEl, expEl, openEl, paoEl].forEach(function(el) { el.addEventListener("change", function() { run(true); }); });
+      document.querySelectorAll("[data-sample]").forEach(function(btn) {
+        btn.addEventListener("click", function() {
+          var kind = btn.getAttribute("data-sample");
+          mfgEl.value = ""; expEl.value = "";
+          if (kind === "mfg") { rawEl.value = "제조 2025.08.15"; paoEl.value = "12M"; openEl.value = "2026-06-01"; }
+          else if (kind === "exp") { rawEl.value = "2027.09.30 까지"; paoEl.value = "12M"; openEl.value = C.fmtDateUtc(todayUtc); }
+          else { rawEl.value = "MFG 2024-11-01 / EXP 2027-10-31"; paoEl.value = "6M"; openEl.value = C.fmtDateUtc(todayUtc); }
+          run(true);
+        });
+      });
+      window.addEventListener("wf:lang_changed", function() { if (!resEl.hidden) run(false); });
     })();
   </script>
 </body>

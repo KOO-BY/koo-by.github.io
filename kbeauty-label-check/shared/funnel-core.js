@@ -2,44 +2,45 @@
   "use strict";
 
   var WEB_FUNNEL_CONFIG = {
-  "siteOrigin": "https://koo-by.github.io",
-  "webSlug": "kbeauty-label-check",
-  "mode": "full_cluster",
-  "hubPath": "/kbeauty-label-check/",
-  "oneLinkBaseUrl": "https://koo-by.github.io/kbeauty-label-check/",
-  "iosLive": false,
-  "appStoreId": "",
-  "appStoreBaseUrl": "",
-  "appStorePt": "129632161",
-  "playPackageId": "com.knowledgestudio.global.app_10_cosmetic_guard",
-  "playBaseUrl": "https://play.google.com/store/apps/details?id=com.knowledgestudio.global.app_10_cosmetic_guard",
-  "tools": [
-    {
-      "slug": "label-risk-check",
-      "path": "/kbeauty-label-check/label-risk-check/",
-      "title": "Label Risk Check — Free Web Tool",
-      "titleKo": "Label Risk Check 무료 웹 도구 (일정·주기 빠른 계산기)"
-    },
-    {
-      "slug": "pao-expiry-calc",
-      "path": "/kbeauty-label-check/pao-expiry-calc/",
-      "title": "Pao Expiry Calc — Free Web Tool",
-      "titleKo": "Pao Expiry Calc 무료 웹 도구 (목표 달성 페이스 플래너)"
-    },
-    {
-      "slug": "gs1-880-barcode-check",
-      "path": "/kbeauty-label-check/gs1-880-barcode-check/",
-      "title": "Gs1 880 Barcode Check — Free Web Tool",
-      "titleKo": "Gs1 880 Barcode Check 무료 웹 도구 (루틴·조건 사전 진단기)"
-    },
-    {
-      "slug": "kbeauty-brand-portals",
-      "path": "/kbeauty-label-check/kbeauty-brand-portals/",
-      "title": "Kbeauty Brand Portals — Free Web Tool",
-      "titleKo": "Kbeauty Brand Portals 무료 웹 도구 (시간·단위 간편 변환기)"
-    }
-  ]
-};
+    "siteOrigin": "https://koo-by.github.io",
+    "webSlug": "kbeauty-label-check",
+    "mode": "full_cluster",
+    "hubPath": "/kbeauty-label-check/",
+    "oneLinkBaseUrl": "https://koo-by.github.io/kbeauty-label-check/",
+    "iosLive": true,
+    "appStoreId": "6853926492",
+    "appStoreBaseUrl": "https://apps.apple.com/app/id6853926492",
+    "appStorePt": "129632161",
+    "playPackageId": "com.knowledgestudio.global.app_10_cosmetic_guard",
+    "playBaseUrl": "https://play.google.com/store/apps/details?id=com.knowledgestudio.global.app_10_cosmetic_guard",
+    "tools": [
+      {
+        "slug": "label-risk-check",
+        "path": "/kbeauty-label-check/label-risk-check/",
+        "title": "5-Signal Label & Risk Self-Check",
+        "titleKo": "5축 라벨·위험 신호 자가점검기"
+      },
+      {
+        "slug": "pao-expiry-calc",
+        "path": "/kbeauty-label-check/pao-expiry-calc/",
+        "title": "Korean MFG/EXP & PAO Expiry Calculator",
+        "titleKo": "한글 제조·까지 날짜 및 개봉 후(PAO) 계산기"
+      },
+      {
+        "slug": "gs1-880-barcode-check",
+        "path": "/kbeauty-label-check/gs1-880-barcode-check/",
+        "title": "GS1 880 / EAN-13 Barcode Checker",
+        "titleKo": "GS1 880 / EAN-13 바코드 검증기"
+      },
+      {
+        "slug": "kbeauty-brand-portals",
+        "path": "/kbeauty-label-check/kbeauty-brand-portals/",
+        "title": "30 K-Beauty Brand Official Check Directory",
+        "titleKo": "K-뷰티 30개 브랜드 공식 확인 가이드"
+      }
+    ]
+  };
+
   var QR_MATRICES = {
   "hub": {
     "url": "https://koo-by.github.io/kbeauty-label-check/",
@@ -296,20 +297,13 @@
   }
 };
 
-  function escapeAttr(str) {
-    return String(str || "")
-      .replace(/&/g, "&amp;")
-      .replace(/"/g, "&quot;")
-      .replace(/</g, "&lt;")
-      .replace(/>/g, "&gt;");
-  }
-
-  function escapeHtml(str) {
-    return String(str || "")
+  function escapeAttr(val) {
+    return String(val == null ? "" : val)
       .replace(/&/g, "&amp;")
       .replace(/</g, "&lt;")
       .replace(/>/g, "&gt;")
-      .replace(/"/g, "&quot;");
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
   }
 
   function getEl(target) {
@@ -362,7 +356,7 @@
     var key = QR_MATRICES[slug] ? slug : "hub";
     var data = QR_MATRICES[key];
     var opts = options || {};
-    var width = opts.width || 136;
+    var width = opts.width || 132;
     var height = opts.height || width;
     var size = data.size;
     var border = data.border;
@@ -379,7 +373,7 @@
         }
       }
     }
-    return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + size + ' ' + size + '" width="' + width + '" height="' + height + '" shape-rendering="crispEdges" role="img" aria-label="QR Code ' + escapeAttr(key) + '" data-qr-slug="' + escapeAttr(key) + '" data-qr-url="' + escapeAttr(data.url) + '"><rect width="' + size + '" height="' + size + '" fill="#ffffff"/><path d="' + pathParts.join("") + '" fill="#0f172a"/></svg>';
+    return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + size + ' ' + size + '" width="' + width + '" height="' + height + '" shape-rendering="crispEdges" role="img" aria-label="QR Code ' + escapeAttr(key) + '" data-qr-slug="' + escapeAttr(key) + '" data-qr-url="' + escapeAttr(data.url) + '"><rect width="' + size + '" height="' + size + '" fill="#ffffff"/><path d="' + pathParts.join("") + '" fill="#1f1419"/></svg>';
   }
 
   function mountQr(containerOrId, slug, options) {
@@ -398,8 +392,8 @@
     if (!el) return;
     el.innerHTML =
       '<div class="lang-tabs" role="group" aria-label="Language">' +
-        '<button type="button" class="lang-btn' + (currentLang === "en" ? " active" : "") + '" data-set-lang="en">Global</button>' +
-        '<button type="button" class="lang-btn' + (currentLang === "ko" ? " active" : "") + '" data-set-lang="ko">한국어 검수</button>' +
+        '<button type="button" class="lang-btn' + (currentLang === "en" ? " active" : "") + '" data-set-lang="en">English</button>' +
+        '<button type="button" class="lang-btn' + (currentLang === "ko" ? " active" : "") + '" data-set-lang="ko">한국어</button>' +
       '</div>';
     var btns = el.querySelectorAll("[data-set-lang]");
     for (var i = 0; i < btns.length; i++) {
@@ -410,6 +404,7 @@
         for (var j = 0; j < all.length; j++) {
           all[j].classList.toggle("active", all[j].getAttribute("data-set-lang") === nextLang);
         }
+        global.dispatchEvent(new CustomEvent("wf:lang_changed", { detail: { lang: nextLang } }));
       });
     }
   }
@@ -423,12 +418,12 @@
     var playUrl = buildGooglePlayUrl({ utmContent: isHub ? "hub" : slug });
     var parts = ['<div class="cta-row">'];
     if (WEB_FUNNEL_CONFIG.iosLive && iosUrl) {
-      parts.push('<a class="cta-btn" data-store="ios" href="' + escapeAttr(iosUrl) + '" rel="noopener">App Store (iOS)</a>');
+      parts.push('<a class="cta-btn" data-store="ios" href="' + escapeAttr(iosUrl) + '" target="_blank" rel="noopener">App Store (iOS)</a>');
     } else {
-      parts.push('<div class="ios-prelive-notice" data-ios-prelive="true"><span data-lang="en">iOS App Store version coming soon (in review). Use the free web tool below.</span><span data-lang="ko">iOS App Store 출시 준비 중(심사 대기)입니다. 아래 무료 웹 도구를 먼저 이용해 보세요.</span></div>');
+      parts.push('<div class="ios-prelive-notice" data-ios-prelive="true"><span data-lang="en">iOS App Store version coming soon.</span><span data-lang="ko">iOS App Store 출시 준비 중입니다.</span></div>');
     }
     if (playUrl) {
-      parts.push('<a class="cta-btn secondary" data-store="android" href="' + escapeAttr(playUrl) + '" rel="noopener">Google Play (Android)</a>');
+      parts.push('<a class="cta-btn secondary" data-store="android" href="' + escapeAttr(playUrl) + '" target="_blank" rel="noopener">Google Play (Android)</a>');
     }
     parts.push('</div>');
     el.innerHTML = parts.join("");
@@ -439,21 +434,193 @@
     if (!el) return;
     el.innerHTML =
       '<div class="f41-note">' +
-        '<span data-lang="en">Reference notice (F41): Browser-only estimation utility. Results are for general guidance and do not replace certified legal, tax, or professional advice.</span>' +
-        '<span data-lang="ko">참고용 면책 고지 (F41): 본 웹 도구는 브라우저 온디바이스 보조 계산용이며 공인 법적·세무·전문 자문을 대체하지 않습니다.</span>' +
+        '<span data-lang="en">Informational self-check only — not official brand authentication or certification. Everything runs 100% locally in your browser with zero uploads. Always confirm suspicious products through official brand channels.</span>' +
+        '<span data-lang="ko">정보성 자가점검 참고 도구이며, 브랜드 공식 정품 인증이 아닙니다. 모든 입력값은 서버 전송 없이 브라우저 안에서만 처리됩니다. 의심 제품은 반드시 브랜드 공식 채널에서 확인하세요.</span>' +
       '</div>';
   }
+
+  // Zero-cookie local human-signal hook (no external beacon; compatible with privacy-first GitHub Pages)
+  function initHumanSignalGuard() {
+    var state = { interacted: false, fired: false, toolStarted: false };
+    var startTs = Date.now();
+    function maybeFire() {
+      if (state.fired || !state.interacted) return;
+      if (typeof document === "undefined") return;
+      if (document.prerendering === true || document.visibilityState !== "visible") return;
+      if (typeof navigator !== "undefined" && navigator.webdriver === true) return;
+      if (typeof window !== "undefined" && (window.innerWidth <= 0 || window.innerHeight <= 0)) return;
+      if (Date.now() - startTs < 3000) return;
+      state.fired = true;
+      document.documentElement.setAttribute("data-wf-human", "true");
+      global.dispatchEvent(new CustomEvent("wf:verified_human_visit", { detail: { path: global.location.pathname } }));
+    }
+    function onInteract() {
+      state.interacted = true;
+      setTimeout(maybeFire, 3100);
+    }
+    if (typeof document !== "undefined") {
+      ["pointerdown", "keydown", "scroll"].forEach(function(evt) {
+        document.addEventListener(evt, onInteract, { once: true, passive: true });
+      });
+      setTimeout(maybeFire, 3200);
+    }
+    return function markToolStart(toolSlug) {
+      if (state.toolStarted) return;
+      state.toolStarted = true;
+      state.interacted = true;
+      document.documentElement.setAttribute("data-wf-tool-started", toolSlug || "true");
+      global.dispatchEvent(new CustomEvent("wf:meaningful_tool_start", { detail: { tool: toolSlug } }));
+    };
+  }
+
+  // Shared K-Beauty domain helpers (mirrors lib/domain/*.dart)
+  function verifyEan13CheckDigit(digits) {
+    if (!/^\d{13}$/.test(digits)) return false;
+    var sum = 0;
+    for (var i = 0; i < 12; i++) {
+      sum += (i % 2 === 0 ? 1 : 3) * (digits.charCodeAt(i) - 48);
+    }
+    var expected = (10 - (sum % 10)) % 10;
+    return (digits.charCodeAt(12) - 48) === expected;
+  }
+
+  function expectedEan13CheckDigit(digits12) {
+    if (!/^\d{12}$/.test(digits12)) return null;
+    var sum = 0;
+    for (var i = 0; i < 12; i++) {
+      sum += (i % 2 === 0 ? 1 : 3) * (digits12.charCodeAt(i) - 48);
+    }
+    return (10 - (sum % 10)) % 10;
+  }
+
+  function resolveGs1Region(prefixInt) {
+    if (prefixInt === 880 || prefixInt === 881) return { en: "South Korea (GS1 Korea)", ko: "대한민국 (GS1 한국)", isKr: true, isCn: false };
+    if (prefixInt >= 0 && prefixInt <= 139) return { en: "US / Canada", ko: "미국 / 캐나다", isKr: false, isCn: false };
+    if ((prefixInt >= 450 && prefixInt <= 459) || (prefixInt >= 490 && prefixInt <= 499)) return { en: "Japan", ko: "일본", isKr: false, isCn: false };
+    if (prefixInt >= 690 && prefixInt <= 699) return { en: "China", ko: "중국", isKr: false, isCn: true };
+    if (prefixInt >= 300 && prefixInt <= 379) return { en: "France", ko: "프랑스", isKr: false, isCn: false };
+    if (prefixInt >= 400 && prefixInt <= 440) return { en: "Germany", ko: "독일", isKr: false, isCn: false };
+    if (prefixInt >= 500 && prefixInt <= 509) return { en: "United Kingdom", ko: "영국", isKr: false, isCn: false };
+    return { en: "Other GS1 (" + prefixInt + ")", ko: "기타 GS1 (" + prefixInt + ")", isKr: false, isCn: false };
+  }
+
+  function isValidDateParts(y, m, d) {
+    if (!Number.isFinite(y) || !Number.isFinite(m) || !Number.isFinite(d)) return false;
+    if (y < 1990 || y > 2100 || m < 1 || m > 12 || d < 1 || d > 31) return false;
+    var dt = new Date(Date.UTC(y, m - 1, d));
+    return dt.getUTCFullYear() === y && (dt.getUTCMonth() + 1) === m && dt.getUTCDate() === d;
+  }
+
+  function fmtDateUtc(dt) {
+    if (!dt) return "";
+    var y = dt.getUTCFullYear();
+    var m = String(dt.getUTCMonth() + 1).padStart(2, "0");
+    var d = String(dt.getUTCDate()).padStart(2, "0");
+    return y + "-" + m + "-" + d;
+  }
+
+  function addMonthsClampedUtc(dt, months) {
+    var total = dt.getUTCFullYear() * 12 + dt.getUTCMonth() + months;
+    var ty = Math.floor(total / 12);
+    var tm = ((total % 12) + 12) % 12;
+    var maxDay = new Date(Date.UTC(ty, tm + 1, 0)).getUTCDate();
+    var day = Math.min(dt.getUTCDate(), maxDay);
+    return new Date(Date.UTC(ty, tm, day));
+  }
+
+  function extractFirstDate(text, regexList) {
+    for (var i = 0; i < regexList.length; i++) {
+      var m = regexList[i].exec(text);
+      if (!m) continue;
+      var y = parseInt(m[2] || m[5], 10);
+      var mo = parseInt(m[3] || m[6], 10);
+      var d = parseInt(m[4] || m[7], 10);
+      if (isValidDateParts(y, mo, d)) {
+        return { date: new Date(Date.UTC(y, mo - 1, d)), raw: m[1].trim() };
+      }
+    }
+    return null;
+  }
+
+  function parseLabelDates(rawLabel) {
+    var text = String(rawLabel || "").trim();
+    if (!text) return { mfg: null, exp: null, rawMatched: "" };
+    var dTok = "(?:(\\d{4})[.\\-/](\\d{1,2})[.\\-/](\\d{1,2})|(\\d{4})(\\d{2})(\\d{2}))";
+    var mfgM = "(?:제조연월일|제조일자|제조|MFG|MFD)";
+    var expM = "(?:사용기한|유통기한|까지|EXP|BBE|BB)";
+    var mfgHit = extractFirstDate(text, [
+      new RegExp("(" + mfgM + "\\s*[:\\-]?\\s*" + dTok + ")", "i")
+    ]);
+    var expHit = extractFirstDate(text, [
+      new RegExp("(" + expM + "\\s*[:\\-]?\\s*" + dTok + ")", "i")
+    ]);
+    // Fix group offsets for trailing regex (marker is after date)
+    if (!mfgHit) {
+      var mTr = new RegExp("((" + dTok + ")\\s*" + mfgM + ")", "i").exec(text);
+      if (mTr) {
+        var y1 = parseInt(mTr[3] || mTr[6], 10), mo1 = parseInt(mTr[4] || mTr[7], 10), d1 = parseInt(mTr[5] || mTr[8], 10);
+        if (isValidDateParts(y1, mo1, d1)) mfgHit = { date: new Date(Date.UTC(y1, mo1 - 1, d1)), raw: mTr[1].trim() };
+      }
+    }
+    if (!expHit) {
+      var eTr = new RegExp("((" + dTok + ")\\s*" + expM + ")", "i").exec(text);
+      if (eTr) {
+        var y2 = parseInt(eTr[3] || eTr[6], 10), mo2 = parseInt(eTr[4] || eTr[7], 10), d2 = parseInt(eTr[5] || eTr[8], 10);
+        if (isValidDateParts(y2, mo2, d2)) expHit = { date: new Date(Date.UTC(y2, mo2 - 1, d2)), raw: eTr[1].trim() };
+      }
+    }
+    var parts = [];
+    if (mfgHit) parts.push(mfgHit.raw);
+    if (expHit) parts.push(expHit.raw);
+    return { mfg: mfgHit ? mfgHit.date : null, exp: expHit ? expHit.date : null, rawMatched: parts.join(" | ") };
+  }
+
+  function parsePaoMonths(raw) {
+    var s = String(raw || "").trim();
+    var m = /^(\d+)\s*(?:m|mo|mos|month|months|개월)$/i.exec(s);
+    if (!m) return null;
+    var n = parseInt(m[1], 10);
+    if (!Number.isFinite(n) || n < 1 || n > 120) return null;
+    return n;
+  }
+
+  function analyzeBarcode(raw) {
+    var digits = String(raw || "").replace(/[^0-9]/g, "");
+    if (!digits) return { empty: true, validLength: false, validChecksum: false, digits: "", prefix3: "", region: null, expectedCheck: null };
+    if (digits.length !== 13) {
+      return {
+        empty: false, validLength: false, validChecksum: false, digits: digits,
+        prefix3: digits.slice(0, 3), region: digits.length >= 3 ? resolveGs1Region(parseInt(digits.slice(0, 3), 10)) : null,
+        expectedCheck: digits.length === 12 ? expectedEan13CheckDigit(digits) : null
+      };
+    }
+    var prefixInt = parseInt(digits.slice(0, 3), 10);
+    return {
+      empty: false, validLength: true, validChecksum: verifyEan13CheckDigit(digits),
+      digits: digits, prefix3: digits.slice(0, 3), region: resolveGs1Region(prefixInt),
+      expectedCheck: expectedEan13CheckDigit(digits.slice(0, 12))
+    };
+  }
+
+  var markToolStart = initHumanSignalGuard();
 
   global.WEB_FUNNEL_CONFIG = WEB_FUNNEL_CONFIG;
   global.WebFunnelCore = {
     config: WEB_FUNNEL_CONFIG,
     qrMatrices: QR_MATRICES,
+    escapeAttr: escapeAttr,
     buildAppStoreUrl: buildAppStoreUrl,
     buildGooglePlayUrl: buildGooglePlayUrl,
     renderQrSvg: renderQrSvg,
     mountQr: mountQr,
     initLanguageTabs: initLanguageTabs,
     mountStoreCtas: mountStoreCtas,
-    mountDisclaimer: mountDisclaimer
+    mountDisclaimer: mountDisclaimer,
+    markToolStart: markToolStart,
+    analyzeBarcode: analyzeBarcode,
+    parseLabelDates: parseLabelDates,
+    parsePaoMonths: parsePaoMonths,
+    addMonthsClampedUtc: addMonthsClampedUtc,
+    fmtDateUtc: fmtDateUtc
   };
 })(window);
